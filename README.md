@@ -1,5 +1,7 @@
 # enshu-lifehack-home
 
+本番は GitHub の `main` 更新を Cloudflare Workers Builds が受け取り、対応する `enshu-lifehack-home` Worker に自動公開します。
+
 遠州ライフハック 親サイト（`https://enshu-lifehack.com/`）。
 
 - 遠州8市町の写真・地域モチーフのピクトグラム、公開中の懐かし写真館8館、富士ヶ丘サービスへの相談導線、大石浩之の活動と43サイトを案内するトップページ。
