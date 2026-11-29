@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'public/**/*.html'
+      - 'public/sitemap.xml'
       - '.github/workflows/indexnow-updates.yml'
 permissions:
   contents: read
@@ -45,6 +46,13 @@ jobs:
           if before and before.strip('0'):
               changed = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', before, 'HEAD']).decode().split('\0')
               changed = set(filter(None, changed))
+              sitemap_path = (root / 'sitemap.xml').as_posix()
+              previous_urls = None
+              if sitemap_path in changed:
+                  old = subprocess.run(['git', 'show', before + ':' + sitemap_path], capture_output=True)
+                  previous_urls = set()
+                  if old.returncode == 0:
+                      previous_urls = {(loc.text or '').strip() for loc in ET.fromstring(old.stdout).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
               for loc in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
                   url = (loc.text or '').strip()
                   parts = urlsplit(url)
@@ -54,7 +62,7 @@ jobs:
                   choices = [root / path / 'index.html']
                   if path and not path.endswith('/'):
                       choices.extend([root / path, root / (path + '.html')])
-                  if any(p.as_posix() in changed for p in choices):
+                  if any(p.as_posix() in changed for p in choices) or (previous_urls is not None and url not in previous_urls and any(p.is_file() for p in choices)):
                       urls.add(url)
               installed = subprocess.check_output(['git', 'diff', '--diff-filter=A', '--name-only', before, 'HEAD', '--', '.github/workflows/indexnow-updates.yml']).strip()
               if installed or (before == 'dd19b0516a1a30266e3905bee2e472c2ffd3c7b8' and '.github/workflows/indexnow-updates.yml' in changed):
