@@ -1,14 +1,11 @@
 // 遠州ライフハック 全体フィード public/feed.xml（RSS 2.0）を生成する。手で編集しない。
 //
-// 元データ: 各市町サイトのブログ記事フィード。各フィードはそのサイトの記事台帳
-// （data/blog-posts.json）からビルド時に自動生成されているので、ここでも台帳由来の
-// 記事（読み物）だけが集まる。自動生成の案内ページ・データ登録ページは含まれない。
-//
+// 各市町のブログと、公開日時を明記した総合サイトの季節特集を配信する。
 // 実行: node scripts/build_feed.mjs
 //   - wrangler.toml の [build] から deploy のたびに自動で走る
 //   - .github/workflows/feed.yml が毎日走らせ、変化があればコミットする
 // 取得に失敗した市町は、既存の public/feed.xml に載っている同じ市町の記事で補う（配信を空にしない）。
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -70,28 +67,45 @@ async function fetchText(url) {
   return res.text();
 }
 
+// 季節特集には初回公開日時を article:published_time で指定する。
+async function regionalFeatures(directory) {
+  const items = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      items.push(...await regionalFeatures(file));
+      continue;
+    }
+    if (entry.name !== "index.html") continue;
+    const html = await readFile(file, "utf8");
+    const published = html.match(/<meta\s+property="article:published_time"\s+content="([^"]+)"/i);
+    if (!published) continue;
+    const title = tag(html, "title");
+    const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+    const date = new Date(published[1]);
+    if (!title || !description || isNaN(date)) throw new Error("特集の配信情報を確認してください: " + file);
+    const relative = path.relative(path.join(ROOT, "public"), directory).split(path.sep).join("/");
+    items.push({ title, description: decode(description[1]), link: SITE + "/" + relative + "/", date });
+  }
+  return items;
+}
+
 async function main() {
   let previous = [];
   try { previous = parseFeed(await readFile(OUT, "utf8")); } catch { /* 初回 */ }
 
-  const all = [];
-  let okCount = 0;
+  const all = await regionalFeatures(path.join(ROOT, "public", "seasonal"));
   for (const src of SOURCES) {
     let items;
     try {
       items = parseFeed(await fetchText(src.feed)).filter((it) => isArticle(src, it));
       if (!items.length) throw new Error("記事0件");
-      okCount++;
       console.log(`${src.name}: ${items.length}件`);
     } catch (e) {
       items = previous.filter((it) => isArticle(src, it));
       console.warn(`${src.name}: 取得失敗（${e.message}）→ 既存feed.xmlの${items.length}件で補う`);
     }
     all.push(...items);
-  }
-  if (!okCount && previous.length) {
-    console.warn("全市町の取得に失敗。public/feed.xml は変更しません。");
-    return;
   }
 
   const seen = new Set();
@@ -113,7 +127,7 @@ async function main() {
 <title>遠州ライフハック 新着記事</title>
 <link>${SITE}/</link>
 <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-<description>遠州エリア（静岡県西部）の各市町ライフハックに掲載した、暮らし・手続き・住まいの解説記事の新着です。</description>
+<description>静岡県西部・遠州の季節特集と、市町の暮らし・手続きに関する新着記事を配信します。</description>
 <language>ja</language>
 <lastBuildDate>${items[0].date.toUTCString()}</lastBuildDate>
 ${itemXml}
