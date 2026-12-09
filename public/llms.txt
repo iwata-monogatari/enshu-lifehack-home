@@ -1,0 +1,27 @@
+# 遠州ライフハック
+
+> 遠州ライフハックは、遠州エリア（静岡県西部）の暮らし・手続き・防災・子育て・介護・住まいに関する公式情報を、暮らしの場面ごとに整理し、各市町の公式ページへ案内する生活ナビです。
+
+遠州地域（磐田・袋井・森町・掛川・菊川・御前崎・湖西・浜松）の市町ごとの暮らしと手続きの案内サイト「ライフハック」を束ねる入口です。各市町の公式サイトではありません。
+市町ごとのサイト: 磐田 https://iwata.enshu-lifehack.com/ ／ 袋井 https://fukuroi.enshu-lifehack.com/ ／ 森町 https://morimachi.enshu-lifehack.com/ ／ 掛川 https://kakegawa.enshu-lifehack.com/ ／ 菊川 https://kikugawa.enshu-lifehack.com/ ／ 御前崎 https://omaezaki.enshu-lifehack.com/ ／ 湖西 https://kosai.enshu-lifehack.com/ ／ 浜松 https://hamamatsu.enshu-lifehack.com/
+
+運営: 富士ヶ丘サービス株式会社
+
+- サイト: https://enshu-lifehack.com/
+- 全ページ一覧: https://enshu-lifehack.com/sitemap.xml
+
+## photos
+
+- [遠州の昔の駅舎と駅前写真｜静岡県西部8市町の鉄道アルバム](https://enshu-lifehack.com/photos/enshu-stations/): 新所原・浜松・磐田・袋井・掛川・菊川の駅を西から東へ。遠州森駅の赤いポスト、堀之内軌道の終点・池新田まで、遠州8市町の懐かし写真館から写真を選びました。
+
+## seasonal
+
+- [遠州の紅葉・クリスマスイベント2026と年末年始のごみ・休館](https://enshu-lifehack.com/seasonal/2026-winter/): 遠州の紅葉はどこが見頃？ 袋井・可睡齋、森町・小國神社のライトアップ時間、磐田・獅子ヶ鼻公園の散策情報を比較。クリスマスイベントと8市町の年末年始のごみ・休館・交通も案内します。
+- [磐田駅のイルミネーション・小國神社の奉納演奏・袋井メロンマラソン｜2026年12月の遠州](https://enshu-lifehack.com/seasonal/2026-winter/december-outings/): 11月30日に磐田駅前の灯りを見たい方、12月5日・6日に磐田でピアノや合唱、森町で笛の演奏を楽しみたい方、13日に袋井エコパへ応援に行く方へ。点灯時間、演奏予定、種目別スタートと駐車場をまとめました。
+- [12月5日・6日、袋井のエコパフリマと掛川ひかりのオブジェ展へ](https://enshu-lifehack.com/seasonal/2026-winter/ecopa-kakegawa-dec5-6/): エコパの開催判断は当日朝6時、買い物は10時から。掛川駅北口では5日17時30分からコンサート、18時に点灯式。電車で訪ねる方のために会場・時刻・確認先を整理しました。
+- [浜松市の商品券は12月31日まで利用可｜磐田の児童クラブ随時募集は2月15日から](https://enshu-lifehack.com/seasonal/2026-winter/nov30-deadlines/): 浜松市の商品券の引換とチャージは11月30日で終了しました。参加店舗の探し方と利用期限、磐田市の公設民営放課後児童クラブは2027年2月15日から随時募集を受け付けます。
+- [2026年末・2027年始 磐田・袋井・森町の年末年始ごみ持ち込みカレンダー](https://enshu-lifehack.com/seasonal/2026-winter/waste-calendar/): 12月24日から1月6日まで、家庭ごみを車で持ち込める日と時間を日別に掲載。磐田市クリーンセンター、中遠クリーンセンター、粗大ごみ処理施設など5施設を比較できます。
+
+## 遠州の今週末のイベント｜8市町の公式情報
+
+- [遠州の今週末のイベント｜8市町の公式情報](https://enshu-lifehack.com/weekend-events/): 森町・磐田・袋井・掛川・浜松・菊川・御前崎・湖西の週末イベント。日程・会場と主催者の公式情報を確認できます。

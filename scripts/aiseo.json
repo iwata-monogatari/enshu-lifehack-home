@@ -1,0 +1,10 @@
+{
+  "base": "https://enshu-lifehack.com",
+  "site_name": "遠州ライフハック",
+  "root": "../public",
+  "publisher": {"name": "富士ヶ丘サービス株式会社"},
+  "llms_notes": [
+    "遠州地域（磐田・袋井・森町・掛川・菊川・御前崎・湖西・浜松）の市町ごとの暮らしと手続きの案内サイト「ライフハック」を束ねる入口です。各市町の公式サイトではありません。",
+    "市町ごとのサイト: 磐田 https://iwata.enshu-lifehack.com/ ／ 袋井 https://fukuroi.enshu-lifehack.com/ ／ 森町 https://morimachi.enshu-lifehack.com/ ／ 掛川 https://kakegawa.enshu-lifehack.com/ ／ 菊川 https://kikugawa.enshu-lifehack.com/ ／ 御前崎 https://omaezaki.enshu-lifehack.com/ ／ 湖西 https://kosai.enshu-lifehack.com/ ／ 浜松 https://hamamatsu.enshu-lifehack.com/"
+  ]
+}
