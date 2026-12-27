@@ -3,7 +3,7 @@
   "regions": {
     "morimachi": {
       "name": "森町",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
         {
           "area": "森町",
@@ -14,7 +14,7 @@
           "hours": "各日8:30〜15:30",
           "note": "お寺に伝わる灯明を元火にして餅を焼く正月行事。",
           "url": "https://www.mori-kanko.jp/eventdetail/daitouinmochiyaki.2026.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T15:30:00+09:00"
         },
@@ -25,16 +25,16 @@
           "end": "2027-01-03",
           "venue": "小國神社",
           "hours": "13:00〜",
-          "note": "見学無料。稲作の作業を演じて新年の豊作を祈る神事。",
+          "note": "観覧無料。稲作の作業を演じる神事。混雑が予想されるため帰路の交通を事前に確認。",
           "url": "https://mori-kanko.jp/eventdetail/taasobisaiokunijinjya.2026.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         }
       ]
     },
     "iwata": {
       "name": "磐田",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
         {
           "area": "磐田",
@@ -43,24 +43,23 @@
           "end": "2027-01-11",
           "venue": "磐田市香りの博物館",
           "hours": "9:30〜17:30（最終入館17:00）",
-          "note": "大人500円、高校生以上の学生200円、小中学生100円。12/28〜1/2休館、1/3から1/11まで無休。",
+          "note": "大人500円、高校生以上の学生200円、小中学生100円。12/28〜1/2休館、1/3から1/11まで開館。",
           "url": "https://www.iwata-kaori.jp/gallery/",
           "endsAt": "2027-01-11T17:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
           "area": "磐田",
-          "title": "企画展「虫とことば展」",
-          "start": "2026-11-07",
-          "end": "2026-12-27",
-          "venue": "磐田市竜洋昆虫自然観察公園",
-          "hours": "9:00〜17:00",
-          "note": "入園料が必要",
-          "url": "https://ryu-yo.jp/event/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T17:00:00+09:00"
+          "title": "企画展「女神のかたち」",
+          "start": "2026-10-31",
+          "end": "2027-03-14",
+          "venue": "浜名梱包輸送シルクロードミュージアム",
+          "hours": "9:30〜17:00",
+          "note": "古代中央アジア・インド世界の女性神像を展示。12/30〜1/4休館、1/5再開。通常月曜休館（祝日の場合は翌日）。入館料金は公式案内を確認。",
+          "url": "https://www.silkroadmuseum.org/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
         },
         {
           "area": "磐田",
@@ -69,80 +68,18 @@
           "end": "2027-01-31",
           "venue": "磐田市新造形創造館",
           "hours": "9:30〜17:00",
-          "note": "原則月曜休館（祝日の場合は翌日）。12/28〜1/4休館",
+          "note": "12/28〜1/4休館（1/2・3は見学不可）。通常月曜休館、祝日は開館し翌日休館。",
           "url": "https://www.iwata-souzoukan.jp/news/2026_12gallery/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-31T17:00:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "音と光の防災フェスティバル",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "磐田市民文化会館「かたりあ」",
-          "hours": "防災コンサート10:00〜10:45、光の演出17:30〜20:00（予定）",
-          "note": "無料。防災コンサートやプロジェクションマッピングを実施。ピアノ出演募集は終了、一箱本棚古本市は出店見合わせ。",
-          "url": "https://www.kataria.jp/event/5032",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T20:00:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "NDAディスクドッグ大会",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "竜洋海洋公園 多目的広場",
-          "hours": "競技8:00〜16:00予定",
-          "note": "競技の事前申込は12/16 13時まで。当日参加枠に上限あり。主催案内の駐車料は1日1台500円。",
-          "url": "https://www.discdog.co.jp/detail/261226_iwata.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "磐田",
-          "title": "みんなの昆虫学校～脱皮と羽化～",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "磐田市竜洋昆虫自然観察公園",
-          "hours": "10:30〜11:30",
-          "note": "体験無料。定員12組、先着予約。入園料は施設案内へ。",
-          "url": "https://ryu-yo.jp/event/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T11:30:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "磐田吹奏楽団 みんなのコンサート",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "なぎの木会館 いさだホール",
-          "hours": "13:00開場／13:30開演",
-          "note": "入場無料。",
-          "url": "https://iwata-wind-ensemble.wepage.com/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
         }
       ]
     },
     "fukuroi": {
       "name": "袋井",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
-        {
-          "area": "袋井",
-          "title": "浅羽写真クラブ作品発表会",
-          "start": "2026-12-01",
-          "end": "2026-12-26",
-          "venue": "浅羽図書館 展示コーナー",
-          "hours": "開館時間内",
-          "note": "12月26日まで。月曜・12月23日休館。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/blogs/blog_entries/index/1168?frame_id=776",
-          "checkedAt": "2026-12-24T23:08:58.459Z",
-          "status": "scheduled"
-        },
         {
           "area": "袋井",
           "title": "浅羽中学校2年生 絵本作品展",
@@ -152,42 +89,6 @@
           "hours": "開館時間内",
           "note": "家庭科の授業で作った絵本を順次展示。12/28〜1/4・1/27・月曜は休館。",
           "url": "https://lib.city.fukuroi.shizuoka.jp/blogs/blog_entries/view/1168/c62e7e5475fdbb831129e9f8f30f79a0?frame_id=776",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "袋井",
-          "title": "月見分館のおはなし会",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "月見の里学遊館 2階子ども室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "袋井",
-          "title": "浅羽図書館のおはなし会",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浅羽図書館 2階視聴覚室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "袋井",
-          "title": "袋井図書館のおはなし会",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "袋井図書館 2階視聴覚室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
           "checkedAt": "2026-12-25T22:48:19.598Z",
           "status": "scheduled"
         },
@@ -201,15 +102,27 @@
           "note": "約1,200体のひな飾り、室内ぼたん園。拝観700円、小学生以下無料。",
           "url": "https://www.city.fukuroi.shizuoka.jp/soshiki/syougyou/1/matsuri/10990.html",
           "endsAt": "2027-03-31T17:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         }
       ]
     },
     "kakegawa": {
       "name": "掛川",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
+        {
+          "area": "掛川",
+          "title": "つま恋イルミネーション",
+          "start": "2026-10-30",
+          "end": "2027-03-28",
+          "venue": "つま恋リゾート彩の郷",
+          "hours": "1月17:30〜21:00（最終受付20:30）",
+          "note": "1/3までは大人2,000円、小学生1,000円。1/4以降の通常当日券は大人1,500円、小学生700円（前売別料金）。小学生未満無料、駐車料金別。1/19終日休業。",
+          "url": "https://hmihotelgroup.com/sainosato/illumination/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
+        },
         {
           "area": "掛川",
           "title": "掛川ひかりのオブジェ展",
@@ -219,7 +132,7 @@
           "hours": "通常16:00〜翌0:00",
           "note": "掛川駅北口から連雀西交差点方面の通りを飾る作品展。12月5日の点灯式は終了。",
           "url": "https://kakemachi.com/event/2026/12/05/%E3%80%90%E7%AC%AC27%E5%9B%9E-%E6%8E%9B%E5%B7%9D%E3%81%B2%E3%81%8B%E3%82%8A%E3%81%AE%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E5%B1%95%E3%80%91/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -229,36 +142,10 @@
           "end": "2027-01-13",
           "venue": "掛川市立中央図書館",
           "hours": "9:00〜17:00（水・木19:00まで）",
-          "note": "入場無料。葛布の反物や歴史資料を展示。月曜・12/28〜1/4休館。",
+          "note": "入場無料。葛布の反物や歴史資料を展示。12/28〜1/4休館（1/2・3は見学不可）、月曜休館。",
           "url": "https://www.kakegawa-kankou.com/news/27300/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
-        },
-        {
-          "area": "掛川",
-          "title": "松ヶ岡（旧山﨑家住宅）一般公開",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "松ヶ岡（旧山﨑家住宅）",
-          "hours": "10:00〜15:00",
-          "note": "見学無料。",
-          "url": "https://www.kakegawa-kankou.com/news/10782/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T15:00:00+09:00"
-        },
-        {
-          "area": "掛川",
-          "title": "つま恋イルミネーション",
-          "start": "2026-12-26",
-          "end": "2027-01-03",
-          "venue": "つま恋リゾート彩の郷",
-          "hours": "12月17:00／1月17:30点灯〜21:00（最終入場20:30）",
-          "note": "12/26〜1/3は大人2,000円、小学生1,000円。駐車料金は別。",
-          "url": "https://hmihotelgroup.com/sainosato/illumination/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2027-01-03T21:00:00+09:00"
         },
         {
           "area": "掛川",
@@ -270,41 +157,27 @@
           "note": "高校生以上700円、中学生以下無料。12/29〜1/1休館、1/4開館。観覧券でクイズ・ワークショップ参加可。",
           "url": "https://www.kakegawa-kankou.com/news/27383/",
           "endsAt": "2027-02-28T17:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
           "area": "掛川",
-          "title": "掛川SANrise 忘れんぼうサンタのクリスマスプロギング",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "掛川市駅前公園",
-          "hours": "10:00〜12:00（9:30受付）",
-          "note": "無料、定員50人・主催ページから要申込。仮装は任意。中止時は申込者へのメールや主催SNSで案内。",
-          "url": "https://www.city.kakegawa.shizuoka.jp/sdgs/news/1249563.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-27T12:00:00+09:00"
+          "title": "初釜茶会",
+          "start": "2027-01-10",
+          "end": "2027-01-10",
+          "venue": "清水邸庭園 湧水亭",
+          "hours": "具体的な時間は公式案内を確認",
+          "note": "どなたでも参加可。呈茶料金が必要（金額は未確認）。",
+          "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/1023397.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
         }
       ]
     },
     "hamamatsu": {
       "name": "浜松",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
-        {
-          "area": "浜松",
-          "title": "特別展「森林鉄道展」",
-          "start": "2026-10-23",
-          "end": "2026-12-27",
-          "venue": "水窪民俗資料館 1階",
-          "hours": "9:00〜16:00",
-          "note": "観覧無料。かつて水窪にあった森林鉄道と暮らしを写真で紹介。12/21〜24は休館。",
-          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/09annex/hakubut05.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T16:00:00+09:00"
-        },
         {
           "area": "浜松",
           "title": "フルーツパーク ウィンターイルミネーション",
@@ -314,7 +187,7 @@
           "hours": "通常17:00頃〜20:00、12/24〜1/3は21:00まで",
           "note": "1/11以降は土日祝のみ開催。17時以降のセット券は一般1,800円・小学生1,200円・3歳〜未就学児500円・2歳以下無料。",
           "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/253",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -326,125 +199,22 @@
           "hours": "17:00点灯。12月の土日は20:30まで、1/1〜3は20:00まで",
           "note": "12/29〜31休園。最終入園は閉園30分前。大人500円（買い物券200円分付き）、中学生以下無料。大温室のサンタ展示は12/25終了。雨天決行。",
           "url": "https://e-flowerpark.com/news/event/45375/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T20:00:00+09:00"
         },
         {
           "area": "浜松",
-          "title": "触感ラボ：植物たちの「ひっつき」ナノ・テクノロジー",
+          "title": "冬の企画展「みんなで熱中！ものづくり」",
           "start": "2026-12-19",
-          "end": "2027-01-06",
-          "venue": "浜松科学館 ギャラリースペース",
-          "hours": "9:30〜17:00",
-          "note": "植物の種のとげなどを触って分かる図で観察。展示無料（常設展入場券が必要）。12/28〜1/3は休館。",
-          "url": "https://www.mirai-ra.jp/event/45069/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "end": "2027-01-11",
+          "venue": "浜松科学館 ホール",
+          "hours": "10:00〜12:00／14:00〜16:30（各回30分前に受付終了）",
+          "note": "参加費500円。12/28〜1/3、1/7、1/8は閉場。1/9・10は開催予定。予約・定員等は公式案内を確認。",
+          "url": "https://www.mirai-ra.jp/event/45271/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
-          "endsAt": "2027-01-06T17:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "サザンクロス夜市",
-          "start": "2026-12-25",
-          "end": "2026-12-26",
-          "venue": "砂山銀座サザンクロス商店街",
-          "hours": "16:00〜20:00",
-          "note": "商店街の夜市。飲食等の料金は各店で確認。雨天決行。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "endsAt": "2026-12-26T20:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "テレビ誕生100周年 イ号テレビ受像実演",
-          "start": "2026-12-25",
-          "end": "2026-12-27",
-          "venue": "浜松科学館 光ゾーン",
-          "hours": "各日11:30〜、14:00〜（約15分）",
-          "note": "ブラウン管での受像実演と解説。参加無料、別途常設展入場券が必要。",
-          "url": "https://www.mirai-ra.jp/event/45383/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "マルシェ・ド・ソラモ",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜松市ギャラリーモール ソラモ",
-          "hours": "9:00〜15:00",
-          "note": "三遠南信の特産品などの市。開催日が変更になる場合あり。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T15:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "夜の科学館 2026（12月）",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜松科学館みらいーら",
-          "hours": "17:01〜20:00",
-          "note": "高校生以上。常設展は大人600円・高校生300円、特別投映等は別料金。当日入場券の販売は19:30まで。",
-          "url": "https://www.mirai-ra.jp/event/40744/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T20:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "はままつ演劇フェスティバル 高校演劇選抜公演",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "なゆた・浜北 3階なゆたホール",
-          "hours": "26日15:00〜18:30、27日13:00〜17:45",
-          "note": "入場無料。磐田南高校は26日、掛川西高校は27日に上演。開場は各15分前。",
-          "url": "https://www.hcf.or.jp/shiminkyodo/gekitotsu/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T17:45:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "冬休み体験館",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "浜松市博物館",
-          "hours": "9:00〜15:30",
-          "note": "クイズラリー、木簡の解説、火起こしなど。企画別に当日整理券や材料費が必要。事前予約が終了した企画は参加できない場合があります。",
-          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/26kikakutaikenn/taikennkoza.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T15:30:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "芋フェス",
-          "start": "2026-12-26",
-          "end": "2026-12-30",
-          "venue": "NEOPASA浜松（下り） 屋外イベントスペース",
-          "hours": "各日10:00〜17:00",
-          "note": "入場無料。飲食は別途。小雨決行、荒天中止。一般道からはぷらっとパークを利用できます。",
-          "url": "https://sapa.c-nexco.co.jp/topics?id=5475",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-30T17:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "肉ハマ祭",
-          "start": "2026-12-26",
-          "end": "2026-12-30",
-          "venue": "NEOPASA浜松（上り） 屋外イベントスペース",
-          "hours": "各日10:00〜17:00",
-          "note": "入場無料。飲食は別途。小雨決行、荒天中止。一般道からはぷらっとパークを利用できます。",
-          "url": "https://sapa.c-nexco.co.jp/topics?id=5475",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-30T17:00:00+09:00"
+          "endsAt": "2027-01-11T16:30:00+09:00"
         },
         {
           "area": "浜松",
@@ -455,33 +225,8 @@
           "hours": "午前中（詳細は公式案内）",
           "note": "見学ツアーは12/28を除き予約不要。乗車体験は毎日午前、定員50名・予約制。料金・実施時刻は公式案内で確認。",
           "url": "https://tenhama.co.jp/events/37118/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "Mite Mite Day（ミテ ミテ デー）",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "浜松科学館 みらいーらルームほか",
-          "hours": "体験10:00〜11:30／特別ショー10:45・15:30（各約20分）",
-          "note": "予約不要、体験無料（常設展の入場券が必要）。特別ショーはサイエンスステージ。",
-          "url": "https://www.mirai-ra.jp/event/45077/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "第5回 NEW TANOSHII!!! FES.",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "浜松城公園 中央芝生広場",
-          "hours": "11:00〜19:00",
-          "note": "入場無料。11月から延期された振替開催。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T19:00:00+09:00"
         },
         {
           "area": "浜松",
@@ -492,7 +237,7 @@
           "hours": "10:00〜（なくなり次第終了）",
           "note": "各日先着200名。レジャーシートか豚汁引換券のいずれか。豚汁引換11:00〜13:00。入園料別途。",
           "url": "https://e-flowerpark.com/news/event/46340/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -505,7 +250,7 @@
           "note": "先着100名に記念品（各日）。1/2はリカオン11時、バイソン餌やり13:15（先着20組）。1/3はクマ11:30、ヤマアラシ13:30。入園料別途。",
           "url": "https://hamazoo.net/",
           "endsAt": "2027-01-03T16:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -517,7 +262,7 @@
           "hours": "13:00頃から",
           "note": "国指定の民俗行事。開始は目安。変更の有無は市の案内を確認。",
           "url": "https://www.city.hamamatsu.shizuoka.jp/bunkazai/yamatosato.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -529,33 +274,32 @@
           "hours": "14:00頃から",
           "note": "国指定の民俗行事。開始は目安。変更の有無は市の案内を確認。",
           "url": "https://www.city.hamamatsu.shizuoka.jp/bunkazai/yamatosato.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
+        },
+        {
+          "area": "浜松",
+          "title": "第58回浜松市子どもの市展（第1期）",
+          "start": "2027-01-06",
+          "end": "2027-01-11",
+          "venue": "浜松市美術館",
+          "hours": "9:30〜17:00（最終入館16:30）",
+          "note": "市立幼稚園・小学校などの美術作品を展示。市は公共交通の利用を推奨。料金等は公式案内を確認。",
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamakyo-c/en-gakkounotorikumi/kodomonoshiten.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-11T17:00:00+09:00"
         }
       ]
     },
     "kikugawa": {
       "name": "菊川",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
-      "events": [
-        {
-          "area": "菊川",
-          "title": "小中高生プレイルーム：ピニャータであそぼう",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "菊川児童館（プラザけやき2階）",
-          "hours": "13:30〜14:30",
-          "note": "小中高生対象、当日受付13:00〜13:30",
-          "url": "https://kiku-syakyou.or.jp/board_type/%E5%B0%8F%E4%B8%AD%E9%AB%98%E7%94%9F%E3%83%97%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%BC%E3%83%A0-12%E6%9C%88/",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T14:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z"
-        }
-      ]
+      "checkedAt": "2026-12-27T23:11:11.411Z",
+      "events": []
     },
     "omaezaki": {
       "name": "御前崎",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
         {
           "area": "御前崎",
@@ -564,68 +308,17 @@
           "end": "2027-03-28",
           "venue": "御前埼灯台・マリンパーク御前崎・道の駅風のマルシェ御前崎ほか",
           "hours": "各施設の営業時間内",
-          "note": "スマートフォンで事前登録。御前崎から愛知県田原市まで巡る企画。施設の営業日と応募条件は公式案内へ。",
-          "url": "https://area.jaf.or.jp/drive/stamp-rally/chubu/shizuoka_stamprally_no1714",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "御前崎",
-          "title": "浜岡原子力館 ミニイベント「工作教室」",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜岡原子力館",
-          "hours": "9:00〜16:00（最終受付15:30）",
-          "note": "12/26開始、材料がなくなり次第終了。27日以降の実施は会場へ確認。",
-          "url": "https://www.chuden.co.jp/topics/event/eve_202612_03.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T16:00:00+09:00"
-        },
-        {
-          "area": "御前崎",
-          "title": "ユウユウシアター 12月の上映",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "浜岡原子力館 ユウユウシアター",
-          "hours": "10:30・15:00 クリスマス作品／13:30 しまじろう",
-          "note": "無料。定員150人、当日整理券が必要。",
-          "url": "https://www.chuden.co.jp/hamaoka-pr/theater/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "note": "御前崎市観光協会主催、スマートフォンで参加登録。21スポットのうち10個以上で抽選応募。施設の営業日・応募条件を公式案内で確認。",
+          "url": "https://hamamatsu-daisuki.net/information/7462/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         }
       ]
     },
     "kosai": {
       "name": "湖西",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
-        {
-          "area": "湖西",
-          "title": "八ちゃん会の2026写真展「湖西の風景」",
-          "start": "2026-12-01",
-          "end": "2026-12-27",
-          "venue": "小松楼まちづくり交流館",
-          "hours": "9:00〜17:00（最終日は13:00まで）",
-          "note": "月曜休館。新居関所史料館の写真展とは別会場",
-          "url": "https://www.city.kosai.shizuoka.jp/kanko_bunka_sports/eventjoho/4690.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T13:00:00+09:00"
-        },
-        {
-          "area": "湖西",
-          "title": "木彫刻の作品展",
-          "start": "2026-12-01",
-          "end": "2026-12-27",
-          "venue": "おんやど白須賀",
-          "hours": "10:00〜16:00",
-          "note": "おんやど白須賀で木彫刻を展示。入館無料、月曜休館。公式の会期は2027年1月30日まで。ここでは12月27日までの週末分を案内。",
-          "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/bunka_shogaigakushu/6960.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T16:00:00+09:00"
-        },
         {
           "area": "湖西",
           "title": "湖西デジタルスタンプラリー",
@@ -635,21 +328,8 @@
           "hours": "各施設の営業・開館時間内",
           "note": "参加無料。スマートフォンのアプリ「ぷらる」で3スポットを巡り、アンケート回答後に応募。年末年始の営業は各施設で確認。",
           "url": "https://www.city.kosai.shizuoka.jp/soshikiichiran/kanko/kankou/20493.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
-        },
-        {
-          "area": "湖西",
-          "title": "海湖館 牡蠣小屋 プレオープン",
-          "start": "2026-12-19",
-          "end": "2026-12-27",
-          "venue": "今切体験の里 海湖館",
-          "hours": "10:00〜14:00（月曜休み）",
-          "note": "予約受付あり。牡蠣は有料で、売り切れ次第早めに終了する場合があります。",
-          "url": "https://hamanako-kosai.jp/news-event/13388/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T14:00:00+09:00"
         },
         {
           "area": "湖西",
@@ -660,15 +340,41 @@
           "hours": "9:00〜16:30",
           "note": "浮世絵「双筆五十三次」の前期展示。大人400円、小中学生150円。期間中の休館日は施設の案内へ。",
           "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/bunka_shogaigakushu/3614.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-02-07T16:30:00+09:00"
+        },
+        {
+          "area": "湖西",
+          "title": "にこフェス2027",
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "venue": "新所子育て支援センター にこりん",
+          "hours": "9:00〜11:45／13:00〜16:00",
+          "note": "未就学児と家族（小学生の兄姉も可）。参加無料、事前申込不要。昼は閉館、駐車場に限りあり。",
+          "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/kosodate/mokutekibetsu/kodomotoasobu/19967.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-09T16:00:00+09:00"
+        },
+        {
+          "area": "湖西",
+          "title": "人形劇「ももたろう」",
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "venue": "湖西市立中央図書館 2階視聴覚室",
+          "hours": "10:30〜11:00",
+          "note": "図書館ボランティアによる人形劇。申し込み不要。料金等は公式案内を確認。",
+          "url": "https://www.lib.kosai.shizuoka.jp/event/4882/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-09T11:00:00+09:00"
         }
       ]
     },
     "enshu": {
       "name": "遠州",
-      "checkedAt": "2026-12-25T22:48:19.598Z",
+      "checkedAt": "2026-12-27T23:11:11.411Z",
       "events": [
         {
           "area": "磐田",
@@ -677,24 +383,11 @@
           "end": "2027-01-11",
           "venue": "磐田市香りの博物館",
           "hours": "9:30〜17:30（最終入館17:00）",
-          "note": "大人500円、高校生以上の学生200円、小中学生100円。12/28〜1/2休館、1/3から1/11まで無休。",
+          "note": "大人500円、高校生以上の学生200円、小中学生100円。12/28〜1/2休館、1/3から1/11まで開館。",
           "url": "https://www.iwata-kaori.jp/gallery/",
           "endsAt": "2027-01-11T17:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "特別展「森林鉄道展」",
-          "start": "2026-10-23",
-          "end": "2026-12-27",
-          "venue": "水窪民俗資料館 1階",
-          "hours": "9:00〜16:00",
-          "note": "観覧無料。かつて水窪にあった森林鉄道と暮らしを写真で紹介。12/21〜24は休館。",
-          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/09annex/hakubut05.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T16:00:00+09:00"
         },
         {
           "area": "浜松",
@@ -705,21 +398,32 @@
           "hours": "通常17:00頃〜20:00、12/24〜1/3は21:00まで",
           "note": "1/11以降は土日祝のみ開催。17時以降のセット券は一般1,800円・小学生1,200円・3歳〜未就学児500円・2歳以下無料。",
           "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/253",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
+        },
+        {
+          "area": "掛川",
+          "title": "つま恋イルミネーション",
+          "start": "2026-10-30",
+          "end": "2027-03-28",
+          "venue": "つま恋リゾート彩の郷",
+          "hours": "1月17:30〜21:00（最終受付20:30）",
+          "note": "1/3までは大人2,000円、小学生1,000円。1/4以降の通常当日券は大人1,500円、小学生700円（前売別料金）。小学生未満無料、駐車料金別。1/19終日休業。",
+          "url": "https://hmihotelgroup.com/sainosato/illumination/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
           "area": "磐田",
-          "title": "企画展「虫とことば展」",
-          "start": "2026-11-07",
-          "end": "2026-12-27",
-          "venue": "磐田市竜洋昆虫自然観察公園",
-          "hours": "9:00〜17:00",
-          "note": "入園料が必要",
-          "url": "https://ryu-yo.jp/event/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T17:00:00+09:00"
+          "title": "企画展「女神のかたち」",
+          "start": "2026-10-31",
+          "end": "2027-03-14",
+          "venue": "浜名梱包輸送シルクロードミュージアム",
+          "hours": "9:30〜17:00",
+          "note": "古代中央アジア・インド世界の女性神像を展示。12/30〜1/4休館、1/5再開。通常月曜休館（祝日の場合は翌日）。入館料金は公式案内を確認。",
+          "url": "https://www.silkroadmuseum.org/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
         },
         {
           "area": "浜松",
@@ -730,47 +434,9 @@
           "hours": "17:00点灯。12月の土日は20:30まで、1/1〜3は20:00まで",
           "note": "12/29〜31休園。最終入園は閉園30分前。大人500円（買い物券200円分付き）、中学生以下無料。大温室のサンタ展示は12/25終了。雨天決行。",
           "url": "https://e-flowerpark.com/news/event/45375/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T20:00:00+09:00"
-        },
-        {
-          "area": "袋井",
-          "title": "浅羽写真クラブ作品発表会",
-          "start": "2026-12-01",
-          "end": "2026-12-26",
-          "venue": "浅羽図書館 展示コーナー",
-          "hours": "開館時間内",
-          "note": "12月26日まで。月曜・12月23日休館。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/blogs/blog_entries/index/1168?frame_id=776",
-          "checkedAt": "2026-12-24T23:08:58.459Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "湖西",
-          "title": "八ちゃん会の2026写真展「湖西の風景」",
-          "start": "2026-12-01",
-          "end": "2026-12-27",
-          "venue": "小松楼まちづくり交流館",
-          "hours": "9:00〜17:00（最終日は13:00まで）",
-          "note": "月曜休館。新居関所史料館の写真展とは別会場",
-          "url": "https://www.city.kosai.shizuoka.jp/kanko_bunka_sports/eventjoho/4690.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T13:00:00+09:00"
-        },
-        {
-          "area": "湖西",
-          "title": "木彫刻の作品展",
-          "start": "2026-12-01",
-          "end": "2026-12-27",
-          "venue": "おんやど白須賀",
-          "hours": "10:00〜16:00",
-          "note": "おんやど白須賀で木彫刻を展示。入館無料、月曜休館。公式の会期は2027年1月30日まで。ここでは12月27日までの週末分を案内。",
-          "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/bunka_shogaigakushu/6960.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T16:00:00+09:00"
         },
         {
           "area": "湖西",
@@ -781,7 +447,7 @@
           "hours": "各施設の営業・開館時間内",
           "note": "参加無料。スマートフォンのアプリ「ぷらる」で3スポットを巡り、アンケート回答後に応募。年末年始の営業は各施設で確認。",
           "url": "https://www.city.kosai.shizuoka.jp/soshikiichiran/kanko/kankou/20493.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -793,7 +459,7 @@
           "hours": "通常16:00〜翌0:00",
           "note": "掛川駅北口から連雀西交差点方面の通りを飾る作品展。12月5日の点灯式は終了。",
           "url": "https://kakemachi.com/event/2026/12/05/%E3%80%90%E7%AC%AC27%E5%9B%9E-%E6%8E%9B%E5%B7%9D%E3%81%B2%E3%81%8B%E3%82%8A%E3%81%AE%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E5%B1%95%E3%80%91/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -803,9 +469,9 @@
           "end": "2027-01-31",
           "venue": "磐田市新造形創造館",
           "hours": "9:30〜17:00",
-          "note": "原則月曜休館（祝日の場合は翌日）。12/28〜1/4休館",
+          "note": "12/28〜1/4休館（1/2・3は見学不可）。通常月曜休館、祝日は開館し翌日休館。",
           "url": "https://www.iwata-souzoukan.jp/news/2026_12gallery/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-31T17:00:00+09:00"
         },
@@ -816,9 +482,9 @@
           "end": "2027-03-28",
           "venue": "御前埼灯台・マリンパーク御前崎・道の駅風のマルシェ御前崎ほか",
           "hours": "各施設の営業時間内",
-          "note": "スマートフォンで事前登録。御前崎から愛知県田原市まで巡る企画。施設の営業日と応募条件は公式案内へ。",
-          "url": "https://area.jaf.or.jp/drive/stamp-rally/chubu/shizuoka_stamprally_no1714",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "note": "御前崎市観光協会主催、スマートフォンで参加登録。21スポットのうち10個以上で抽選応募。施設の営業日・応募条件を公式案内で確認。",
+          "url": "https://hamamatsu-daisuki.net/information/7462/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -828,36 +494,23 @@
           "end": "2027-01-13",
           "venue": "掛川市立中央図書館",
           "hours": "9:00〜17:00（水・木19:00まで）",
-          "note": "入場無料。葛布の反物や歴史資料を展示。月曜・12/28〜1/4休館。",
+          "note": "入場無料。葛布の反物や歴史資料を展示。12/28〜1/4休館（1/2・3は見学不可）、月曜休館。",
           "url": "https://www.kakegawa-kankou.com/news/27300/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
-          "area": "湖西",
-          "title": "海湖館 牡蠣小屋 プレオープン",
-          "start": "2026-12-19",
-          "end": "2026-12-27",
-          "venue": "今切体験の里 海湖館",
-          "hours": "10:00〜14:00（月曜休み）",
-          "note": "予約受付あり。牡蠣は有料で、売り切れ次第早めに終了する場合があります。",
-          "url": "https://hamanako-kosai.jp/news-event/13388/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T14:00:00+09:00"
-        },
-        {
           "area": "浜松",
-          "title": "触感ラボ：植物たちの「ひっつき」ナノ・テクノロジー",
+          "title": "冬の企画展「みんなで熱中！ものづくり」",
           "start": "2026-12-19",
-          "end": "2027-01-06",
-          "venue": "浜松科学館 ギャラリースペース",
-          "hours": "9:30〜17:00",
-          "note": "植物の種のとげなどを触って分かる図で観察。展示無料（常設展入場券が必要）。12/28〜1/3は休館。",
-          "url": "https://www.mirai-ra.jp/event/45069/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "end": "2027-01-11",
+          "venue": "浜松科学館 ホール",
+          "hours": "10:00〜12:00／14:00〜16:30（各回30分前に受付終了）",
+          "note": "参加費500円。12/28〜1/3、1/7、1/8は閉場。1/9・10は開催予定。予約・定員等は公式案内を確認。",
+          "url": "https://www.mirai-ra.jp/event/45271/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
-          "endsAt": "2027-01-06T17:00:00+09:00"
+          "endsAt": "2027-01-11T16:30:00+09:00"
         },
         {
           "area": "袋井",
@@ -873,222 +526,6 @@
         },
         {
           "area": "浜松",
-          "title": "サザンクロス夜市",
-          "start": "2026-12-25",
-          "end": "2026-12-26",
-          "venue": "砂山銀座サザンクロス商店街",
-          "hours": "16:00〜20:00",
-          "note": "商店街の夜市。飲食等の料金は各店で確認。雨天決行。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "endsAt": "2026-12-26T20:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "テレビ誕生100周年 イ号テレビ受像実演",
-          "start": "2026-12-25",
-          "end": "2026-12-27",
-          "venue": "浜松科学館 光ゾーン",
-          "hours": "各日11:30〜、14:00〜（約15分）",
-          "note": "ブラウン管での受像実演と解説。参加無料、別途常設展入場券が必要。",
-          "url": "https://www.mirai-ra.jp/event/45383/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "マルシェ・ド・ソラモ",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜松市ギャラリーモール ソラモ",
-          "hours": "9:00〜15:00",
-          "note": "三遠南信の特産品などの市。開催日が変更になる場合あり。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T15:00:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "音と光の防災フェスティバル",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "磐田市民文化会館「かたりあ」",
-          "hours": "防災コンサート10:00〜10:45、光の演出17:30〜20:00（予定）",
-          "note": "無料。防災コンサートやプロジェクションマッピングを実施。ピアノ出演募集は終了、一箱本棚古本市は出店見合わせ。",
-          "url": "https://www.kataria.jp/event/5032",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T20:00:00+09:00"
-        },
-        {
-          "area": "袋井",
-          "title": "月見分館のおはなし会",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "月見の里学遊館 2階子ども室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "菊川",
-          "title": "小中高生プレイルーム：ピニャータであそぼう",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "菊川児童館（プラザけやき2階）",
-          "hours": "13:30〜14:30",
-          "note": "小中高生対象、当日受付13:00〜13:30",
-          "url": "https://kiku-syakyou.or.jp/board_type/%E5%B0%8F%E4%B8%AD%E9%AB%98%E7%94%9F%E3%83%97%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%BC%E3%83%A0-12%E6%9C%88/",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T14:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z"
-        },
-        {
-          "area": "掛川",
-          "title": "松ヶ岡（旧山﨑家住宅）一般公開",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "松ヶ岡（旧山﨑家住宅）",
-          "hours": "10:00〜15:00",
-          "note": "見学無料。",
-          "url": "https://www.kakegawa-kankou.com/news/10782/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T15:00:00+09:00"
-        },
-        {
-          "area": "袋井",
-          "title": "浅羽図書館のおはなし会",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浅羽図書館 2階視聴覚室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "御前崎",
-          "title": "浜岡原子力館 ミニイベント「工作教室」",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜岡原子力館",
-          "hours": "9:00〜16:00（最終受付15:30）",
-          "note": "12/26開始、材料がなくなり次第終了。27日以降の実施は会場へ確認。",
-          "url": "https://www.chuden.co.jp/topics/event/eve_202612_03.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T16:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "夜の科学館 2026（12月）",
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "venue": "浜松科学館みらいーら",
-          "hours": "17:01〜20:00",
-          "note": "高校生以上。常設展は大人600円・高校生300円、特別投映等は別料金。当日入場券の販売は19:30まで。",
-          "url": "https://www.mirai-ra.jp/event/40744/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-26T20:00:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "NDAディスクドッグ大会",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "竜洋海洋公園 多目的広場",
-          "hours": "競技8:00〜16:00予定",
-          "note": "競技の事前申込は12/16 13時まで。当日参加枠に上限あり。主催案内の駐車料は1日1台500円。",
-          "url": "https://www.discdog.co.jp/detail/261226_iwata.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "はままつ演劇フェスティバル 高校演劇選抜公演",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "なゆた・浜北 3階なゆたホール",
-          "hours": "26日15:00〜18:30、27日13:00〜17:45",
-          "note": "入場無料。磐田南高校は26日、掛川西高校は27日に上演。開場は各15分前。",
-          "url": "https://www.hcf.or.jp/shiminkyodo/gekitotsu/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T17:45:00+09:00"
-        },
-        {
-          "area": "御前崎",
-          "title": "ユウユウシアター 12月の上映",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "浜岡原子力館 ユウユウシアター",
-          "hours": "10:30・15:00 クリスマス作品／13:30 しまじろう",
-          "note": "無料。定員150人、当日整理券が必要。",
-          "url": "https://www.chuden.co.jp/hamaoka-pr/theater/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "冬休み体験館",
-          "start": "2026-12-26",
-          "end": "2026-12-27",
-          "venue": "浜松市博物館",
-          "hours": "9:00〜15:30",
-          "note": "クイズラリー、木簡の解説、火起こしなど。企画別に当日整理券や材料費が必要。事前予約が終了した企画は参加できない場合があります。",
-          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/26kikakutaikenn/taikennkoza.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T15:30:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "芋フェス",
-          "start": "2026-12-26",
-          "end": "2026-12-30",
-          "venue": "NEOPASA浜松（下り） 屋外イベントスペース",
-          "hours": "各日10:00〜17:00",
-          "note": "入場無料。飲食は別途。小雨決行、荒天中止。一般道からはぷらっとパークを利用できます。",
-          "url": "https://sapa.c-nexco.co.jp/topics?id=5475",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-30T17:00:00+09:00"
-        },
-        {
-          "area": "浜松",
-          "title": "肉ハマ祭",
-          "start": "2026-12-26",
-          "end": "2026-12-30",
-          "venue": "NEOPASA浜松（上り） 屋外イベントスペース",
-          "hours": "各日10:00〜17:00",
-          "note": "入場無料。飲食は別途。小雨決行、荒天中止。一般道からはぷらっとパークを利用できます。",
-          "url": "https://sapa.c-nexco.co.jp/topics?id=5475",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-30T17:00:00+09:00"
-        },
-        {
-          "area": "掛川",
-          "title": "つま恋イルミネーション",
-          "start": "2026-12-26",
-          "end": "2027-01-03",
-          "venue": "つま恋リゾート彩の郷",
-          "hours": "12月17:00／1月17:30点灯〜21:00（最終入場20:30）",
-          "note": "12/26〜1/3は大人2,000円、小学生1,000円。駐車料金は別。",
-          "url": "https://hmihotelgroup.com/sainosato/illumination/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2027-01-03T21:00:00+09:00"
-        },
-        {
-          "area": "浜松",
           "title": "天浜線 年末年始の転車台・鉄道歴史館見学",
           "start": "2026-12-26",
           "end": "2027-01-03",
@@ -1096,7 +533,7 @@
           "hours": "午前中（詳細は公式案内）",
           "note": "見学ツアーは12/28を除き予約不要。乗車体験は毎日午前、定員50名・予約制。料金・実施時刻は公式案内で確認。",
           "url": "https://tenhama.co.jp/events/37118/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1109,82 +546,7 @@
           "note": "高校生以上700円、中学生以下無料。12/29〜1/1休館、1/4開館。観覧券でクイズ・ワークショップ参加可。",
           "url": "https://www.kakegawa-kankou.com/news/27383/",
           "endsAt": "2027-02-28T17:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "Mite Mite Day（ミテ ミテ デー）",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "浜松科学館 みらいーらルームほか",
-          "hours": "体験10:00〜11:30／特別ショー10:45・15:30（各約20分）",
-          "note": "予約不要、体験無料（常設展の入場券が必要）。特別ショーはサイエンスステージ。",
-          "url": "https://www.mirai-ra.jp/event/45077/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "磐田",
-          "title": "みんなの昆虫学校～脱皮と羽化～",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "磐田市竜洋昆虫自然観察公園",
-          "hours": "10:30〜11:30",
-          "note": "体験無料。定員12組、先着予約。入園料は施設案内へ。",
-          "url": "https://ryu-yo.jp/event/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T11:30:00+09:00"
-        },
-        {
-          "area": "掛川",
-          "title": "掛川SANrise 忘れんぼうサンタのクリスマスプロギング",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "掛川市駅前公園",
-          "hours": "10:00〜12:00（9:30受付）",
-          "note": "無料、定員50人・主催ページから要申込。仮装は任意。中止時は申込者へのメールや主催SNSで案内。",
-          "url": "https://www.city.kakegawa.shizuoka.jp/sdgs/news/1249563.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "weather",
-          "endsAt": "2026-12-27T12:00:00+09:00"
-        },
-        {
-          "area": "袋井",
-          "title": "袋井図書館のおはなし会",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "袋井図書館 2階視聴覚室",
-          "hours": "10:00・10:30・11:00（対象年齢別）",
-          "note": "申込不要。年齢は目安。",
-          "url": "https://lib.city.fukuroi.shizuoka.jp/kids/event-story",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled"
-        },
-        {
-          "area": "浜松",
-          "title": "第5回 NEW TANOSHII!!! FES.",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "浜松城公園 中央芝生広場",
-          "hours": "11:00〜19:00",
-          "note": "入場無料。11月から延期された振替開催。",
-          "url": "https://hamamatsu-machinaka.jp/news/55080/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
-          "status": "scheduled",
-          "endsAt": "2026-12-27T19:00:00+09:00"
-        },
-        {
-          "area": "磐田",
-          "title": "磐田吹奏楽団 みんなのコンサート",
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "venue": "なぎの木会館 いさだホール",
-          "hours": "13:00開場／13:30開演",
-          "note": "入場無料。",
-          "url": "https://iwata-wind-ensemble.wepage.com/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1196,7 +558,7 @@
           "hours": "10:00〜（なくなり次第終了）",
           "note": "各日先着200名。レジャーシートか豚汁引換券のいずれか。豚汁引換11:00〜13:00。入園料別途。",
           "url": "https://e-flowerpark.com/news/event/46340/",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1208,7 +570,7 @@
           "hours": "各日8:30〜15:30",
           "note": "お寺に伝わる灯明を元火にして餅を焼く正月行事。",
           "url": "https://www.mori-kanko.jp/eventdetail/daitouinmochiyaki.2026.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T15:30:00+09:00"
         },
@@ -1222,7 +584,7 @@
           "note": "先着100名に記念品（各日）。1/2はリカオン11時、バイソン餌やり13:15（先着20組）。1/3はクマ11:30、ヤマアラシ13:30。入園料別途。",
           "url": "https://hamazoo.net/",
           "endsAt": "2027-01-03T16:30:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1235,7 +597,7 @@
           "note": "約1,200体のひな飾り、室内ぼたん園。拝観700円、小学生以下無料。",
           "url": "https://www.city.fukuroi.shizuoka.jp/soshiki/syougyou/1/matsuri/10990.html",
           "endsAt": "2027-03-31T17:00:00+09:00",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1247,7 +609,7 @@
           "hours": "13:00頃から",
           "note": "国指定の民俗行事。開始は目安。変更の有無は市の案内を確認。",
           "url": "https://www.city.hamamatsu.shizuoka.jp/bunkazai/yamatosato.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1259,7 +621,7 @@
           "hours": "14:00頃から",
           "note": "国指定の民俗行事。開始は目安。変更の有無は市の案内を確認。",
           "url": "https://www.city.hamamatsu.shizuoka.jp/bunkazai/yamatosato.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1269,9 +631,9 @@
           "end": "2027-01-03",
           "venue": "小國神社",
           "hours": "13:00〜",
-          "note": "見学無料。稲作の作業を演じて新年の豊作を祈る神事。",
+          "note": "観覧無料。稲作の作業を演じる神事。混雑が予想されるため帰路の交通を事前に確認。",
           "url": "https://mori-kanko.jp/eventdetail/taasobisaiokunijinjya.2026.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled"
         },
         {
@@ -1283,9 +645,60 @@
           "hours": "9:00〜16:30",
           "note": "浮世絵「双筆五十三次」の前期展示。大人400円、小中学生150円。期間中の休館日は施設の案内へ。",
           "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/bunka_shogaigakushu/3614.html",
-          "checkedAt": "2026-12-25T22:48:19.598Z",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
           "status": "scheduled",
           "endsAt": "2027-02-07T16:30:00+09:00"
+        },
+        {
+          "area": "浜松",
+          "title": "第58回浜松市子どもの市展（第1期）",
+          "start": "2027-01-06",
+          "end": "2027-01-11",
+          "venue": "浜松市美術館",
+          "hours": "9:30〜17:00（最終入館16:30）",
+          "note": "市立幼稚園・小学校などの美術作品を展示。市は公共交通の利用を推奨。料金等は公式案内を確認。",
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamakyo-c/en-gakkounotorikumi/kodomonoshiten.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-11T17:00:00+09:00"
+        },
+        {
+          "area": "湖西",
+          "title": "にこフェス2027",
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "venue": "新所子育て支援センター にこりん",
+          "hours": "9:00〜11:45／13:00〜16:00",
+          "note": "未就学児と家族（小学生の兄姉も可）。参加無料、事前申込不要。昼は閉館、駐車場に限りあり。",
+          "url": "https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/kosodate/mokutekibetsu/kodomotoasobu/19967.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-09T16:00:00+09:00"
+        },
+        {
+          "area": "湖西",
+          "title": "人形劇「ももたろう」",
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "venue": "湖西市立中央図書館 2階視聴覚室",
+          "hours": "10:30〜11:00",
+          "note": "図書館ボランティアによる人形劇。申し込み不要。料金等は公式案内を確認。",
+          "url": "https://www.lib.kosai.shizuoka.jp/event/4882/",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled",
+          "endsAt": "2027-01-09T11:00:00+09:00"
+        },
+        {
+          "area": "掛川",
+          "title": "初釜茶会",
+          "start": "2027-01-10",
+          "end": "2027-01-10",
+          "venue": "清水邸庭園 湧水亭",
+          "hours": "具体的な時間は公式案内を確認",
+          "note": "どなたでも参加可。呈茶料金が必要（金額は未確認）。",
+          "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/1023397.html",
+          "checkedAt": "2026-12-27T23:11:11.411Z",
+          "status": "scheduled"
         }
       ]
     }
