@@ -18,6 +18,31 @@
   const url = s => {
     try {const u=new URL(s); return u.protocol==="https:"&&!u.username&&!u.password ? u.href : null;} catch {return null;}
   };
+// 明示的な施設休館（2026年12月27日に公式案内を照合）。
+// 年を含む範囲で判定し、別年度や別会場の催しには適用しない。
+// 香り: https://iwata-kaori.jp/news/347/ ; 創造館: https://www.iwata-souzoukan.jp/news/2026_12gallery/
+// 浅羽: https://lib.city.fukuroi.shizuoka.jp/asaba ; 葛布: https://www.kakegawa-kankou.com/news/27300/
+// 科学館: https://www.mirai-ra.jp/news/45452/
+const closedVenueDates = new Map([
+  ["磐田市香りの博物館", ["2026-12-28", "2027-01-02"]],
+  ["磐田市新造形創造館", ["2026-12-28", "2027-01-04"]],
+  ["浅羽図書館 展示コーナー前", ["2026-12-28", "2027-01-04"]],
+  ["掛川市立中央図書館", ["2026-12-28", "2027-01-04"]],
+  ["浜松科学館 ギャラリースペース", ["2026-12-28", "2027-01-03"]]
+]);
+function weekendAvailability(x, from, to) {
+  const isoDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+"T00:00:00Z"));
+  if(!isoDate(x.start)||!isoDate(x.end))return {days:[],excluded:false};
+  const first=x.start>from?x.start:from, last=x.end<to?x.end:to;
+  const affected=closedVenueDates.get(x.venue);
+  const days=[];
+  let excluded=false;
+  for(let d=first; d<=last; d=new Date(Date.parse(d+"T00:00:00Z")+86400000).toISOString().slice(0,10)){
+    if(affected && d>=affected[0] && d<=affected[1]) excluded=true;
+    else days.push(d);
+  }
+  return {days, excluded};
+}
   function render() {
     const now=Date.now(), today=localDay(now);
     const weekday = new Date(today+"T00:00:00Z").getUTCDay();
@@ -41,7 +66,7 @@
       for(const [from,to,displayStart] of ranges){
         const candidates=items.filter(x=>x && valid(x.checkedAt,now) &&
           (x.status==="scheduled"||x.status==="weather") && url(x.url) &&
-          x.start<=to && x.end>=from && (!x.endsAt||Date.parse(x.endsAt)>now)).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title,"ja"));
+          x.start<=to && x.end>=from && (!x.endsAt||Date.parse(x.endsAt)>now) && weekendAvailability(x,from,to).days.length).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title,"ja"));
         if(!candidates.length) continue;
         const cluster=document.createElement("li");
         const label=document.createElement("strong");
@@ -52,13 +77,14 @@
           const li=document.createElement("li");
           const a=document.createElement("a");a.href=url(x.url);a.textContent=(code==="enshu"&&x.area?"【"+x.area+"】":"")+x.title;
           const dates=friendly(x.start)+(x.end!==x.start?"〜"+friendly(x.end):"");
-          const details=[dates,x.hours,x.venue,x.note,x.status==="weather"?"天候による変更は主催者発表を確認":""].filter(Boolean);
+          const available=weekendAvailability(x,from,to);
+          const details=[dates,available.excluded?"この週末の開催日："+available.days.map(friendly).join("・"):"",x.hours,x.venue,x.note,x.status==="weather"?"天候による変更は主催者発表を確認":""].filter(Boolean);
           li.append(a,document.createTextNode("　"+details.join("／")));ul.append(li);displayed++;
         }
         cluster.append(ul);list.append(cluster);
       }
       const dateTime=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(region.checkedAt));
-      const thisCount=items.filter(x=>x && valid(x.checkedAt,now) && ["scheduled","weather"].includes(x.status) && url(x.url) && x.start<=sun && x.end>=(today>sat?today:sat) && (!x.endsAt||Date.parse(x.endsAt)>now)).length;
+      const thisCount=items.filter(x=>x && valid(x.checkedAt,now) && ["scheduled","weather"].includes(x.status) && url(x.url) && x.start<=sun && x.end>=(today>sat?today:sat) && (!x.endsAt||Date.parse(x.endsAt)>now) && weekendAvailability(x,today>sat?today:sat,sun).days.length).length;
       set(status,(thisCount?"":"今週末に掲載できる催しは確認できていません。")+
         "公式情報の確認："+dateTime+"（日本時間）。"+(displayed?"変更・中止はリンク先でご確認ください。":""));
     }
