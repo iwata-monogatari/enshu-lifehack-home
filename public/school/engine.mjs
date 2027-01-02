@@ -1,7 +1,7 @@
 // Nodes in hundred-thousandths of a degree relative to (137E,34N).
 const halls={"浜松市役所": [72611, 71078], "浜松市中央区元城町103-2": [72611, 71078], "磐田市役所": [85151, 71788], "磐田市国府台3-1": [85151, 71788], "掛川市役所": [99869, 76902], "掛川市長谷1-1-1": [99869, 76902], "袋井市役所": [92448, 75016], "袋井市新屋1-1-1": [92448, 75016], "湖西市役所": [53088, 71887], "湖西市吉美3268": [53088, 71887], "御前崎市役所": [112813, 63798], "御前崎市池新田5585": [112813, 63798], "菊川市役所": [108457, 75774], "菊川市堀之内61": [108457, 75774], "森町役場": [92709, 83560], "森町森2101-1": [92709, 83560]};
 const stations={浜松駅:[73502,70402],磐田駅:[85227,71022],袋井駅:[92600,74143],掛川駅:[101456,76941],菊川駅:[108567,76177],鷲津駅:[54619,71677],天竜川駅:[77940,71706],遠州森駅:[92427,83111]};
-const normalize=s=>s.normalize('NFKC').replace(/\s/g,'').replace(/^(静岡県|愛知県)/,'').replace(/^周智郡/,'')
+export const normalize=s=>s.normalize('NFKC').replace(/\s/g,'').replace(/^(静岡県|愛知県)/,'').replace(/^周智郡/,'')
  .replace(/[ヶヵ]/g,'ケ').replace(/([一二三四五六七八九十])丁目/g,(_,x)=>' 一二三四五六七八九十'.indexOf(x)+'丁目')
  .replace(/丁目|番地の?|番|号|[−‐ー–―－]/g,'-').replace(/(\d)の(?=\d)/g,'$1-').replace(/-+$/,'');
 export async function locate(raw,names,load,approx){
@@ -38,7 +38,7 @@ export async function locate(raw,names,load,approx){
  return {error:h.full+'まで確認できました。番地・緯度経度を指定するか、代表点での概算を選んでください。'};
 }
 const distance=(x,y)=>Math.hypot(x*.915,y*1.11);
-export function network(bin){
+export function network(bin,walking=false){
  const a=new Uint32Array(bin),n=a[0],start=1+n*2;
  const size=2*(a.length-start)/3;
  const heads=new Int32Array(n).fill(-1),next=new Int32Array(size),to=new Uint32Array(size),speed=new Uint8Array(size),access=new Uint8Array(n);
@@ -50,7 +50,7 @@ export function network(bin){
  }
  for(let i=start;i<a.length;i+=3){
   const u=a[i],v=a[i+1],s=a[i+2];
-  edge(u,v,s);if(!(s&128))edge(v,u,s);
+  if(walking&&(s&128))edge(v,u,s);else edge(u,v,s);if(!(s&128))edge(v,u,s);
  }
  const snap=([x,y])=>{
   let node=-1,best=350**2;
@@ -80,6 +80,7 @@ export function network(bin){
     }
     heap[j]=last;
    }
+   if(walking&&time>14400)break;
    if(time>times[v])continue;
    remaining.delete(v);
    for(let k=heads[v];k!==-1;k=next[k]){
@@ -95,7 +96,8 @@ export function network(bin){
   return origins.map((o,i)=>{
    if(!o)return points[i];
    if(o.node<0||!Number.isFinite(times[o.node]))return {error:'通行できる道路を接続できません。位置を確認してください。'};
-   if(meters[o.node]<50)return {error:'出発地と勤務先の道路上の位置が近すぎて比較できません。'};
+   if(walking&&remaining.has(o.node))return {error:"距離不明"};
+   if(!walking&&meters[o.node]<50)return {error:'出発地と勤務先の道路上の位置が近すぎて比較できません。'};
    return {seconds:times[o.node],meters:meters[o.node],offset:o.offset,goalOffset:goal.offset,label:points[i].label};
   });
  };

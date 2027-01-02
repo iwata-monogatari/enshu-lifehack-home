@@ -3,7 +3,7 @@
 <div class="band"><div class="wrap"><a class="" href="/">トップ</a>　/　学校と通勤<h1>通学区域と朝の通勤時間を比べる</h1></div></div>
 <main class="wrap sub"><link rel="stylesheet" href="/school/style.css">
 <div id="daily">
-<nav><a href="#zones">町名と学校</a><a href="#morning">平日の電車・バス</a><a href="#drive">車での通勤</a></nav>
+<nav><a href="#zones">町名と学校</a><a href="#morning">平日の電車・バス</a><a href="#drive">車通勤と徒歩通学</a></nav>
 <fieldset><legend>比べたい市町を選択</legend><div id="towns"></div><button id="all">全市町に戻す</button></fieldset>
 <section id="zones">
 <h2>この町から通う学校は？</h2>
@@ -22,20 +22,25 @@
 <div id="routes" aria-live="polite"></div>
 <details><summary>時刻表と計算条件</summary><p>2026年3月改正のJR東海・天浜線と10月25日改定の静鉄バスを参照。下の駅名から平日の発車時刻を確認できます。乗り換えは10分以上を確保。掲載便は朝の一部です。年末年始や臨時ダイヤは各社でご確認ください。</p><div id="sources"></div></details>
 </section>
-<section id="drive"><h2>物件から勤務先まで、車で何分？</h2>
+<section id="drive"><h2>物件ごとに通勤と通学を比べる</h2>
 <form id="carCompare" autocomplete="off">
-<p>同じ勤務先までの車の所要時間を、一般道を中心に比べます。朝の出発時刻を変えると到着の目安が変わります。渋滞予測は含みません。</p>
-<label>勤務先の住所<input id="workplace" required maxlength="90" placeholder="浜松市中央区元城町103-2"></label>
+<p>物件住所から通学区域の小中学校を探し、徒歩時間を計算します。勤務先を入れると車での通勤時間も並びます。朝の出発時刻を変えると到着の目安が変わります。渋滞予測は含みません。</p>
+<label>勤務先（任意）<input id="workplace" maxlength="90" placeholder="浜松市中央区元城町103-2"></label>
 <p class="note">市町名から番地までを入力。建物名は不要です。地図に掲載した学校・園の正式名称や、「浜松駅」「磐田駅」などの駅名も使えます。</p>
 <div id="properties"></div>
 <button type="button" id="more">＋ 物件を追加（最大4件）</button>
 <label>朝の出発時刻<input type="time" required id="leave" value="07:30"></label>
 <p><label><input type="checkbox" id="coarse">番地が見つからない場合は町・丁目の代表点で概算する</label></p>
-<button id="runCar">車の所要時間を比較</button> <button type="reset" id="clearDrive">入力を消す</button>
-<p class="note">初回は道路データ約11.5MBと該当する市区町の住所データをダウンロードします。入力住所はブラウザ内で処理します。「経路を確認」を押した場合だけ、その物件と勤務先をGoogle マップに渡します。</p>
+<div id="paces"><label>小学生の歩く速さ<select id="primaryPace"><option value="50">分速50m</option><option value="60" selected>分速60m</option><option value="70">分速70m</option><option value="80">分速80m</option></select></label>
+<label>中学生の歩く速さ<select id="middlePace"><option value="50">分速50m</option><option value="60">分速60m</option><option value="70" selected>分速70m</option><option value="80">分速80m</option></select></label></div>
+<p class="note">学校は通常学級の候補です。指定校や学校指定の通学路は教育委員会・学校にご確認ください。徒歩時間は歩道や生活道路などの経路から計算した目安です。</p>
+<button id="runCar">通勤・通学時間を比較</button> <button type="reset" id="clearDrive">入力を消す</button>
+<p class="note">初回は道路データ（徒歩約8MB、車約11.5MB）と該当する市区町の住所データをダウンロードします。入力住所はブラウザ内で処理します。「車の経路を確認」を押した場合だけ、その物件と勤務先をGoogle マップに渡します。</p>
 <div id="outcome" role="status"></div>
 <details><summary>対象地域と計算方法</summary>
-<p>遠州8市町と、豊橋市・豊川市・新城市・牧之原市・島田市・藤枝市・焼津市の収録範囲。8市町の市役所・町役場名と、駅名は浜松・磐田・袋井・掛川・菊川・鷲津・天竜川・遠州森に対応します。住所の代わりに緯度,経度も入力できます。</p>
+<p>学区は遠州8市町が対象です。市町の通学区域表と町名・丁目を照合し、一部の番地条件を適用します。浜松・湖西・御前崎・菊川・森では、2021年の<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A27-v3_0.html">小学校区</a>・<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A32-v3_0.html">中学校区</a>（国土数値情報、CC BY 4.0）も補助的に使います。旧学区図には推定境界を含みます。自治会や入学年度で変わるため、候補が1校でも指定校の確定には使えません。</p>
+<p>徒歩は車とは別の<a href="/school/local/walk.bin" download>歩行用道路データ（ODbL 1.0）</a>で計算。物件と学校の代表点から道路までの直線分を含め、選んだ分速で割り、分単位で切り上げます。初期値は試算用の仮定です。校門の位置、踏切・信号待ち、通行規制や安全性は現地でご確認ください。学校の位置は国土数値情報と<a href="https://www.city.iwata.shizuoka.jp/shisetsu_guide/kosodate_shisetsu/shougakkou/1016318.html">磐田市の向陽小学校案内</a>を使用。</p>
+<p>車の計算は遠州8市町と、豊橋市・豊川市・新城市・牧之原市・島田市・藤枝市・焼津市の収録範囲。8市町の市役所・町役場名と、駅名は浜松・磐田・袋井・掛川・菊川・鷲津・天竜川・遠州森に対応します。住所の代わりに緯度,経度も入力できます。</p>
 <p>住所の代表点から近くの道路上の点を探し、一方通行を考慮して計算します。道路種別ごとの仮定速度は住宅街19、生活道路12、主要道路29〜48km/hなど。最高速度の数値がある区間ではその値を上限にします。有料と表示された道路と、無料を確認できない高速道路は除外。信号待ち・右左折規制・工事・駐車時間・敷地内の移動は反映しません。現地の交通規制を優先してください。</p>
 <p>住所は<a href="https://dataset.address-br.digital.go.jp/">デジタル庁 アドレス・ベース・レジストリ</a>を加工。学校・園（2021年座標）・駅・庁舎は<a href="https://nlftp.mlit.go.jp/ksj/">国土数値情報（鉄道・市区町村役場等）</a>を加工。道路は<a href="https://download.geofabrik.de/asia/japan/chubu.html">Geofabrik 中部 2027年1月1日版</a>を加工。<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ／ <a href="/school/local/roads.bin" download>道路データ（ODbL 1.0）</a></p>
 </details></form>

@@ -253,7 +253,7 @@ page(
 ${pick.replace('VS','と').replace('比較する　→','比べる')}
 
 </div>
-<div class="paths"><a href="/school/">通学区域と朝の通勤時間</a><a href="/school/#drive">車通勤を比べる</a><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
+<div class="paths"><a href="/school/">通学区域と朝の通勤時間</a><a href="/school/#drive">物件から通勤・通学を比べる</a><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
 <div class="quick-index" aria-label="ページ内の目次">
  <a href="#towns">8市町</a><a href="#land-cost">土地代</a><a href="#browse-homes" data-homes-update>建売住宅を探す</a><a href="#weekend-events" data-events-update>週末イベント</a><a href="#local-column">大石のひとこと</a>
 </div>

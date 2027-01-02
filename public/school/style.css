@@ -53,3 +53,14 @@
 #daily #outcome small{display:block;margin:6px 0}
 #daily #carCompare p{font-size:15px}
 @media(max-width:520px){#daily #carCompare>label,#daily #properties label{display:block}#properties input,#workplace,#leave{display:block;width:100%}}
+#daily #paces{display:flex;flex-wrap:wrap;gap:8px 20px}
+#daily #paces select{min-width:8em}
+#outcome .walkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 6px;padding:12px;background:#f3f6f3}
+.walkGrid b,.walkGrid em,.walkGrid span{display:block}
+.walkGrid b{font-size:14px;color:#4e5c55}
+.walkGrid em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:#075958}
+.walkGrid>div>div+div{border-top:1px solid #c6d2ce;padding-top:6px;margin-top:6px}
+#daily #outcome details label{display:flex;margin:6px 0;gap:1em}
+#daily #outcome details select{max-width:100%}
+#outcome a{display:inline-block;margin:4px 18px 4px 0}
+@media(max-width:620px){#outcome .walkGrid{grid-template-columns:1fr}.walkGrid>div+div{border-top:1px solid #9bb4a8;padding-top:8px}}

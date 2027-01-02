@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {network,locate} from '../public/school/engine.mjs';
+import {assignment,walking} from '../public/school/district.mjs';
+const read=k=>gunzipSync(readFileSync(new URL('../public/school/local/'+k+'.bin',import.meta.url)));
+const names=JSON.parse(read('names')),bounds=JSON.parse(read('districts'));
+const data=JSON.parse(readFileSync(new URL('../public/school/areas.json',import.meta.url)));
+const addresses=['浜松市中央区元城町103-2','磐田市国府台3-1','掛川市長谷1丁目1-1','袋井市新屋1丁目1-1','湖西市吉美3268','御前崎市池新田5585','菊川市堀之内61','周智郡森町森2101-1'];
+const points=await Promise.all(addresses.map(x=>locate(x,names,()=>({}),false)));
+const groups=points.map((p,i)=>assignment(addresses[i],p,names,data,bounds));
+const bytes=read('walk');
+walking(groups,points,network(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),true));
+groups.forEach((g,i)=>console.log(addresses[i],g.schools.map(x=>x.name+' '+x.meters).join('/')));
+const cases=[['浜松市中央区葵西一丁目13番3号','瑞穂小学校'],['浜松市中央区葵西１丁目１３－６','葵西小学校'],['磐田市見付','磐田北小学校'],['菊川市高橋738','小笠南小学校'],['御前崎市白羽6305-9','御前崎小学校'],['掛川市菊浜724','大坂小学校'],['森町飯田3310-1','旭が丘中学校']];
+for(const [addr,expected] of cases)assert.ok(assignment(addr,{},names,data,bounds).schools.some(s=>s.name===expected),addr);
+for(const g of groups)for(const col of [1,2])assert.ok(g.schools.some(s=>s.col===col&&s.meters>0));
+assert.equal(assignment('豊橋市駅前',{},names,data,bounds).schools.length,0);
