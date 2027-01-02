@@ -17,7 +17,7 @@ export const pair = (a, b) =>
     "/compare/" + ids[Math.min(a, b)] + "-vs-" + ids[Math.max(a, b)] + "/",
   path = (m) => "/ranking/" + keys[m.k] + "/" + m.i + "/",
   value = (m, i) =>
-    m.i === 140
+    [140,274,276,325,363,378].includes(m.i)
       ? m.v[i]
         ? "あり"
         : "なし"

@@ -214,7 +214,7 @@ function chart(v, format, dir = "高", raw = null) {
     join(
       order,
       (i) =>
-        `<a class="row" href="${city(i)}"><b>${dir === "並" ? "" : order.findIndex((j) => v[j] === v[i]) + 1 + "位"}</b>${T[i]}${bar(max ? (min < 0 ? (v[i] - min) / (gap || 1) : v[i] / max) * 100 : 0)}<strong>${format(i)}${raw ? "<small>元の値 " + raw[i].toLocaleString("ja-JP") + "</small>" : ""}</strong></a>`,
+        `<a class="row" href="${city(i)}"><b>${dir === "並" ? "" : order.findIndex((j) => v[j] === v[i]) + 1 + "位"}</b>${T[i]}${bar(gap && max ? (min < 0 ? (v[i] - min) / (gap || 1) : v[i] / max) * 100 : max ? 100 : 0)}<strong>${format(i)}${raw ? "<small>元の値 " + raw[i].toLocaleString("ja-JP") + "</small>" : ""}</strong></a>`,
     )
   );
 }
@@ -266,7 +266,7 @@ for (const k of cats) {
       m.t,
       board(m) + ([1,11].includes(m.i)?landBox():"") +
         panel(
-          (m.i === 140
+          ([140,274,276,325,363,378].includes(m.i)
             ? ""
             : "<b>最大と最小の差　" +
               Number(range.toFixed(2)).toLocaleString("ja-JP") +
@@ -529,7 +529,7 @@ page(
       price +
       "</p><p>高いほどよい場合は（値−最小）÷（最大−最小）×100。低いほどよい場合は100から引きます。全て同値なら50点。同値は同順位、差が最大絶対値の5%以内なら「ほぼ横並び」。負数を含む棒は最小を起点に表示。分野別は各観点の単純平均。カードの上位・下位と対決の差は0〜100点に換算した後で判定します。参考値は対象外です。</p><p>診断は下表の倍率で分野内の加重平均を取り、さらに分野ごとの重みで加重平均します。倍率の指定がない項目は1倍。使用項目が3未満の分野の重みは上限5。通勤の選択先だけは参考値を短い順に得点化します。全体の固定順位は設けません。</p>",
   ) +
-    h("更新記録")+panel("2027年1月2日　100観点で公開後、住宅地の平均坪単価と広さ別の試算を追加。土地の取引総額は参考表示に変更。")+h("診断の重み") +
+    h("更新記録")+panel("2027年1月2日　100観点で公開後、住宅地の平均坪単価と広さ別の試算を追加。土地の取引総額は参考表示に変更。<br>同日　着工戸数、用途地域、下水道、人口、医療など27観点を追加（133観点）。")+h("診断の重み") +
     panel(
       join(
         Q,
