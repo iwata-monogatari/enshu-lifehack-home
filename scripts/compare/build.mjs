@@ -89,7 +89,7 @@ function page(u, title, body, label = "遠州8市町の住まい比較", desc = 
   fs.mkdirSync(dir, { recursive: true });
   save(
     u + "index.html",
-    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
+    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="stylesheet" href="/banners.css"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
 <body><header><div class="wrap">${brand}<nav>${nav}${home?link("/#weekend-events","週末イベント"):""}</nav>${link("/shindan/", "相性診断 →", "pill")}<details class="menu"><summary aria-label="メニュー">☰</summary>${nav}${home?link("/#weekend-events","週末イベント"):""}</details></div></header>
 ${home ? "" : `<div class="band"><div class="wrap">${link("/", "トップ")}　/　${label}<h1>${title}</h1></div></div>`}
 <main class="${home ? "home" : "wrap sub"}">${body}</main>
@@ -214,7 +214,7 @@ page(
   "遠州8市町の土地と暮らしを比べる",
   `<div class="wrap">
 <div class="cover">
- <div class="headline"><h1>遠州の土地と<br>暮らしを比べる</h1>
+ <div class="headline"><h1><span>遠州の土地と</span><br><span>暮らしを比べる</span></h1>
  <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、${total}項目を見比べられます。</p>
  </div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>

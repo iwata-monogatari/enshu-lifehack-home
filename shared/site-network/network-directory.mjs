@@ -123,7 +123,7 @@ export function directoryResponse(request, directory = snapshot) {
   const url = new URL(request.url);
   if (url.pathname === CSS_PATH) return new Response(CSS,{headers:{'Content-Type':'text/css; charset=utf-8','Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'}});
   if (url.pathname === PATH || url.pathname === PATH.slice(0,-1)) {
-    const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(localGuide.q)}｜遠州ライフハック｜運営サイト一覧</title><meta name="description" content="${esc(localGuide.a)} 運営サイト一覧も掲載しています。"><link rel="canonical" href="${esc(url.origin+PATH)}"><link rel="stylesheet" href="${CSS_PATH}"><style>body{margin:0;background:#f3f6f8}</style></head><body><main>${renderDirectory(directory,{expanded:true,home:true})}</main></body></html>`;
+    const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(localGuide.q)}｜遠州ライフハック｜運営サイト一覧</title><meta name="description" content="${esc(localGuide.a)} 運営サイト一覧も掲載しています。"><link rel="canonical" href="${esc(url.origin+PATH)}"><link rel="stylesheet" href="${CSS_PATH}"><style>body{margin:0;background:#f3f6f8}</style><link rel="stylesheet" href="/banners.css"></head><body class="feature"><header><div class="mast"><a class="mast-name" href="/">遠州ライフハック</a></div></header><main>${renderDirectory(directory,{expanded:true,home:true})}</main></body></html>`;
     return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
   }
   return null;

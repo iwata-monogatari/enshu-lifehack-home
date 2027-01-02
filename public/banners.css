@@ -1,0 +1,145 @@
+/* Illustrated masthead shared by guides, tools and the directory. */
+body{--navy:#123448;--sun:#ffbf3c;--ivory:#fff5df;--print:url(/images/enshu-print.webp)}
+body>header:first-of-type{
+  margin:0;max-width:none;width:100%;box-sizing:border-box;
+  padding:0;color:var(--navy);background:#ffebc6;position:relative;isolation:isolate;
+  font-family:Arial,"Yu Gothic",Meiryo,sans-serif;z-index:5
+}
+body>header:first-of-type:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(96deg,#ffebc6 0%,#ffebc6 27%,#ffebc6ed 32%,transparent 48%),var(--print) right 53%/73% auto no-repeat
+}
+body>header:first-of-type>.wrap,body>header:first-of-type>.mast{
+  display:flex;align-items:center;justify-content:flex-start;width:min(1140px,91%);
+  gap:10px;min-height:clamp(124px,11vw,180px);height:auto;margin:auto;padding:0
+}
+body>header:first-of-type a{color:inherit}
+body>header:first-of-type :is(.logo,.mast-name){
+  display:inline-flex;align-items:center;position:relative;gap:9px;
+  color:var(--navy);font-size:clamp(25px,2.75vw,46px);line-height:1.35;
+  letter-spacing:-.06em;font-weight:1000;text-decoration:none;white-space:nowrap;
+  text-shadow:0 1px #fff4d0;isolation:isolate
+}
+body>header:first-of-type :is(.logo,.mast-name):after{
+  content:"";position:absolute;left:15%;right:-3%;bottom:9%;height:26%;z-index:-1;
+  background:var(--sun);clip-path:polygon(0 19%,96% 2%,100% 70%,90% 90%,4% 100%)
+}
+body>header:first-of-type .logo img,body>header:first-of-type .mast-name:before{
+  content:url(/images/enshu-mark.svg);width:1.62em;height:1.5em
+}
+body>header:has(.logo){background:var(--navy)}
+@media(min-width:1500px){
+  body>header:first-of-type:before{background:linear-gradient(96deg,#ffebc6 30%,#ffebc6ef 41%,transparent 54%),var(--print) right 49%/65% auto no-repeat}
+}
+@media(min-width:2100px){
+  body>header:first-of-type:before{background-size:100% 100%,1365px auto;background-position:center,calc(50% + 480px) 49%;background-color:#ffebc6}
+  .home .cover figure img{object-position:50% calc(265px - 16vw)}
+}
+body>header:has(.logo):before{bottom:54px;background-color:#ffebc6}
+body>header:has(.logo)>.wrap{display:grid;grid-template-columns:1fr auto;grid-template-rows:clamp(124px,11vw,180px) 54px;gap:0 18px}
+body>header .wrap>.logo{grid-column:1/-1;justify-self:start}
+body>header .wrap>nav{justify-content:space-between;max-width:900px}
+body>header .wrap>nav a{color:white;font-size:15px;letter-spacing:.025em}
+body>header .wrap>.pill{background:var(--sun);color:var(--navy);padding:6px 19px}
+body>header:not(:has(.logo)) :is(.wrap,.mast){flex-wrap:nowrap;align-content:start;justify-content:center;flex-direction:column;align-items:start;gap:3px;font-size:0}
+body>header:not(:has(.logo)) .wrap>:not(.mast-name){font-size:14px;background:#ffebc6e8;padding-inline:4px}
+body>header:not(:has(.logo)){border-bottom:5px solid var(--navy)}
+/* Cover lettering on two pieces of printed paper */
+.home .cover h1{font-size:clamp(43px,4.4vw,72px);line-height:1.5;letter-spacing:.025em}
+.home .cover h1 span{color:var(--navy);background:var(--ivory);text-shadow:none;padding:.02em .22em .09em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.home .cover h1 span:last-child{margin-left:.24em;background:var(--sun)}
+.home .cover h1:after{display:none}
+.home .cover p{margin-top:27px}
+.home .cover{padding-block:45px 55px;min-height:clamp(360px,31vw,530px)}
+.home .cover figure img{object-position:50% 22%}
+body .band{background:#faf8f0;color:var(--navy);padding:23px 0 0}
+body .band:before{display:none}
+body .band a{color:#155575}
+body .band h1,body.feature main h1:not(.ny-hero h1),body.feature>.wrap h1,body.feature #atawi-network-directory .an-guide h1{
+  background:var(--navy);color:white;box-sizing:border-box;border:0;
+  border-left:9px solid var(--sun);padding:19px 24px;
+  margin:12px 0 24px;font:900 clamp(24px,2.5vw,38px)/1.45 Arial,"Yu Gothic",Meiryo,sans-serif;
+  text-wrap:pretty;letter-spacing:.02em;text-align:left;overflow-wrap:anywhere;
+  background-image:repeating-linear-gradient(118deg,transparent 0 7px,#ffffff12 7px 10px);
+  background-size:55px 100%;background-repeat:no-repeat;background-position:right
+}
+body .band .wrap{max-width:880px}
+body .band h1{margin-bottom:0}
+body.feature{background-color:#faf8f0;color:var(--navy);font-family:Arial,"Yu Gothic",Meiryo,sans-serif}
+.home section h2,.sub h2:not(.parcel h2),body.feature main h2:not(#atawi-network-directory h2){
+  background:#f5e6ba;color:var(--navy);border:0;border-left:6px solid #e5a02c;
+  padding:.4em .65em;line-height:1.5;box-sizing:border-box;
+  font-family:Arial,"Yu Gothic",Meiryo,sans-serif;text-align:left;letter-spacing:0
+}
+.home section h2:before,main.sub h2:before{display:none}
+.home .directory>h2,.home #weekend-events>h2{
+  display:flex;align-items:center;isolation:isolate;position:relative;
+  background:var(--banner,#123448);color:white;border:0;min-height:106px;
+  padding:15px 38% 15px 28px;letter-spacing:.045em
+}
+.home :is(.directory,#weekend-events)>h2:after{
+  content:"";position:absolute;inset:0 0 0 54%;z-index:-1;
+  background:var(--scene,url(/images/cities/kakegawa.webp)) center 48%/cover;
+  mask-image:linear-gradient(90deg,transparent,black 35%)
+}
+.home .guides{--banner:#185349;--scene:url(/images/cities/iwata.webp)}
+.home #weekend-events{--banner:#813e26;--scene:url(/images/cities/fukuroi.webp)}
+.home #support-title{--banner:#264a53;--scene:url(/images/cities/kosai.webp)}
+.home .plot h2{font-size:clamp(18px,1.98vw,26px)}
+.home .stories h2{font-size:clamp(20px,2vw,28px)}
+@media(max-width:1100px){
+  body>header:has(.logo):before{bottom:0}
+  body>header:has(.logo)>.wrap{display:flex;min-height:110px}
+  body>header:has(.logo){border-bottom:5px solid var(--navy)}
+  body>header .wrap>.pill{margin-left:auto;box-shadow:0 0 0 2px var(--ivory)}
+  body>header .menu:not([open]) summary{display:grid;place-items:center;width:41px;height:41px;color:var(--navy);background:var(--ivory);border-radius:50%}
+  body>header .menu[open]{z-index:3}
+  body>header:first-of-type:before{background-size:100% 100%,75% auto}
+}
+@media(max-width:760px){
+  body>header:first-of-type>.wrap,body>header:first-of-type>.mast,body>header:has(.logo)>.wrap{
+    width:93%;min-height:100px;gap:10px
+  }
+  body>header:first-of-type:before{
+    background:linear-gradient(102deg,#ffebc6 23%,#ffebc6eb 43%,transparent 62%),var(--print) right center/auto max(100%,24vw) no-repeat;background-color:#ffebc6
+  }
+  body>header:first-of-type :is(.logo,.mast-name){font-size:clamp(18px,4.7vw,28px);gap:4px}
+  body>header:has(.logo)>.wrap{align-items:flex-start;padding-top:12px;box-sizing:border-box}
+  body>header .wrap>.pill{position:absolute;bottom:8px;left:4%;padding:3px 12px;font-size:12px;background:var(--navy);color:white;box-shadow:none}
+  body>header .menu{margin-left:auto}
+  body>header .menu:not([open]) summary{width:37px;height:37px}
+  body>header:not(:has(.logo)) .wrap>:not(.mast-name){font-size:12px}
+  .home .cover{padding:132px 0 36px;min-height:354px}
+  .home .cover h1{font-size:clamp(29px,8.6vw,41px)}
+  .home .cover p{margin-top:18px}
+  .home .cover figure img{object-position:95% 7%}
+  .home .directory>h2,.home #weekend-events>h2{font-size:clamp(18px,4.9vw,24px);min-height:84px;padding:13px 34% 13px 14px;letter-spacing:0;text-wrap:balance}
+  .home :is(.directory,#weekend-events)>h2:after{left:60%}
+  body .band h1,body.feature main h1:not(.ny-hero h1),body.feature>.wrap h1,body.feature #atawi-network-directory .an-guide h1{font-size:clamp(20px,5.7vw,27px);padding:14px;border-left-width:6px}
+  .home section h2,main.sub h2:not(.parcel h2),body.feature main h2:not(#atawi-network-directory h2){font-size:19px}
+}
+main .grid:has(>a[href="/ranking/housing/"],>a[href="/theme/land/"]) a:before{
+  content:"";width:34px;height:34px;flex:none;margin-right:5px;
+  background:url(/images/guide-symbols.svg) var(--symbol,0%) 50% / 1200% 100% no-repeat
+}
+main .grid a small{margin-left:auto}
+main .grid a[href="/ranking/housing/"],main .grid a[href="/theme/house/"]{--symbol:0%}
+main .grid a[href="/ranking/costs/"],main .grid a[href="/theme/budget/"]{--symbol:9.0909%}
+main .grid a[href="/ranking/disaster/"],main .grid a[href="/theme/tsunami/"]{--symbol:18.1818%}
+main .grid a[href="/ranking/access/"],main .grid a[href="/theme/travel/"]{--symbol:27.2727%}
+main .grid a[href="/ranking/children/"],main .grid a[href="/theme/children/"]{--symbol:36.3636%}
+main .grid a[href="/ranking/school/"]{--symbol:45.4545%}
+main .grid a[href="/ranking/medical/"],main .grid a[href="/theme/retire/"]{--symbol:54.5455%}
+main .grid a[href="/ranking/life/"]{--symbol:63.6364%}
+main .grid a[href="/ranking/work/"]{--symbol:72.7273%}
+main .grid a[href="/ranking/population/"],main .grid a[href="/theme/future/"]{--symbol:81.8182%}
+main .grid a[href="/ranking/planning/"]{--symbol:90.9091%}
+main .grid a[href="/ranking/nature/"],main .grid a[href="/theme/land/"]{--symbol:100%}
+main.home .guides .grid a{justify-content:flex-start}
+@media(max-width:760px){
+  main .grid:has(>a[href="/ranking/housing/"],>a[href="/theme/land/"]) a:before{width:27px;height:27px;margin-right:2px}
+  main.sub .grid:has(>a[href="/ranking/housing/"],>a[href="/theme/land/"]){grid-template-columns:1fr}
+  main.home .guides .grid{grid-template-columns:1fr 1fr;gap:0 10px}
+  main.home .guides .grid a{font-size:13px;text-wrap:balance}
+}
+@media(max-width:380px){main.home .guides .grid{grid-template-columns:1fr}}

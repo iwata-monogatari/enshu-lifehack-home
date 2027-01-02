@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" fill="none" stroke="#123448" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(0)"><circle cx="24" cy="18" r="15" fill="#ffd77b" stroke="none"/><path d="M4 21L20 7 36 21M9 18V34H31V18M16 34V23H24V34M27 12V7H31V16"/></g>
+<g transform="translate(40)"><circle cx="24" cy="18" r="15" fill="#a7d9cb" stroke="none"/><path d="M6 13H34V32H6ZM6 13L28 6V13M34 20H24V26H34M28 23H29"/></g>
+<g transform="translate(80)"><circle cx="24" cy="18" r="15" fill="#f7ad88" stroke="none"/><path d="M20 5L37 33H3ZM20 15V23M20 28V29"/></g>
+<g transform="translate(120)"><circle cx="24" cy="18" r="15" fill="#ffd77b" stroke="none"/><path d="M10 29L6 35M30 29L34 35M9 32H31M9 7Q20 3 31 7V27H9ZM9 19H31M20 6V19M14 23H15M25 23H26"/></g>
+<g transform="translate(160)"><circle cx="24" cy="18" r="15" fill="#a7d9cb" stroke="none"/><path d="M20 34C-9 17 9 0 20 14C31 0 49 17 20 34ZM15 20H16M24 20H25M17 24Q20 28 23 24"/></g>
+<g transform="translate(200)"><circle cx="24" cy="18" r="15" fill="#f7ad88" stroke="none"/><path d="M20 12Q12 7 4 9V30Q12 28 20 33Q28 28 36 30V9Q28 7 20 12V33"/></g>
+<g transform="translate(240)"><circle cx="24" cy="18" r="15" fill="#ffd77b" stroke="none"/><path d="M15 5H25V15H35V25H25V35H15V25H5V15H15Z"/></g>
+<g transform="translate(280)"><circle cx="24" cy="18" r="15" fill="#a7d9cb" stroke="none"/><path d="M9 15H31L34 34H6ZM15 18V11A5 5 0 0 1 25 11V18"/></g>
+<g transform="translate(320)"><circle cx="24" cy="18" r="15" fill="#f7ad88" stroke="none"/><path d="M5 12H35V33H5ZM14 12V7H26V12M5 20Q20 26 35 20M18 21V25H22V21Z"/></g>
+<g transform="translate(360)"><circle cx="24" cy="18" r="15" fill="#ffd77b" stroke="none"/><path d="M14 13A6 6 0 1 0 26 13A6 6 0 1 0 14 13M9 34Q9 23 20 23T31 34M5 13Q4 19 10 20M35 13Q36 19 30 20M3 31Q3 25 9 25M37 31Q37 25 31 25"/></g>
+<g transform="translate(400)"><circle cx="24" cy="18" r="15" fill="#a7d9cb" stroke="none"/><path d="M3 15L20 5 37 15ZM8 19V30M16 19V30M24 19V30M32 19V30M4 34H36"/></g>
+<g transform="translate(440)"><circle cx="24" cy="18" r="15" fill="#f7ad88" stroke="none"/><path d="M3 32L16 10 29 32ZM23 22L28 16 37 32H29M11 19L16 21 20 18M26 9A4 4 0 1 0 34 9A4 4 0 1 0 26 9"/></g>
+</svg>
