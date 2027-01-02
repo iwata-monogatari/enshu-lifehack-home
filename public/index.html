@@ -18,7 +18,7 @@
 <form class="pick" action="/compare/"><strong><span aria-hidden="true">⇄</span> 2市町を比べる</strong><select aria-label="比較する市町1"><option value="0" >浜松市</option><option value="1" selected>磐田市</option><option value="2" >掛川市</option><option value="3" >袋井市</option><option value="4" >湖西市</option><option value="5" >御前崎市</option><option value="6" >菊川市</option><option value="7" >森町</option></select><b>と</b><select aria-label="比較する市町2"><option value="0" >浜松市</option><option value="1" >磐田市</option><option value="2" >掛川市</option><option value="3" selected>袋井市</option><option value="4" >湖西市</option><option value="5" >御前崎市</option><option value="6" >菊川市</option><option value="7" >森町</option></select><button>比べる</button></form><script type="module">import {pair} from '/score.js';let f=document.querySelector('.pick'),[a,b]=f.querySelectorAll('select');f.onchange=()=>b.setCustomValidity(a.value===b.value?'異なる市町を選んでください':'');f.onsubmit=e=>{e.preventDefault();location.href=pair(+a.value,+b.value)}</script>
 
 </div>
-<div class="paths"><a href="/school/">通学区域と朝の通勤時間</a><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
+<div class="paths"><a href="/school/">通学区域と朝の通勤時間</a><a href="/school/#drive">車通勤を比べる</a><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
 <div class="quick-index" aria-label="ページ内の目次">
  <a href="#towns">8市町</a><a href="#land-cost">土地代</a><a href="#browse-homes" data-homes-update>建売住宅を探す</a><a href="#weekend-events" data-events-update>週末イベント</a><a href="#local-column">大石のひとこと</a>
 </div>

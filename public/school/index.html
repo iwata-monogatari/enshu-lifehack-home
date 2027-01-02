@@ -22,11 +22,29 @@
 <div id="routes" aria-live="polite"></div>
 <details><summary>時刻表と計算条件</summary><p>2026年3月改正のJR東海・天浜線と10月25日改定の静鉄バスを参照。下の駅名から平日の発車時刻を確認できます。乗り換えは10分以上を確保。掲載便は朝の一部です。年末年始や臨時ダイヤは各社でご確認ください。</p><div id="sources"></div></details>
 </section>
-<section id="drive"><h2>車で何時に家を出る？</h2>
+<section id="drive"><h2>物件から勤務先まで、車で何分？</h2>
+<form id="carCompare" autocomplete="off">
+<p>同じ勤務先までの車の所要時間を、一般道を中心に比べます。朝の出発時刻を変えると到着の目安が変わります。渋滞予測は含みません。</p>
+<label>勤務先の住所<input id="workplace" required maxlength="90" placeholder="浜松市中央区元城町103-2"></label>
+<p class="note">市町名から番地までを入力。建物名は不要です。地図に掲載した学校・園の正式名称や、「浜松駅」「磐田駅」などの駅名も使えます。</p>
+<div id="properties"></div>
+<button type="button" id="more">＋ 物件を追加（最大4件）</button>
+<label>朝の出発時刻<input type="time" required id="leave" value="07:30"></label>
+<p><label><input type="checkbox" id="coarse">番地が見つからない場合は町・丁目の代表点で概算する</label></p>
+<button id="runCar">車の所要時間を比較</button> <button type="reset" id="clearDrive">入力を消す</button>
+<p class="note">初回は道路データ約11.5MBと該当する市区町の住所データをダウンロードします。入力住所はブラウザ内で処理します。「経路を確認」を押した場合だけ、その物件と勤務先をGoogle マップに渡します。</p>
+<div id="outcome" role="status"></div>
+<details><summary>対象地域と計算方法</summary>
+<p>遠州8市町と、豊橋市・豊川市・新城市・牧之原市・島田市・藤枝市・焼津市の収録範囲。8市町の市役所・町役場名と、駅名は浜松・磐田・袋井・掛川・菊川・鷲津・天竜川・遠州森に対応します。住所の代わりに緯度,経度も入力できます。</p>
+<p>住所の代表点から近くの道路上の点を探し、一方通行を考慮して計算します。道路種別ごとの仮定速度は住宅街19、生活道路12、主要道路29〜48km/hなど。最高速度の数値がある区間ではその値を上限にします。有料と表示された道路と、無料を確認できない高速道路は除外。信号待ち・右左折規制・工事・駐車時間・敷地内の移動は反映しません。現地の交通規制を優先してください。</p>
+<p>住所は<a href="https://dataset.address-br.digital.go.jp/">デジタル庁 アドレス・ベース・レジストリ</a>を加工。学校・園（2021年座標）・駅・庁舎は<a href="https://nlftp.mlit.go.jp/ksj/">国土数値情報（鉄道・市区町村役場等）</a>を加工。道路は<a href="https://download.geofabrik.de/asia/japan/chubu.html">Geofabrik 中部 2027年1月1日版</a>を加工。<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ／ <a href="/school/local/roads.bin" download>道路データ（ODbL 1.0）</a></p>
+</details></form>
+<script type="module" src="/school/car.js"></script>
+<h3>実際に走った時間から出発時刻を逆算</h3>
 <p>候補地から勤務先までの経路を地図で開き、平日の朝に時刻を設定してください。地図で調べた時間や実際に走った時間を入れると、出発時刻を比べられます。</p>
 <label>勤務先 <input id="office" placeholder="浜松駅" value="浜松駅"></label>
 <label>到着希望 <input id="arrival" type="time" value="08:30"></label>
-<p class="note">入力内容は保存しません。「経路」を押すとその行の出発地と勤務先がGoogle マップに送られます。渋滞予測の自動取得は行いません。</p>
+<p class="note">入力内容は保存しません。「経路」を押すとその行の出発地と勤務先がGoogle マップに送られます。この逆算欄は手入力用です。</p>
 <div id="cars"></div>
 <h3>通勤で使う道路の混雑時の目安</h3>
 <p class="note">国土交通省の<a href="https://www.mlit.go.jp/road/census/r3/data/csv/kasyo22.csv">令和3年度 道路交通センサス（静岡県・CSV）</a>の区間延長と小型車の朝夕混雑時旅行速度から試算。朝夕を合わせた過去の参考値です。道路名と両端の接続先は調査当時の表記で、矢印は起点側から終点側を示します。通勤経路全体や今朝の所要時間とは異なります。</p>

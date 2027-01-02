@@ -41,3 +41,15 @@
 #towns{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
 @media(max-width:560px){#towns{grid-template-columns:repeat(2,1fr)}}
 #daily p{font-size:15px;line-height:1.8}
+#carCompare{border-bottom:2px solid #204655;padding-bottom:22px;margin-bottom:28px}
+#daily #carCompare>label,#daily #properties label{display:flex;flex-wrap:nowrap;gap:12px;margin:10px 0}
+#carCompare input:not([type=checkbox]){min-height:44px;flex:1}
+#daily #carCompare button{margin:4px 6px 4px 0;font-weight:700}
+#daily #carCompare #more,#daily #carCompare #clearDrive{background:transparent;color:#174b54}
+#daily #carCompare button:disabled{background:#e1e4e1;color:#4b5a5b;cursor:wait}
+#daily #carCompare input[type=checkbox]{flex:none}
+#outcome>div{background:white;border-top:1px solid #b7c6c7;padding:12px;margin:0}
+#outcome strong{display:block;color:#075958;font-size:1.16em}
+#daily #outcome small{display:block;margin:6px 0}
+#daily #carCompare p{font-size:15px}
+@media(max-width:520px){#daily #carCompare>label,#daily #properties label{display:block}#properties input,#workplace,#leave{display:block;width:100%}}
