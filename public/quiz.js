@@ -88,7 +88,7 @@ function result() {
     i = order[0],
     j = order[1];
   let sorted = rows
-    .filter((x) => x.factor > 0)
+    .filter((x) => x.factor > 0 && x.m.s[i] !== null)
     .sort((x, y) => y.factor * (y.m.s[i] - 50) - x.factor * (x.m.s[i] - 50));
   const items = (l) =>
     l

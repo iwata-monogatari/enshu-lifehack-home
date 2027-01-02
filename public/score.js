@@ -17,7 +17,7 @@ export const pair = (a, b) =>
     "/compare/" + ids[Math.min(a, b)] + "-vs-" + ids[Math.max(a, b)] + "/",
   path = (m) => "/ranking/" + keys[m.k] + "/" + m.i + "/",
   value = (m, i) =>
-    m.i === 517 ? (m.v[i]*0.3025).toFixed(1)+"坪（"+m.v[i]+"㎡）" : [140,274,276,325,363,378].includes(m.i)
+    m.v[i] === null ? (m.status?.[i] || "対象外") : m.i === 517 ? (m.v[i]*0.3025).toFixed(1)+"坪（"+m.v[i]+"㎡）" : [140,274,276,325,363,378].includes(m.i)
       ? m.v[i]
         ? "あり"
         : "なし"
@@ -26,10 +26,10 @@ export const pair = (a, b) =>
         : m.v[i].toLocaleString("ja-JP") + (m.u === "—" ? "" : m.u);
 export function prepare(M) {
   for (let m of M) {
-    const lo = Math.min(...m.v),
-      hi = Math.max(...m.v);
+    const valid = m.v.filter(Number.isFinite), lo = Math.min(...valid),
+      hi = Math.max(...valid);
     m.s = m.v.map((x) =>
-      hi === lo ? 50 : (100 * (m.d === "高" ? x - lo : hi - x)) / (hi - lo),
+      x === null ? null : hi === lo ? 50 : (100 * (m.d === "高" ? x - lo : hi - x)) / (hi - lo),
     );
   }
   return M;
@@ -57,7 +57,7 @@ export function profile(M, a) {
   for (let m of M) {
     let i = m.i,
       w = 1;
-    if (m.d === "並" && i !== dest) continue;
+    if (m.d === "並" && i !== dest && !(i === 73 && r === 0)) continue;
     if ([518, 520, 521].includes(i) && b === 1) continue;
     if (
       (i === 534 && buy !== 0) ||
@@ -95,7 +95,12 @@ export function profile(M, a) {
   for (let row of rows) {
     const { m, w } = row;
     row.factor = ((w / sums[m.k]) * weights[m.k]) / total;
-    for (let j = 0; j < 8; j++) scores[j] += m.s[j] * row.factor;
+    for (let j = 0; j < 8; j++) {
+      if (m.s[j] === null) continue;
+      // Inland towns have no coastline. Reweight only the other disaster measures.
+      const norm = r === 0 && m.k === 3 && j >= 6 ? sums[3] / (sums[3] - 20) : 1;
+      scores[j] += m.s[j] * row.factor * norm;
+    }
   }
   return {
     scores,
