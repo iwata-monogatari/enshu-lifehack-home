@@ -198,7 +198,7 @@ const scores = cats.map((k) => {
 const bar = (n) =>
   '<div class="rail"><div style="width:' + n + '%"></div></div>';
 const round = (n) => Number(n.toFixed(1));
-function chart(v, format, dir = "高", raw = null) {
+function chart(v, format, dir = "高", raw = null, id = null) {
   const order = E.slice().sort(
       (a, b) => (v[b] - v[a]) * (dir === "低" ? -1 : 1),
     ),
@@ -214,7 +214,7 @@ function chart(v, format, dir = "高", raw = null) {
     join(
       order,
       (i) =>
-        `<a class="row" href="${city(i)}"><b>${dir === "並" ? "" : order.findIndex((j) => v[j] === v[i]) + 1 + "位"}</b>${T[i]}${bar(gap && max ? (min < 0 ? (v[i] - min) / (gap || 1) : v[i] / max) * 100 : max ? 100 : 0)}<strong>${format(i)}${raw ? "<small>元の値 " + raw[i].toLocaleString("ja-JP") + "</small>" : ""}</strong></a>`,
+        `<a class="row" href="${city(i)}"><b>${dir === "並" ? "" : order.findIndex((j) => v[j] === v[i]) + 1 + "位"}</b>${T[i]}${bar(gap && max ? (min < 0 ? (v[i] - min) / (gap || 1) : v[i] / max) * 100 : max ? 100 : 0)}<strong>${format(i)}${raw ? "<small>" + ([1,2,3,7,268].includes(id) ? "" : "元の値 ") + raw[i].toLocaleString("ja-JP") + ([1,2,3,7].includes(id) ? "円/㎡" : id === 268 ? "人" : "") + "</small>" : ""}</strong></a>`,
     )
   );
 }
@@ -226,7 +226,7 @@ const board = (m) =>
         m.year +
         "　" +
         (m.u === "—" ? "" : m.u),
-    ) + chart(m.v, (i) => val(m, i), m.d, m.raw),
+    ) + chart(m.v, (i) => val(m, i), m.d, m.raw, m.i),
   );
 const source = (m) => (m.url ? link(m.url, m.src) : m.src) + "　" + m.year;
 const hazard =
@@ -284,6 +284,7 @@ for (const k of cats) {
             guidance[k] +
             "</p><p>出典　" +
             source(m) +
+            (m.i === 268 ? "<br>日本医師会 地域医療情報システム（社人研推計）<br>" + join([1,2,3,4,5,6,7], i => link("https://jmap.jp/cities/detail/city/" + [0,22211,22213,22216,22221,22223,22224,22461][i] + (i===5 ? "" : "?pref_id=22"), T[i]) + "　") : "") +
             (m.i === 137 ? "<br>" + link("https://www.city.hamamatsu.shizuoka.jp/documents/176577/93shingi123656marked.pdf", "浜松市の保育所数（5頁）") + " ／ " + link("https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032148557&fileKind=0","年齢別人口") : "") +
             (m.i === 209 ? "<br>" + link("https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040032864&fileKind=0", "森町の小売業計（表2）") : "") +
             (m.i === 524 ? "<br>" + link("https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031865669&fileKind=0", "2018年の空き家数") : "") +
@@ -533,7 +534,7 @@ page(
       price +
       "</p><p>高いほどよい場合は（値−最小）÷（最大−最小）×100。低いほどよい場合は100から引きます。全て同値なら50点。同値は同順位、差が最大絶対値の5%以内なら「ほぼ横並び」。負数を含む棒は最小を起点に表示。分野別は各観点の単純平均。カードの上位・下位と対決の差は0〜100点に換算した後で判定します。参考値は対象外です。</p><p>診断は下表の倍率で分野内の加重平均を取り、さらに分野ごとの重みで加重平均します。倍率の指定がない項目は1倍。使用項目が3未満の分野の重みは上限5。通勤の選択先だけは参考値を短い順に得点化します。全体の固定順位は設けません。</p>",
   ) +
-    h("更新記録")+panel("2027年1月2日　100観点で公開後、住宅地の平均坪単価と広さ別の試算を追加。土地の取引総額は参考表示に変更。<br>同日　着工戸数、用途地域、下水道、人口、医療など27観点を追加（133観点）。<br>同日　持ち家の広さ、税率、通勤先、居住期間など20観点を追加（153観点）。<br>同日　駅数、学童、介護、犯罪認知件数など16観点を追加（169観点）。<br>同日　保育施設、病床、持ち家率、立地適正化計画、フラット35を追加（174観点）。<br>同日　土地取引、農地転用、自然公園、防災区域、高齢世帯の9観点を追加（183観点）。")+h("診断の重み") +
+    h("更新記録")+panel("2027年1月2日　100観点で公開後、住宅地の平均坪単価と広さ別の試算を追加。土地の取引総額は参考表示に変更。<br>同日　着工戸数、用途地域、下水道、人口、医療など27観点を追加（133観点）。<br>同日　持ち家の広さ、税率、通勤先、居住期間など20観点を追加（153観点）。<br>同日　駅数、学童、介護、犯罪認知件数など16観点を追加（169観点）。<br>同日　保育施設、病床、持ち家率、立地適正化計画、フラット35を追加（174観点）。<br>同日　土地取引、農地転用、自然公園、防災区域、高齢世帯の9観点を追加（183観点）。<br>同日　地籍調査の進捗率、2050年の推計人口を追加（185観点）。")+h("診断の重み") +
     panel(
       join(
         Q,
