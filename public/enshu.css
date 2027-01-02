@@ -798,3 +798,143 @@ main details .list a {
 .parcel .rate,.parcel .total{margin:0;padding:0 16px 4px;font-size:14px;color:#435b61;font-weight:500}.parcel .rate strong,.parcel .total strong{display:inline-block;color:var(--ink);font-size:17px;font-weight:800}.parcel .total{padding-bottom:14px}.parcel i{font-style:normal}.parcel .total strong{color:var(--green)}.estimate a p.rate,.estimate a p.total{padding:0}.estimate a p.rate{margin-top:8px}
 @media(max-width:720px){.parcel .rate,.parcel .total{padding:0 9px 3px;font-size:12px}.parcel .rate strong,.parcel .total strong{font-size:14px}.parcel .total{padding-bottom:10px}.estimate{grid-template-columns:repeat(2,1fr);gap:9px}.estimate a{padding:10px}.area{padding:12px;font-size:14px}.area select{padding:8px 5px}.parcel h2{font-size:18px}}
 @media(max-width:380px){.parcel .total strong,.parcel .rate strong{display:block;font-size:15px}.area select{font-size:13px}}
+
+/* 遠州の土地と暮らし */
+body:has(.home){--ink:#172e2a;--green:#11604d;--line:#ced6ce;background:#fcfcf8;color:var(--ink)}
+body:has(.home) header{background:transparent;border-bottom:1px solid var(--line)}
+body:has(.home) .pill{border-radius:2px}
+.home figure{margin:0;min-width:0}
+.home figure img{width:100%;object-fit:cover}
+.home figcaption{text-align:right;font-size:12px;color:#58635d;margin-top:5px}
+.cover,.stories,.plot{display:grid;gap:6%;align-items:center;grid-template-columns:38% 56%}
+.cover{padding:34px 0 42px;grid-template-columns:37% 59%;gap:4%}
+.cover img{aspect-ratio:1.6}
+.cover h1{font-size:clamp(36px,4vw,56px);line-height:1.33;letter-spacing:.035em}
+.cover p{margin:22px 0 32px;max-width:23em;line-height:1.9}
+.home .pick{display:flex;gap:9px;flex-wrap:nowrap;background:none;box-shadow:none;border:none;margin:0;padding:0}
+.cover .pick strong{display:none}
+.cover .pick :is(select,button){font-size:15px;min-width:0;padding:0 8px;border-radius:2px;height:48px}
+.cover .pick button{padding:0 20px;white-space:nowrap}
+.cover .pick select{background:white}
+.home section,.plot{margin:0;padding:50px 0;border-top:2px solid var(--ink)}
+.home h2,.plot h2{font-size:clamp(23px,2.25vw,32px);letter-spacing:.025em;margin:0 0 24px}
+.plot{grid-template-columns:31% 63%;align-items:start;row-gap:20px;font-variant-numeric:tabular-nums}
+.plot .ledger{grid-row:1/3;grid-column:2}
+.plot .basis{font-size:13px;line-height:1.85;color:#50635b}
+.basis a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+.meter{margin-top:26px}
+.units,.limits{display:flex;align-items:center;justify-content:space-between}
+.units{margin:6px 0 14px;font-weight:700}
+.units button{background:transparent;border:1px solid #8b9f95;font-size:21px;border-radius:50%;width:42px;height:42px;color:var(--green);padding:0}
+.units button:disabled{opacity:.35}
+.units b{font-size:40px;line-height:1.4}
+.units span{margin-left:8px;font-weight:400}
+.meter input{margin:0;width:100%;cursor:pointer;accent-color:var(--green);display:block;height:25px}
+.limits,.meter label,.ledger>div{font-size:13px;color:#53645c}
+.ledger>*{display:grid;grid-template-columns:34% 24% 42%;align-items:center;text-align:right;border-bottom:1px solid var(--line);padding:8px 0}
+.ledger>div{padding-top:0;border-color:#829087}
+.ledger>* span:first-child{display:flex;align-items:center;gap:14px}
+.ledger a{font-size:17px;color:inherit;line-height:2}
+.ledger a:hover,.home .grid a:hover,.stories>div>a:hover{color:var(--green);background:#eef3eb}
+.ledger a span+span{font-weight:400}
+.ledger img{width:64px;height:40px;object-fit:cover}
+.ledger strong{position:relative;display:block;color:var(--green);font-size:20px}
+.ledger strong:before{content:"";background:#85b59a;position:absolute;top:48%;height:6px;left:7%;width:calc((93% - 115px) * var(--fraction,0))}
+.sub .plot{margin:28px 0;padding:28px 0;display:block}
+.sub .plot .meter{max-width:370px;margin:18px 0}
+.sub .basis{margin-top:16px}
+.stories{grid-template-columns:44% 50%}
+.stories img{aspect-ratio:1.35}
+.stories>div>a,.home .grid a{padding:12px 0;display:flex;align-items:center;justify-content:space-between;font-size:16px;line-height:1.65;color:var(--ink);border:0;border-bottom:1px solid var(--line);box-shadow:none;transform:none;border-radius:0;background:none}
+.stories>div>a:after{content:'›';color:#986039;font-size:20px;line-height:1}
+.home .grid a:after{display:none}
+.home .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4%}
+.home .guides .grid{grid-template-columns:repeat(4,1fr)}
+.home .grid small{color:#616c64;font-weight:400}
+.inquiry{display:inline-block;margin-top:26px;border-bottom:1px solid}
+.home h3{font-size:18px;margin:22px 0 12px}
+.places{display:flex;flex-wrap:wrap;gap:12px 22px}
+.towns{padding-bottom:48px}
+.towns span{margin-right:5px}
+.home+footer{background:#193c35;color:#e2e8dd;margin:0;padding:42px 0}
+.home+footer a,.home+footer p,.home+footer summary{color:inherit}
+.home+footer p{font-size:13px}
+.home+footer .foot{border-block:1px solid #527067;padding:18px 0}
+.weektools{display:flex;gap:24px;align-items:center;border-bottom:1px solid #75847e}
+.weektools button,.more{border-radius:0;padding:12px 0;color:var(--ink);background:none}
+.weektools button{border-bottom:4px solid transparent}
+.weektools button[aria-pressed=true]{border-color:#b04b22;color:#a8421b}
+.weektools button span{margin-left:12px}
+.weektools select{margin-left:auto;padding:7px;background:white;border:1px solid var(--line);border-radius:0}
+.outing{display:grid;grid-template-columns:18% 8% 44% 23% 7%;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+.outing b{color:#954021;font-size:14px}
+.outing a{font-size:17px;color:var(--ink)}
+.outing>div{padding-right:18px}
+.outing>div span{display:block;color:#56635e}
+.outing details{background:none;border:0;padding:0;margin:0;overflow:visible;border-radius:0;justify-self:end}
+.outing details[open]{grid-column:1/-1;justify-self:stretch}
+.outing summary{color:var(--green);text-align:right}
+.more{color:var(--green);border-bottom:1px solid;padding-bottom:4px}
+[data-weekend-status]{font-size:13px;color:#53645c}
+@media(max-width:980px){
+.cover{grid-template-columns:45% 51%}
+.cover img{aspect-ratio:1.1}
+.plot{grid-template-columns:36% 60%;column-gap:4%}
+.ledger img{width:44px;height:36px}
+.ledger a,.ledger strong{font-size:16px}
+.ledger>* span:first-child{gap:6px}
+.home .grid,.home .guides .grid{grid-template-columns:1fr 1fr}
+.outing{grid-template-columns:21% 10% 58% 11%;align-items:start}
+.outing .hours{grid-area:2/3}
+.outing details{grid-area:1/4}
+.outing details[open]{grid-row:3}
+}
+@media(max-width:760px){
+.cover,.stories,.plot{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.cover{padding:14px 0 32px}
+.cover figure{order:-1}
+.cover img{aspect-ratio:2.1}
+.cover h1{font-size:clamp(30px,8.6vw,40px);line-height:1.4}
+.cover h1 br{display:inline}
+.cover p{margin:10px 0 17px;font-size:14px;max-width:none}
+.cover .pick :is(select,button){padding:0 5px;font-size:14px;height:44px}
+.cover .pick button{padding-inline:12px;width:auto;flex:none}
+.home section,.sub .plot{padding:30px 0}
+.home h2,.plot h2{margin-bottom:16px;font-size:22px}
+.meter{margin-top:0}
+.units b{font-size:30px}
+.units{margin-bottom:4px}
+.ledger>*{grid-template-columns:37% 28% 35%}
+.ledger img{width:36px;height:32px}
+.ledger a,.ledger strong{font-size:14px}
+.ledger>div{font-size:12px}
+.ledger strong:before{display:none}
+.stories img{aspect-ratio:2}
+.home .grid a,.stories>div>a{font-size:14px;gap:4px}
+.home .grid small{font-size:12px}
+.home .directory:not(.guides) .grid{grid-template-columns:1fr}
+.weektools{gap:12px;font-size:14px}
+.weektools button span{display:block;font-size:12px;margin:0}
+.outing{grid-template-columns:auto 1fr auto;gap:4px 12px;padding:14px 0}
+.outing b,.outing>span{font-size:13px}
+.outing>div,.outing .hours{grid-column:1/-1;grid-row:auto;padding:0}
+.outing a{font-size:16px}
+.outing details{grid-column:3}
+.outing details[open]{grid-row:4}
+.places{gap:10px 16px;font-size:14px}
+}
+@media(max-width:370px){
+.ledger img{width:26px;height:26px}
+.ledger>div{font-size:11px}
+.ledger a{font-size:13px}
+.weektools{gap:8px}
+.weektools select{font-size:13px;padding:7px 1px}
+.home .guides .grid{grid-template-columns:1fr}
+}
+
+@media(min-width:761px){
+ .home .plot h2{font-size:clamp(20px,2.35vw,29px)}
+}
+@media(min-width:981px) and (max-width:1120px){
+ body:has(.home) header nav{gap:13px}
+}

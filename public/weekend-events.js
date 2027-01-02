@@ -43,6 +43,71 @@ function weekendAvailability(x, from, to) {
   }
   return {days, excluded};
 }
+  function planner(list,status,region,ranges,now) {
+    const element=(tag,text,cls)=>{
+      const node=document.createElement(tag);
+      if(cls) node.className=cls;
+      if(text) node.textContent=text;
+      return node;
+    };
+    const short=d=>Number(d.slice(5,7))+'/'+Number(d.slice(8));
+    const stamp=s=>new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(s));
+    const weeks=ranges.map(([from,to])=>region.events.filter(x=>x && valid(x.checkedAt,now) &&
+      ["scheduled","weather"].includes(x.status) && url(x.url) && (!x.endsAt||Date.parse(x.endsAt)>now) &&
+      weekendAvailability(x,from,to).days.length)
+      .sort((a,b)=>a.end.localeCompare(b.end)||Number(a.start>from)-Number(b.start>from)||b.start.localeCompare(a.start)||a.title.localeCompare(b.title,"ja")));
+    const tools=element('div','','weektools'), rows=element('div'), filter=element('select');
+    filter.setAttribute('aria-label','市町で絞り込む');
+    filter.add(new Option('全市町',''));
+    for(const city of new Set(region.events.map(x=>x.area))) filter.add(new Option(city==='森町'?city:city+'市',city));
+    filter.value=list.dataset.city||'';
+    const tabs=weeks.map((week,i)=>{
+      const [,end,start]=ranges[i];
+      const button=element('button',i?'次の週末':'今週末');
+      button.append(element('span',short(start)+' – '+short(end)));
+      button.onclick=()=>{ list.dataset.week=i; draw(); };
+      tools.append(button);
+      return button;
+    });
+    tools.append(filter);
+    filter.onchange=()=>{list.dataset.city=filter.value;draw();};
+    list.append(tools,rows);
+    function draw(){
+      const index=Number(list.dataset.week||0);
+      const [from,to]=ranges[index];
+      tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+      const results=weeks[index].filter(x=>!filter.value||x.area===filter.value);
+      rows.replaceChildren();
+      if(!results.length) rows.append(element('p','この週末に掲載できる催しはありません。'));
+      const more=element('button','','more');
+      let n=0;
+      function next(){
+        more.remove();
+        for(const x of results.slice(n,n+6)){
+          const days=weekendAvailability(x,from,to).days;
+          const row=element('div','','outing');
+          const title=element('a',x.title);
+          title.href=url(x.url);
+          const details=element('details');
+          details.append(element('summary','詳細'),element('p',[friendly(x.start)+(x.start===x.end?'':'〜'+friendly(x.end)),x.note,x.status==='weather'?'天候による変更は主催者発表をご確認ください。':'','公式情報を確認 '+stamp(x.checkedAt)].filter(Boolean).join('　')));
+          const date=days.map(d=>short(d)+(new Date(d).getUTCDay()?'(土)':'(日)')).join('・');
+          const info=element('div');
+          info.append(title,element('span',x.venue));
+          row.append(element('b',date),element('span',x.area),info,element('div',x.hours,'hours'),details);
+          rows.append(row);
+          n++;
+        }
+        if(n<results.length){
+          more.textContent='さらに'+Math.min(results.length-n,6)+'件を見る（残り'+(results.length-n)+'件）';
+          rows.append(more);
+        }
+      }
+      more.onclick=next;
+      next();
+      set(status,'最終更新 '+stamp(region.checkedAt)+'　変更・中止は各イベント名から主催者の案内をご確認ください。');
+    }
+    draw();
+  }
   function render() {
     const now=Date.now(), today=localDay(now);
     const weekday = new Date(today+"T00:00:00Z").getUTCDay();
@@ -56,12 +121,19 @@ function weekendAvailability(x, from, to) {
       const layout=g.dataset.weekendLayout;
       const region=payload?.regions?.[code];
       const ranges=[[today>sat?today:sat,sun,sat],[followingSat,followingSun,followingSat]];
+      const version=region?.checkedAt+'-'+ranges[0][0]+'-'+Math.floor(now/60000);
+      if(g.hasAttribute("data-planner") && region && valid(region.checkedAt,now) && list.dataset.version===version) continue;
+      list.dataset.version=version;
       list.replaceChildren();
       if(!region||!valid(region.checkedAt,now)){
         set(status,"最新の情報を確認できていません。お出かけ前に主催者の公式情報をご確認ください。");
         continue;
       }
       const items=Array.isArray(region.events)?region.events:[];
+      if(g.hasAttribute("data-planner")){
+        planner(list,status,region,ranges,now);
+        continue;
+      }
       let displayed=0;
       for(const [from,to,displayStart] of ranges){
         const candidates=items.filter(x=>x && valid(x.checkedAt,now) &&

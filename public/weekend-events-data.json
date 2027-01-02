@@ -3,7 +3,7 @@
   "regions": {
     "morimachi": {
       "name": "森町",
-      "checkedAt": "2027-01-01T23:10:27.000Z",
+      "checkedAt": "2027-01-01T23:48:40.134Z",
       "events": [
         {
           "area": "森町",
@@ -554,7 +554,7 @@
     },
     "hamamatsu": {
       "name": "浜松",
-      "checkedAt": "2027-01-01T23:12:08.000Z",
+      "checkedAt": "2027-01-02T03:12:44.266Z",
       "events": [
         {
           "area": "浜松",
@@ -781,12 +781,38 @@
           "checkedAt": "2027-01-01T23:11:13.000Z",
           "status": "scheduled",
           "endsAt": "2027-01-11T16:00:00+09:00"
+        },
+        {
+          "area": "浜松",
+          "title": "凧あげ IN フルーツパーク",
+          "start": "2027-01-02",
+          "end": "2027-01-03",
+          "venue": "はままつフルーツパーク時之栖 西エリア サッカー場",
+          "hours": "11:00〜15:00（受付14:30まで）",
+          "note": "雨天中止。凧の持ち込み可。持ち込みでも1人500円、3歳未満無料。別途入園料が必要です。",
+          "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/278",
+          "endsAt": "2027-01-03T15:00:00+09:00",
+          "checkedAt": "2027-01-02T03:12:42.882Z",
+          "status": "weather"
+        },
+        {
+          "area": "浜松",
+          "title": "浜松ニューイヤーコンサート",
+          "start": "2027-01-10",
+          "end": "2027-01-10",
+          "venue": "サーラ音楽ホール",
+          "hours": "12:45開場、13:30開演",
+          "note": "富士山静岡交響楽団。一般3,000円、学生1,000円（25歳以下の大学生まで）。全席指定、未就学児は入場できません。残席は主催者へご確認ください。",
+          "url": "https://www.hcf.or.jp/facilities/music-hall/event/detail/?id=31017",
+          "endsAt": null,
+          "checkedAt": "2027-01-02T03:12:44.266Z",
+          "status": "scheduled"
         }
       ]
     },
     "kikugawa": {
       "name": "菊川",
-      "checkedAt": "2026-12-31T23:16:40.965Z",
+      "checkedAt": "2027-01-01T23:48:40.134Z",
       "events": [
         {
           "area": "菊川",
@@ -1081,7 +1107,7 @@
     },
     "enshu": {
       "name": "遠州",
-      "checkedAt": "2027-01-01T23:12:08.000Z",
+      "checkedAt": "2027-01-02T03:12:44.266Z",
       "events": [
         {
           "area": "磐田",
@@ -2112,6 +2138,32 @@
           "checkedAt": "2027-01-01T23:11:13.000Z",
           "status": "scheduled",
           "endsAt": "2027-01-11T16:00:00+09:00"
+        },
+        {
+          "area": "浜松",
+          "title": "凧あげ IN フルーツパーク",
+          "start": "2027-01-02",
+          "end": "2027-01-03",
+          "venue": "はままつフルーツパーク時之栖 西エリア サッカー場",
+          "hours": "11:00〜15:00（受付14:30まで）",
+          "note": "雨天中止。凧の持ち込み可。持ち込みでも1人500円、3歳未満無料。別途入園料が必要です。",
+          "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/278",
+          "endsAt": "2027-01-03T15:00:00+09:00",
+          "checkedAt": "2027-01-02T03:12:42.882Z",
+          "status": "weather"
+        },
+        {
+          "area": "浜松",
+          "title": "浜松ニューイヤーコンサート",
+          "start": "2027-01-10",
+          "end": "2027-01-10",
+          "venue": "サーラ音楽ホール",
+          "hours": "12:45開場、13:30開演",
+          "note": "富士山静岡交響楽団。一般3,000円、学生1,000円（25歳以下の大学生まで）。全席指定、未就学児は入場できません。残席は主催者へご確認ください。",
+          "url": "https://www.hcf.or.jp/facilities/music-hall/event/detail/?id=31017",
+          "endsAt": null,
+          "checkedAt": "2027-01-02T03:12:44.266Z",
+          "status": "scheduled"
         }
       ]
     }

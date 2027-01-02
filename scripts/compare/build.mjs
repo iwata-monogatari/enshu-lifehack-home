@@ -73,11 +73,11 @@ function page(u, title, body, label = "遠州8市町の住まい比較", desc = 
   save(
     u + "index.html",
     `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
-<body><header><div class="wrap">${brand}<nav>${nav}</nav>${link("/shindan/", "相性診断 →", "pill")}<details class="menu"><summary aria-label="メニュー">☰</summary>${nav}</details></div></header>
+<body><header><div class="wrap">${brand}<nav>${nav}${home?link("/#weekend-events","週末イベント"):""}</nav>${link("/shindan/", "相性診断 →", "pill")}<details class="menu"><summary aria-label="メニュー">☰</summary>${nav}${home?link("/#weekend-events","週末イベント"):""}</details></div></header>
 ${home ? "" : `<div class="band"><div class="wrap">${link("/", "トップ")}　/　${label}<h1>${title}</h1></div></div>`}
 <main class="${home ? "home" : "wrap sub"}">${body}</main>
 <footer><div class="wrap">${brand}<p>運営　富士ヶ丘サービス株式会社　静岡県知事 (2) 第14083号<br>当サイトは民間の地域情報サイトです。制度や申請条件は各市町にご確認ください。</p><div class="foot">${link("/data/", "出典と計算方法")}${link("/#albums", "懐かし写真館")}${link("/#support-title", "実家・介護の相談")}${link("/feed.xml", "RSS")}${link("/network-sites/", "運営サイト・ツール一覧")}</div>${home ? read("credits.html") : ""}</div></footer>
-${quiz ? '<script type="module" src="/quiz.js"></script>' : tracker}${home ? '<script defer src="/weekend-events.js"></script>' : ""}</body></html>`,
+${quiz ? '<script type="module" src="/quiz.js"></script>' : tracker}${home ? '<script defer src="/weekend-events.js?v=2"></script>' : ""}</body></html>`,
   );
 }
 const pick = `<form class="pick" action="/compare/"><strong><span aria-hidden="true">⇄</span> 2市町を比べる</strong>${join([1, 3], (v, j) => `${j ? "<b>VS</b>" : ""}<select aria-label="比較する市町${j + 1}">${join(T, (t, i) => `<option value="${i}" ${i === v ? "selected" : ""}>${t}</option>`)}</select>`)}<button>比較する　→</button></form><script type="module">import {pair} from '/score.js';let f=document.querySelector('.pick'),[a,b]=f.querySelectorAll('select');f.onchange=()=>b.setCustomValidity(a.value===b.value?'異なる市町を選んでください':'');f.onsubmit=e=>{e.preventDefault();location.href=pair(+a.value,+b.value)}</script>`;
@@ -150,17 +150,26 @@ const tips = [
   "少数の取引で中央値が変わります。敷地の広さや前面道路をそろえて比べましょう。",
 ];
 const money=(i,n=50)=>Math.round(A[1].raw[i]*n/3025).toLocaleString('ja-JP')+'万円'
+
 function landBox(indices=E,photos=false){
  const a=A[1]
- return `<section class="parcel"><h2>住宅地の坪単価と土地代の目安</h2>
- <div class="area"><label>土地の広さ　<select aria-label="土地の広さ" data-area>${join(Array.from({length:37},(_,i)=>20+i*5),n=>'<option '+(n===50?'selected':'')+' value="'+n+'">'+n+'坪（約'+Math.round(n*400/121)+'㎡）</option>')}</select></label><small>広さを変えると土地代が変わります</small></div>
- <div class="${photos?'cards':'estimate'}" aria-live="polite">${join(indices,i=>link(city(i),`${photos?'<img src="/images/cities/'+I[i]+'.webp" alt="">':''}<div><b>${T[i]}</b> <span aria-hidden="true">↗</span></div><p class="rate">坪単価 <strong>${a.v[i].toFixed(1)}万円</strong></p><p class="total"><i>50坪</i>で約 <strong data-yen="${a.raw[i]}">${money(i)}</strong></p>`))}</div>
- <p class="note">静岡県の2026年7月の住宅地平均地価から試算。1坪は約3.31㎡です。土地代は丸める前の単価で計算し、建物・造成・諸費用は含みません。実際の売出価格は地区や接道条件などで変わります。 ${link(path(a),'坪単価の一覧')} ／ ${link(a.url,'県の地価調査')}</p></section>
- <script src="/area.js" defer></script>`
+ return `<section class="plot" ${photos?'id="towns"':''}>
+ <div><h2>住宅地の坪単価と土地代</h2>
+ <div class="meter"><label for="space">土地の広さ</label>
+ <div class="units"><button type="button" data-step="-5" aria-label="5坪減らす">−</button>
+ <output for="space"><b>50</b> 坪 <span>約165㎡</span></output>
+ <button type="button" data-step="5" aria-label="5坪増やす">＋</button></div>
+ <input id="space" type="range" min="20" max="200" step="5" value="50" data-area>
+ <div class="limits"><span>20坪</span><span>200坪</span></div></div></div>
+ <div class="ledger">
+ <div><span>市町</span><span>平均坪単価</span><span><b data-size>50坪</b>の目安</span></div>
+ ${join(indices,i=>link(city(i),`<span>${photos?'<img src="/images/cities/'+I[i]+'.webp" alt="">':''}${T[i]}</span><span>${a.v[i].toFixed(1)}万円</span><strong data-yen="${a.raw[i]}" style="--fraction:${a.raw[i]/Math.max(...a.raw)}">${money(i)}</strong>`))}
+ </div>
+ <div class="basis">静岡県の2026年7月の住宅地平均地価をもとに、丸める前の単価で試算。建物・造成費・諸費用は含みません。実際の価格は地区や接道条件によって変わります。<br>${link(path(a),'坪単価の一覧')}　${link(a.url,'県の地価調査')}</div>
+ </section><script src="/area.js?v=2" defer></script>`
 }
-const spotlight = [1, 16, 44, 89, 155, 550],
-  topper = (id, txt) =>
-    '<div class="sectiontitle">' + tag(id) + h(txt) + "</div>";
+const spotlight = [1, 16, 44, 89, 155, 550];
+const topics = ['住宅地の坪単価は？','土地と建物を合わせた取引額は？','水道を月20㎥使うといくら？','震度7の想定地域はどのくらい？','15歳未満1万人あたりの小児科の数は？','役所から浜松駅まで車で何キロ？'];
 const guidance = [
   "",
   "土地の広さや接道、建物の築年をそろえて近隣の取引を見ましょう。",
@@ -178,18 +187,30 @@ const guidance = [
 ];
 const price =
   "森町・御前崎市は取引件数が少ないため参考値です。建物付き取引には店舗・工場・倉庫も含みます。";
+
 page(
   "/",
-  "遠州8市町、買う前に比べる。",
-  `<div class="hero"><div class="wrap"><div class="kicker">静岡県西部　／　住まい選びガイド</div><h1>遠州<span>8</span>市町、<br>買う前に比べる。</h1><p>土地の価格、子育て、通勤、災害。<br>${M.length}の観点から、家族に合うまちを探そう。</p>${cta} <em>約2分・登録不要</em></div><aside>菊川市　茶畑と東海道新幹線</aside></div>
-<div class="wrap">${pick}<section id="towns">${topper("CITY GUIDE", "8市町のカルテ")}${landBox(E,true)}</section>
-<section>${topper("RANKING", "注目の比較")}${grid(join(spotlight, metric))}${h("分野から選ぶ")}${groups}</section>
-<section>${topper("GUIDES", "目的から探す")}${themesGrid}</section>
-${panel(h("候補のまちが見えてきたら") + consult)}
-<section id="weekend-events" data-weekend-events="enshu">${topper("WEEKEND", "遠州の今週末のイベント")}<p data-weekend-status></p><ul data-weekend-list></ul>${link("/weekend-events/", "市町別の週末イベントを見る →")}</section>
-<section id="albums">${h("季節の特集と懐かし写真館")}${grid(link("/seasonal/2026-winter/hatsumode-hatsuuri-2027/", "初詣・初売り 2027") + link("/seasonal/2026-winter/waste-calendar/", "年末年始のごみ収集") + link("/seasonal/2026-winter/", "冬のお出かけ特集") + link("/photos/enshu-stations/", "遠州8市町の鉄道アルバム") + join(E, (i) => link("https://" + I[i] + "alb.atawi.link/" + (i ? "" : "features/"), T[i] + "の懐かし写真館")))}</section>
-<section id="support-title">${h("実家・空き家・介護の相談")}${grid(link("https://fudosan.atawi.link/?utm_source=enshu_lifehack&utm_medium=referral&utm_campaign=support_section#apply", "実家カルテを申し込む") + link("https://kaigo.atawi.link/visit/", "介護・住まいの見学相談") + link("https://shinchikubukken.atawi.link/", "新築分譲住宅を探す"))}</section>
-<div class="foot">${join(E, (i) => link("https://" + I[i] + ".enshu-lifehack.com/", '<span aria-hidden="true">' + emoji[i] + "</span>" + T[i] + "の暮らしナビ"))}</div></div>`,
+  "遠州8市町の土地と暮らしを比べる",
+  `<div class="wrap">
+<div class="cover">
+ <div><h1>遠州の土地と<br>暮らしを比べる</h1>
+ <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、${M.length}項目を見比べられます。</p>
+ ${pick.replace('VS','と').replace('比較する　→','比べる')}</div>
+ <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
+</div>
+${landBox(E,true)}
+<section class="stories"><figure><img src="/images/cities/omaezaki.webp" alt="御前崎市の風景"><figcaption>御前崎市</figcaption></figure>
+<div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section>
+<section class="directory"><h2>分野別の比較</h2>${groups.replaceAll("観点","項目")}</section>
+<section class="directory guides"><h2>住まい選びの手引き</h2>${themesGrid}${link(contact,"土地・家の購入を相談する","inquiry")}</section>
+<section id="weekend-events" data-weekend-events="enshu" data-planner>
+<h2>遠州の週末イベント</h2><div data-weekend-list></div>
+<p data-weekend-status></p>${link("/weekend-events/", "市町別の週末イベント一覧")}</section>
+<section id="albums" class="stories"><figure><img src="/images/cities/morimachi.webp" alt="森町の風景"><figcaption>森町</figcaption></figure>
+<div><h2>冬の遠州</h2>${link("/seasonal/2026-winter/hatsumode-hatsuuri-2027/", "初詣・初売り 2027") + link("/seasonal/2026-winter/waste-calendar/", "年末年始のごみ収集") + link("/seasonal/2026-winter/", "冬のお出かけ特集") + link("/photos/enshu-stations/", "遠州8市町の鉄道アルバム")}
+<h3>懐かし写真館</h3><div class="places">${join(E, i=>link("https://" + I[i] + "alb.atawi.link/" + (i ? "" : "features/"), T[i]))}</div></div></section>
+<section id="support-title" class="directory">${h("実家・空き家・介護の相談")}${grid(link("https://fudosan.atawi.link/?utm_source=enshu_lifehack&utm_medium=referral&utm_campaign=support_section#apply", "実家カルテを申し込む") + link("https://kaigo.atawi.link/visit/", "介護・住まいの見学相談") + link("https://shinchikubukken.atawi.link/", "新築分譲住宅を探す"))}</section>
+<h3>市町別の暮らしナビ</h3><div class="places towns">${join(E, (i) => link("https://" + I[i] + ".enshu-lifehack.com/", '<span aria-hidden="true">' + emoji[i] + "</span>" + T[i]))}</div></div>`,
 );
 const scores = cats.map((k) => {
   const a = M.filter((m) => m.k === k && m.d !== "並");
