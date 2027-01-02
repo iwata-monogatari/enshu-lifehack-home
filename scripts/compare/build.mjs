@@ -51,13 +51,16 @@ const details = load("details");
 const total = (details.rows.length + M.length).toLocaleString("ja-JP");
 fs.mkdirSync(pub+"/search",{recursive:true});
 save("/search/data.json", JSON.stringify({...details, main:M}));
+function tateuriUrl(placement) {
+  return "https://tateuri.atawi.link/?utm_source=enshu_lifehack&amp;utm_medium=referral&amp;utm_campaign=land_to_home&amp;utm_content=" + placement;
+}
 function findBox(towns="", home=false){
  return `<form class="findbox" action="/search/" role="search">
 ${towns?'<input type="hidden" name="cities" value="'+towns+'">':''}
  <label for="query">${home?'どんな条件で探しますか？':total+'項目と住宅地を検索'}</label>
  <div><input type="search" id="query" name="q" placeholder="例　磐田駅 50坪 900万円以内"><button>検索</button></div>
  ${link("/search/"+(towns?'?cities='+towns:''),"市町・予算から絞り込む")}
- <div class="shortcuts">${link("/search/?view=land"+(towns?"&cities="+towns:""),"町名・駅別の坪単価")}${link("/search/?view=keep&keep=155,136,139,145,170,149"+(towns?"&cities="+towns:""),"小児科と保育料")}${link("/search/?view=keep&keep=550,127,32222185-22130,128"+(towns?"&cities="+towns:""),"浜松への通勤")}${link("/search/?view=keep&keep=88,89,90,386,387"+(towns?"&cities="+towns:""),"地震・液状化")}</div>
+ <div class="shortcuts">${link("/search/?view=land"+(towns?"&cities="+towns:""),"町名・駅別の坪単価")}${link("/search/?view=keep&keep=155,136,139,145,170,149"+(towns?"&cities="+towns:""),"小児科と保育料")}${link("/search/?view=keep&keep=550,127,32222185-22130,128"+(towns?"&cities="+towns:""),"浜松への通勤")}${link("/search/?view=keep&keep=88,89,90,386,387"+(towns?"&cities="+towns:""),"地震・液状化")}${home ? `<a class="new-homes" href="${tateuriUrl("home_search")}">新築建売を探す <span aria-hidden="true">↗</span></a>` : ""}</div>
  </form>`
 }
 const nav =
@@ -180,6 +183,10 @@ function landBox(indices=E,photos=false){
  ${join(indices,i=>link(city(i),`<span>${photos?'<img src="/images/cities/'+I[i]+'.webp" alt="">':''}${T[i]}</span><span>${a.v[i].toFixed(1)}万円</span><strong data-yen="${a.raw[i]}" style="--fraction:${a.raw[i]/Math.max(...a.raw)}">${money(i)}</strong>`))}
  </div>
  <div class="basis">静岡県の2026年7月の住宅地平均地価をもとに、丸める前の単価で試算。建物・造成費・諸費用は含みません。実際の価格は地区や接道条件によって変わります。<br>${link(path(a),'坪単価の一覧')}　${link(a.url,'県の地価調査')}</div>
+ <a class="homes-link" href="${tateuriUrl(photos ? "home_plot" : "land_plot")}">
+  <span><strong>静岡県西部の新築建売住宅</strong>今の家賃と月々の返済額を比べながら、物件の写真や間取りを見られます。</span>
+  <b>TATEURIで物件を見る <span aria-hidden="true">↗</span></b>
+ </a>
  </section><script src="/area.js?v=2" defer></script>`
 }
 const spotlight = [1, 16, 44, 89, 155, 550];

@@ -1071,3 +1071,21 @@ footer{background:#eeebdd;border-top:1px solid var(--line)}
   .cover figure img{object-position:50% calc(265px - 16vw)}
   .cover figure:before{background:linear-gradient(90deg,#091d2ed9,#0c1d2599 40%,transparent 74%),linear-gradient(0deg,#0c232a99,transparent 32%)}
 }
+
+.tools .shortcuts .new-homes{font-weight:700;color:var(--ink);text-decoration-color:#d38a13;text-decoration-thickness:2px}
+.plot .homes-link{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:24px 0 0;border-top:1px dashed #989882;margin-top:12px;
+  color:var(--ink);font-size:14px;font-weight:500;line-height:1.7
+}
+.homes-link strong{display:block;font-size:clamp(18px,2vw,23px);margin-bottom:5px}
+.homes-link b{flex:none;background:var(--ochre);padding:12px 20px;border-radius:5px;font-size:16px}
+.homes-link b span{margin-left:8px}
+.homes-link:is(:hover,:focus-visible){text-decoration:none}
+.homes-link:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+.sub .homes-link{margin-top:26px}
+@media(max-width:760px){
+  .plot .homes-link{flex-direction:column;align-items:stretch;gap:14px;padding-top:18px}
+  .homes-link b{text-align:center;font-size:15px;padding-inline:5px}
+  .tools .shortcuts .new-homes{grid-column:1/-1;justify-self:start;padding:6px 0}
+}
