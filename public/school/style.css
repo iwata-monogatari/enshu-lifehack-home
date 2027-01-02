@@ -1,0 +1,43 @@
+#daily{max-width:970px;margin:auto;line-height:1.8;overflow-wrap:anywhere}
+#daily nav,#towns,#daily fieldset{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center}
+#daily a{color:#005a72;text-decoration:underline;text-underline-offset:.22em}
+#daily nav{padding-bottom:18px}
+#daily fieldset{padding:15px;background:#f4f6f4;border:0;margin:12px 0;min-width:0}
+#daily legend,#daily label,#daily summary{font-weight:700}
+#daily summary{cursor:pointer;padding:8px 0;color:#005a72}
+#daily label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-right:8px}
+#daily input,#daily select,#daily button{font:inherit;font-size:16px;max-width:100%;min-width:0;border:1px solid #809699;border-radius:3px;padding:6px;background:white;color:inherit}
+#daily button{cursor:pointer;background:#173e49;color:white;padding-inline:14px}
+#daily input[type=checkbox]{width:20px;height:20px;accent-color:#065a64}
+#daily section{margin:32px 0 48px;scroll-margin-top:80px}
+#daily h2{font-size:clamp(21px,4vw,30px);border-top:3px solid;padding-top:12px}
+#daily h3{margin:0;font-size:20px}
+#daily ul{padding:0;list-style:none;margin:0}
+#daily li{padding:10px 0;border-bottom:1px dotted #b8c6ca}
+#daily small,#daily .note{color:#435d65;font-size:14px;font-weight:400}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;align-items:start}
+#results article,.trip,.car{border-top:1px solid #91a5a7;padding:12px 0}
+#results article:only-child{grid-column:1/-1}
+#daily small,#sources a{display:inline-block}
+#daily .trip small{display:block}
+.trip,.car:not([hidden]){display:grid;align-items:center;gap:10px;grid-template-columns:6em 1fr auto}
+.trip strong,.car output{font-weight:bold;font-size:20px;color:#905111;font-variant-numeric:tabular-nums}
+.car:not([hidden]){grid-template-columns:6em minmax(0,1fr) 5em 8em 7em}
+.car input[type=number]{width:5em}
+@media(max-width:740px){
+#results{grid-template-columns:1fr}
+#daily .car:not([hidden]){grid-template-columns:4.5em minmax(0,1fr) 4em}
+#daily .car label{grid-column:2}
+#daily .trip{grid-template-columns:1fr auto}
+#daily .trip span{grid-column:1/-1;grid-row:2}
+#daily label{margin:4px 0}
+#daily .car output{font-size:15px}
+}
+
+#daily .road{border-top:1px solid #bcc;padding:10px 0}#daily .road label{display:flex;max-width:100%;margin:0}#daily .road select{width:min(100%,580px)}#daily .road output{display:block}
+#daily select{letter-spacing:normal;min-width:10em}
+#daily #limit{width:10em}
+#daily #dest{width:13em}
+#towns{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+@media(max-width:560px){#towns{grid-template-columns:repeat(2,1fr)}}
+#daily p{font-size:15px;line-height:1.8}

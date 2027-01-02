@@ -183,7 +183,7 @@ function localView(i){
  <h3>気をつけたい点</h3><p>${describe(good.at(-1))}</p><p>${note}</p>
  <small>地価・料金・災害・医療・通勤の9項目から、8市町内で相対的に上位と下位の例を表示。医療と地元就業率は大きい順、ほかは小さい順です。</small>
  <blockquote>${quote}<cite>大石浩之　${link(url,article+"の記事から")}</cite></blockquote>
- <div class="paths">${link("/search/?cities="+I[i]+"&view=land&tool=geo","町名別の地図") + link("/search/?cities="+I[i]+"&tool=cost","資金計画") + link("/search/?cities="+I[i]+"&tool=sale","物件と相談")}</div></section>`;
+ <div class="paths">${link("/school/?cities="+I[i],"通学区域と朝の通勤") + link("/search/?cities="+I[i]+"&view=land&tool=geo","町名別の地図") + link("/search/?cities="+I[i]+"&tool=cost","資金計画") + link("/search/?cities="+I[i]+"&tool=sale","物件と相談")}</div></section>`;
 }
 const tips = [
   "中央区の駅周辺と天竜区の山間部では通勤条件が変わります。候補地の住所から経路を調べましょう。",
@@ -253,7 +253,7 @@ page(
 ${pick.replace('VS','と').replace('比較する　→','比べる')}
 
 </div>
-<div class="paths"><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
+<div class="paths"><a href="/school/">通学区域と朝の通勤時間</a><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
 <div class="quick-index" aria-label="ページ内の目次">
  <a href="#towns">8市町</a><a href="#land-cost">土地代</a><a href="#browse-homes" data-homes-update>建売住宅を探す</a><a href="#weekend-events" data-events-update>週末イベント</a><a href="#local-column">大石のひとこと</a>
 </div>
@@ -532,7 +532,7 @@ for (const i of E) {
     page(
       pair(i, j),
       title,
-      `<div class="paths">${link("/search/?cities="+I[i]+","+I[j]+"&view=land&tool=geo","2市町の地図") + link("/search/?cities="+I[i]+","+I[j]+"&tool=cost","総額を比較") + link("/search/?cities="+I[i]+","+I[j]+"&tool=sale","物件と相談")}</div>` +findBox(I[i]+","+I[j])+panel(
+      `<div class="paths">${link("/school/?cities="+I[i]+","+I[j],"通学区域と朝の通勤") + link("/search/?cities="+I[i]+","+I[j]+"&view=land&tool=geo","2市町の地図") + link("/search/?cities="+I[i]+","+I[j]+"&tool=cost","総額を比較") + link("/search/?cities="+I[i]+","+I[j]+"&tool=sale","物件と相談")}</div>` +findBox(I[i]+","+I[j])+panel(
         '<div class="duo">' +
           link(city(i), T[i]) +
           tag("分野別スコア") +
@@ -684,6 +684,10 @@ page("/search/","条件で探す・市町を比べる",
 page(eveningPath, "磐田市と袋井市、夕方5時半に仕事を終えて、子どものお迎えと買い物を済ませたら、何時に家に帰れるだろう？",
   `<article class="evening-story">${read("iwata-fukuroi-evening.html")}</article>`,
   "比較ブログ　第1回", "夕飯はカレーにしよう。磐田市と袋井市の放課後児童クラブを手がかりに、火曜日の帰り道を考えます。");
+const places=load(pub+'/search/places');
+places.schools=load(pub+'/school/areas').schools.filter(x=>x[4]).map(([i,k,n,a,xy])=>[...xy,n,k,i]);
+save('/search/places.json',JSON.stringify(places));
+page('/school/', '通学区域と朝の通勤時間を比べる', read('school.html'), '学校と通勤');
 let xml = read(pub + "/sitemap.xml")
   .split("<!-- comparison -->")[0]
   .split("</urlset>")[0]

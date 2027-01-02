@@ -21,7 +21,7 @@ export function planner(root,lookup,params){
  const box=$('#decision');
  const number=(k,title,v,max,step=1)=>`<label>${title}<input type="number" min="0" max="${max}" step="${step}" id="${k}" value="${v}"></label>`;
  box.innerHTML=`<div class="routebar">${pick('geo','地図で比較')+pick('cost','総額・月々')+pick('sale','販売物件')+pick('ask','相談メモ')}</div>
- <div id="reasons"></div>
+ <p><a id="schoolRoute" href="/school/">町名から通学区域を調べる・朝の通勤時間を比べる →</a></p><div id="reasons"></div>
  <div class="sheet" id="geo" hidden><h2>住宅地と学校、浸水想定</h2>
  <div class="layers"><label>重ねる情報 <select id="risk"><option value="">浸水想定を非表示</option><option value="flood">洪水（想定最大規模）</option><option value="tsunami">津波浸水想定</option></select></label>
  <label><input type="checkbox" id="school" checked> 学校・園</label><button id="fit" type="button">全体を見る</button></div>
@@ -29,7 +29,7 @@ export function planner(root,lookup,params){
  <label for="areaFocus">町名・調査時点で地点を選択<select id="areaFocus"></select></label>
  <div id="pointinfo"></div><div id="picks"></div>
  <p class="caveat">浸水想定は区域の目安です。色がなくても安全とは限りません。未整備・未読込の範囲があります。避難先と経路は自治体の最新資料で確認してください。<a href="https://disaportal.gsi.go.jp/hazardmapportal/legend.pdf">浸水深の凡例（PDF）</a></p>
- <p class="caveat">国土数値情報の<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html">学校データ（2021年）</a>、地価公示・県地価調査（2026年）を加工。学校・園は青い点。指定校や現在の開校状況を示すものではありません。</p></div>
+ <p class="caveat">国土数値情報の<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html">位置情報（2021年）</a>、地価公示・県地価調査（2026年）を加工。青い点は静岡県の令和8年度学校名簿と名称・住所を照合できた学校・園のみ。通学区域は町名でご確認ください。</p></div>
  <div class="sheet" id="cost" hidden><h2>土地と建物、いくらになる？</h2>
  <label>試算の基準 <select id="basecity"></select></label>
  <div class="calc">${number('build','建物（万円）',2200,100000)+number('prep','造成・外構（万円）',150,100000)+number('fees','諸費用（万円）',200,100000)+number('cash','自己資金（万円）',300,100000)+number('rate','年利（%）',1.5,30,.01)+number('years','期間（年）',35,50)+number('rent','今の家賃（円／月）',80000,5000000)}</div>
@@ -117,7 +117,7 @@ export function planner(root,lookup,params){
   selected=p;
   $('#basecity').value=p.city;$('#stockcity').value=p.city;
   const [lat,lng]=places.coords[p.index];
-  $('#pointinfo').innerHTML=`<strong>${esc(p.addr)}</strong>　2026年${p.month}月　${data.size}坪で約${fmt(Math.round(p.history[0]*data.size/3025))}万円<br><button id="pinDistrict">この地点を比較に追加</button> ${pick('cost','この地点で試算')} ${pick('sale','この市町の物件')} <a href="https://disaportal.gsi.go.jp/maps/index.html?ll=${lat},${lng}&z=15&base=pale&layerset=${$('#risk').value==='tsunami'?'tsunami':'flood'}">重ねるハザードマップ ↗</a>`;
+  $('#pointinfo').innerHTML=`<strong>${esc(p.addr)}</strong>　2026年${p.month}月　${data.size}坪で約${fmt(Math.round(p.history[0]*data.size/3025))}万円<br><a href="/school/?cities=${ids[p.city]}">この市町の通学区域・朝の通勤</a> <button id="pinDistrict">この地点を比較に追加</button> ${pick('cost','この地点で試算')} ${pick('sale','この市町の物件')} <a href="https://disaportal.gsi.go.jp/maps/index.html?ll=${lat},${lng}&z=15&base=pale&layerset=${$('#risk').value==='tsunami'?'tsunami':'flood'}">重ねるハザードマップ ↗</a>`;
  }
  function switchLayer(){
   if(!map)return;
@@ -145,8 +145,8 @@ export function planner(root,lookup,params){
    $('#areaFocus').innerHTML='<option value="">調査地点を選択</option>'+items.map(x=>`<option value="${x.index}">${esc(x.addr)}（${x.month}月）</option>`).join('');
    districts();
    const bounds=items.map(x=>places.coords[x.index]);
-   if($('#school').checked)for(const [y,x,name,type] of places.schools){
-    L.circleMarker([y,x],{radius:4,color:'white',weight:1,fillOpacity:.94,fillColor:'#155495'}).bindPopup(esc(name)+'（2021年）').addTo(layer);
+   if($('#school').checked)for(const [y,x,name,type,i] of places.schools){
+    L.circleMarker([y,x],{radius:4,color:'white',weight:1,fillOpacity:.94,fillColor:'#155495'}).bindPopup(esc(name)+'<br><a href="/school/?cities='+ids[i]+'&q='+encodeURIComponent(name)+'">学校情報・通学区域</a>').addTo(layer);
    }
    $('#mapkey').innerHTML='住宅地 '+items.length+'件　<span style="color:#126744">●</span> 10万円未満　<span style="color:#c0550b">●</span> 10〜20万円未満　<span style="color:#723886">●</span> 20万円以上／坪。青い点は学校・園です。';
    for(const x of items){
@@ -202,6 +202,7 @@ export function planner(root,lookup,params){
    choices($('#basecity'),cities);choices($('#stockcity'),cities);
    open('',null,false);
   }
+  $('#schoolRoute').href='/school/?cities='+cities.map(i=>ids[i]).join(',');
   const explain=$('#reasons');
   const work=intent.work;
   const score=i=>Math.max(...work.map(k=>lookup.get(String(550+k)).v[i]));

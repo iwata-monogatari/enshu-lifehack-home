@@ -26,7 +26,15 @@ assert.equal(coords.length,land.length);
 for (const [y,x] of [...coords,...schools]){
  assert.ok(y>34&&y<36&&x>137&&x<139);
 }
-assert.ok(schools.length>=500);
+const area=JSON.parse(read('school/areas.json'));
+assert.equal(area.schools.filter(x=>x[1].endsWith('学校')).length,273);
+assert.deepEqual(schools,area.schools.filter(x=>x[4]).map(([i,k,n,a,xy])=>[...xy,n,k,i]));
+assert.ok(schools.length>=476);
+assert.deepEqual(area.zones.map(a=>a.length),[633,30,21,16,6,7,13,5]);
+area.zones.forEach((rows,i)=>rows.forEach(([areaName,b,c])=>{
+ assert.ok(areaName && (b||c));
+ for(const n of [b,c])if(n)assert.ok(area.schools.some(x=>x[0]===i&&x[2].endsWith('立'+n)),n);
+}));
 const {interpret}=await import("../../public/search/planner.js");
 assert.ok(interpret("子育て 通勤").focus.includes("155"));
 assert.deepEqual(interpret("夫は浜松駅勤務、妻は磐田市勤務").work,[0,1]);

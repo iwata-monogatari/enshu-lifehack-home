@@ -110,12 +110,7 @@ assert len(out)+191>=1910 and len(set(x[0] for x in out))==len(out)
 print('land',len(lands),[sum(p[0]==i for p in lands) for i in range(8)])
 (base/'details.json').write_text(json.dumps(dict(sources=tables,rows=out,land=lands),ensure_ascii=False,separators=(',',':')),encoding='utf8')
 
-schoolFile=fetch('schools.zip','https://nlftp.mlit.go.jp/ksj/gml/data/P29/P29-21/P29-21_22_GML.zip')
-schools=[]
-for x in json.loads(zipfile.ZipFile(schoolFile).read('P29-21_22.geojson').decode('utf-8-sig'))['features']:
- p=x['properties']
- if p['P29_003'] not in (16001,16002,16011,16013):continue
- if p['P29_001'] not in codes and not p['P29_001'].startswith('2213'):continue
- schools.append([*x['geometry']['coordinates'][::-1],p['P29_004'],p['P29_003']])
-assert len(coords)==len(lands) and len(schools)>150
+roster=json.loads((base/'../../public/school/areas.json').read_text(encoding='utf8'))['schools']
+schools=[[*xy,n,k,i] for i,k,n,a,xy in roster if xy]
+assert len(coords)==len(lands) and len(schools)>250
 (base/'../../public/search/places.json').write_text(json.dumps(dict(coords=coords,schools=schools),ensure_ascii=False,separators=(',',':')),encoding='utf8')

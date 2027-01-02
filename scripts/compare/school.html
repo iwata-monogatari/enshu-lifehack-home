@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="/school/style.css">
+<div id="daily">
+<nav><a href="#zones">町名と学校</a><a href="#morning">平日の電車・バス</a><a href="#drive">車での通勤</a></nav>
+<fieldset><legend>比べたい市町を選択</legend><div id="towns"></div><button id="all">全市町に戻す</button></fieldset>
+<section id="zones">
+<h2>この町から通う学校は？</h2>
+<p>通常学級の通学区域を町名・自治会名・学校名で探せます。浜松市の※は町名だけでは判断できない区域です。「一部」「除く」や番地の指定にご注意ください。入学年度の指定校は教育委員会にご確認ください。</p>
+<label>町名・学校名 <input id="zoneQuery" type="search" placeholder="葵西、見付、袋井北小学校"></label>
+<label>表示 <select id="mode"><option>通学区域</option><option>学校・園の所在地</option></select></label>
+<p id="total" role="status">学校情報を読み込んでいます。</p>
+<div id="results"></div>
+<p class="note">2027年1月2日確認。<a href="https://www.pref.shizuoka.jp/kodomokyoiku/school/kyoiku/1003789/1003799/kyoikumeibo/1031399.html">静岡県の令和8年度学校名簿（12月8日更新・確定版）</a>と各市町の公表資料を加工。学校名簿には国私立・分校と、牧之原市にある組合立の御前崎中学校・牧之原小学校・牧之原中学校を含みます。園は番地等の記載があり、在籍ゼロと記載されていない幼稚園・こども園を抜粋。募集状況は各校・園にご確認ください。</p>
+</section>
+<section id="morning"><h2>平日の朝、駅まで何分？</h2>
+<p>東海道線の駅を基準に、同じ時間帯に通う例を並べました。森町は天浜線、御前崎市は静鉄バスからの乗り継ぎです。</p>
+<label>勤務先の最寄り駅 <select id="dest"><option>天竜川（浜松市）</option><option>磐田</option><option>袋井</option><option>掛川</option><option>浜松</option></select></label>
+<label>駅を通る目安 <select id="limit"><option value="480">8時まで</option><option value="510" selected>8時半まで</option><option value="540">9時まで</option></select></label>
+<p class="note">「着」は到着時刻、「発」は発車時刻です。目的駅が「発」の場合は発車時刻同士の差を表示し、降車はその少し前になります。乗換待ちを含み、自宅・職場までの移動や遅延は含みません。掲載例のうち条件に合う最も遅い出発を表示します。</p>
+<div id="routes" aria-live="polite"></div>
+<details><summary>時刻表と計算条件</summary><p>2026年3月改正のJR東海・天浜線と10月25日改定の静鉄バスを参照。下の駅名から平日の発車時刻を確認できます。乗り換えは10分以上を確保。掲載便は朝の一部です。年末年始や臨時ダイヤは各社でご確認ください。</p><div id="sources"></div></details>
+</section>
+<section id="drive"><h2>車で何時に家を出る？</h2>
+<p>候補地から勤務先までの経路を地図で開き、平日の朝に時刻を設定してください。地図で調べた時間や実際に走った時間を入れると、出発時刻を比べられます。</p>
+<label>勤務先 <input id="office" placeholder="浜松駅" value="浜松駅"></label>
+<label>到着希望 <input id="arrival" type="time" value="08:30"></label>
+<p class="note">入力内容は保存しません。「経路」を押すとその行の出発地と勤務先がGoogle マップに送られます。渋滞予測の自動取得は行いません。</p>
+<div id="cars"></div>
+<h3>通勤で使う道路の混雑時の目安</h3>
+<p class="note">国土交通省の<a href="https://www.mlit.go.jp/road/census/r3/data/csv/kasyo22.csv">令和3年度 道路交通センサス（静岡県・CSV）</a>の区間延長と小型車の朝夕混雑時旅行速度から試算。朝夕を合わせた過去の参考値です。道路名と両端の接続先は調査当時の表記で、矢印は起点側から終点側を示します。通勤経路全体や今朝の所要時間とは異なります。</p>
+<div id="roadList"></div></section>
+<a href="/search/?view=land&tool=geo">住宅地と学校の地図を見る →</a>
+</div><script type="module" src="/school/daily.js"></script>
