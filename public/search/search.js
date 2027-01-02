@@ -1,3 +1,4 @@
+import {planner,interpret} from './planner.js';
 import {towns,ids,fields,eight,path,value,pair} from '/score.js';
 const root=document.querySelector('#finder');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -35,7 +36,7 @@ function setup({main,rows,land,sources}){
    m.text=norm(m.title);
    m.idx=norm([m.tag,m.title,m.extra||'',m.year].join(' '));
  }
- const landRows=land.map(([city,month,addr,station,dist,area,width,description,history])=>({
+ const landRows=land.map(([city,month,addr,station,dist,area,width,description,history],index)=>({index,
    city,month,addr,station,dist,area,width,description,history,
    idx:norm(addr+' '+station+'駅 '+description+' 住宅地 地価 土地代 坪単価 '+(month===1?'地価公示':'地価調査'))
  }));
@@ -51,7 +52,7 @@ function setup({main,rows,land,sources}){
  }
  root.innerHTML=`<div class="finder-head">
  <form id="lookup" role="search"><input aria-label="項目・町名・駅名を検索" placeholder="例　磐田駅 50坪 900万円以内" type="search" id="term"><button>検索</button></form>
- <div class="prompts">${['小児科','スーパー','保育園','水道代','津波','磐田駅','浜松市への通勤'].map(t=>'<button data-term="'+t+'">'+t+'</button>').join('')}</div>
+ <div class="prompts"><button data-term="子育て 通勤">子育てと通勤</button>${['小児科','スーパー','保育園','水道代','津波','磐田駅','浜松市への通勤'].map(t=>'<button data-term="'+t+'">'+t+'</button>').join('')}</div>
  <fieldset><legend>候補の市町 <small>複数選択可・未選択なら全市町</small></legend><div class="checks">${towns.map((t,i)=>`<label><input type="checkbox" value="${i}" ${selected.includes(i)?'checked':''}>${t}</label>`).join('')}</div></fieldset>
  <div class="controls"><label>土地の広さ（坪）<input type="number" min="20" max="200" id="size" value="50"><span id="sqm"></span></label>
  <label>土地予算の上限（万円）<input id="budget" type="number" min="0" step="any" placeholder="上限なし"></label>
@@ -62,7 +63,7 @@ function setup({main,rows,land,sources}){
  <div class="actions"><button id="clear">条件をリセット</button><button id="share">この検索のURLをコピー</button><span id="notice" role="status"></span></div>
  <div id="shareFallback"></div></div>
  <div class="modes"><button data-mode="stats">市町比較</button><button data-mode="land">住宅地</button><button data-mode="keep">保存項目</button></div>
- <div class="order" hidden><label>住宅地の並び順 <select id="sort"><option value="cheap">安い順</option><option value="near">駅などに近い順</option><option value="new">7月の調査を先に</option></select></label></div><div class="summary" role="status"></div><div id="cities"></div><div id="list"></div>
+ <div class="order" hidden><label>住宅地の並び順 <select id="sort"><option value="cheap">安い順</option><option value="near">駅などに近い順</option><option value="new">7月の調査を先に</option></select></label></div><div class="summary" role="status"></div><div id="cities"></div><div id="decision"></div><div id="list"></div>
  <button id="more">さらに表示</button>
  <details class="methods"><summary>調査年・比較条件・出典</summary>
  <p>市町比較の土地予算判定は2026年7月の住宅地平均地価、住宅地の一覧は各調査地点の地価を使います。1坪＝400/121㎡。表示前の単価で判定し、金額は万円単位に丸めます。売出物件ではなく、建物・造成・諸費用を含まない参考額です。</p>
@@ -70,6 +71,7 @@ function setup({main,rows,land,sources}){
  <p>追加した国勢調査（2020年）・経済センサス（2021年）は当時の行政区と産業分類による実数です。浜松市の区は再編前。事業所数は現在の営業店舗数や空き状況を表しません。人口規模が大きい市ほど件数が多くなる傾向があります。</p>
  <p>「該当なし」は件数0。対象外・未確認は数値条件の判定から除外。保存した項目はこのページのURLに含まれます。</p>
  <a href="/data/">出典と計算方法</a></details>`;
+ const updatePlan=planner(root,lookup,params);
  const q=$('#term'),size=$('#size'),budget=$('#budget'),tag=$('#tag'),dist=$('#dist');
  q.value=params.get('q')||'';
  for(const el of [size,budget,tag,dist,$('#sort')])if(params.has(el.id)){
@@ -84,7 +86,8 @@ function setup({main,rows,land,sources}){
   }).replace(/(?:土地代|土地予算|予算)?(\d+(?:\.\d+)?)万(?:円)?(?!円|以上|未満|\/坪)(?:以下|以内|まで)?/g,(v,n)=>{
    budget.value=+n;return ' ';
   });
-  for(const t of towns)if(text.startsWith(t)&&!text.startsWith(t+'へ')&&!text.startsWith(t+'役所')&&!text.startsWith(t+'内'))text=t+' '+text.slice(t.length);
+  for(const t of towns)if(text.startsWith(t)&&!text.startsWith(t+"勤務")&&!text.startsWith(t+'へ')&&!text.startsWith(t+'役所')&&!text.startsWith(t+'内'))text=t+' '+text.slice(t.length);
+  text=text.replace(/土地は?[、。]/g,' ').replace(/[、。]/g,' ');
   q.value=text.trim().replace(/\s+/g,' ');
  }
  parseQuery();
@@ -92,9 +95,14 @@ function setup({main,rows,land,sources}){
   if(reset)limit=12;
   $('#notice').textContent='';$('#shareFallback').replaceChildren();
   const words=q.value.normalize('NFKC').trim().split(/[\s、,　]+/).filter(Boolean).map(norm);
-  const implicit=eight.filter(i=>words.some(w=>cityTerms[i].includes(w)));
+  const implicit=eight.filter(i=>words.some(w=>cityTerms[i].includes(w))&&!q.value.includes(towns[i]+'勤務'));
   const terms=words.filter(w=>!implicit.some(i=>cityTerms[i].includes(w)));
+  const intent=interpret(q.value.normalize('NFKC'));
+  const focus=intent.complex?intent.focus:[];
   const keys=terms.map(dictionary);
+  const locations=keys.filter(group=>landRows.some(p=>group.some(k=>p.idx.includes(k))));
+  const pointKeys=intent.complex?locations.filter(group=>!group.some(x=>['浜松駅','磐田駅','掛川駅'].includes(x))):keys;
+
   const candidates=eight.filter(i=>(!selected.length||selected.includes(i))&&(!implicit.length||implicit.includes(i)));
   const sizeValue=positive(size);
   const max=positive(budget);
@@ -102,13 +110,16 @@ function setup({main,rows,land,sources}){
    const v=lookup.get(id).v[i];return Number.isFinite(v)&&(op==='min'?v>=n:v<=n);
   }));
   const sort=$('#sort').value;
-  const hits=landRows.filter(p=>allowed.includes(p.city)&&keys.every(group=>group.some(k=>p.idx.includes(k)))&&(!dist.value||p.dist<=+dist.value)&&(max===null||price(p.history[0],sizeValue)<=max))
+  const geographic=pointKeys.length===0||locations.length>0;
+  const topicOnly=!geographic&&all.some(m=>keys.every(group=>group.some(k=>m.idx.includes(k))));
+  const hits=landRows.filter(p=>allowed.includes(p.city)&&(topicOnly||pointKeys.every(group=>group.some(k=>p.idx.includes(k))))&&(!dist.value||p.dist<=+dist.value)&&(max===null||price(p.history[0],sizeValue)<=max))
    .sort((a,b)=>(sort==='near'?a.dist-b.dist:sort==='new'?b.month-a.month:0)||a.history[0]-b.history[0]||b.month-a.month);
-  const stats=all.filter(m=>(!tag.value||m.tag===tag.value)&&keys.every(group=>group.some(k=>m.idx.includes(k)))).sort((a,b)=>{
+  const stats=all.filter(m=>(!tag.value||m.tag===tag.value)&&(focus.length?focus.includes(m.id):keys.every(group=>group.some(k=>m.idx.includes(k))))).sort((a,b)=>{
+   if(focus.length)return focus.indexOf(a.id)-focus.indexOf(b.id);
    const score=m=>terms.reduce((s,t)=>s+(m.text.includes(t)?10:dictionary(t).some(x=>m.text.includes(x))?5:0),0)+(order.includes(m.id)?(10-order.indexOf(m.id))/10:0);
    return score(b)-score(a);
   });
-  if(auto) mode=terms.length&&hits.length&&(!stats.length||terms.some(t=>t.endsWith('駅')))?'land':'stats';
+  if(auto) mode=!focus.length&&terms.length&&hits.length&&geographic&&(!stats.length||terms.some(t=>t.endsWith('駅')))?'land':'stats';
   const points=mode==='land';
   $('.order').hidden=!points;
     $('#category').hidden=points||mode==='keep';$('#distance').hidden=!points;
@@ -132,8 +143,9 @@ function setup({main,rows,land,sources}){
   if(pinned.length)state.set('keep',pinned.join(','));
   for(const c of conditions)state.append('where',[c.id,c.op,c.n].join(':'));
   history.replaceState(null,'','?'+state);
-  $('.summary').textContent=invalid?'広さは20〜200坪の整数、予算は0以上の数値で入力してください。':(cities.length+'市町　'+(points?sizeValue+'坪の試算・売出物件ではありません':sizeValue+'坪の市町平均による試算')+(mode==='keep'?'　保存項目はキーワード・分野にかかわらず表示':''));
+  $('.summary').textContent=invalid?'広さは20〜200坪の整数、予算は0以上の数値で入力してください。':(cities.length+'市町　'+(points?sizeValue+'坪の試算・売出物件ではありません'+(topicOnly||focus.length?'（分野名は地点の絞り込み対象外）':''):sizeValue+'坪の市町平均による試算')+(mode==='keep'?'　保存項目はキーワード・分野にかかわらず表示':''));
   $('#cities').innerHTML=invalid?'':points?cities.map(i=>towns[i]+' '+hits.filter(p=>p.city===i).length+'件').join('　'):cities.map(i=>link('/city/'+ids[i]+'/',towns[i]+' 約'+fmt(Math.round(cityPrice(i)))+'万円')).join('')+(cities.length===2?link(pair(...cities),'この2市町を詳しく比較'):'');
+  updatePlan({cities,invalid,land:points?hits:hits.filter(p=>cities.includes(p.city)),cityPrice,size:sizeValue,max,intent,query:q.value});
   $('#more').hidden=invalid||!cities.length||shown.length<=limit;
   $('#more').textContent='次の'+Math.min(12,Math.max(0,shown.length-limit))+'件を表示';
   if(invalid){$('#list').replaceChildren();return;}
@@ -149,7 +161,7 @@ function setup({main,rows,land,sources}){
   return `<article><div class="caption">${esc(m.tag)}　${esc(m.year)} <button data-pin="${m.id}" aria-pressed="${saved}">${saved?'保存済み':'保存'}</button></div>
   <h2>${m.orig?link(m.href,m.title):esc(m.title)}</h2>
   <dl>${cities.map(i=>`<div><dt>${towns[i]}</dt><dd>${esc(display(i))}</dd></div>`).join('')}</dl>
-  <div class="byline">${m.orig?link(m.href,'比較条件と出典'):link(m.href,m.source+'（Excel）')}
+  ${m.id.startsWith('4006788')?'<small>2021年の業種別統計です。現在営業中の店舗や施設の数とは異なります。</small>':''}<div class="byline">${m.orig?link(m.href,'比較条件と出典'):link(m.href,m.source+'（Excel）')}
   ${numeric(m)?`<details><summary>この値で絞る</summary><form data-filter="${m.id}"><input type="number" step="any" required aria-label="条件の数値" placeholder="数値">${esc(unit)}<select aria-label="以上または以下">${option('max','以下')}${option('min','以上')}</select><button>条件に追加</button></form></details>`:''}</div></article>`;
  }
  function pointRow(p,n){
@@ -158,6 +170,7 @@ function setup({main,rows,land,sources}){
   return `<article><div class="caption">2026年${p.month}月　${esc(p.station)}から${fmt(p.dist)}m</div>
   <h2>${esc(p.addr)}</h2><div class="yen">${n}坪で約 <b>${fmt(Math.round(price(v,n)))}万円</b>　坪単価 ${price(v,1).toFixed(1)}万円</div>
   <p>${esc(p.description)}。調査地 ${fmt(p.area)}㎡（約${Math.round(p.area*.3025)}坪）${p.width>0?' ／ 前面道路幅 '+p.width+'m':''}</p>
+  <button data-point="${p.index}">地図・学校・浸水想定を見る</button>
   <details><summary>過去の地価と出典</summary>
   <p>同じ調査の地点別価格（円/㎡）。価格の記録がない年は「―」です。</p>
   <dl>${p.history.map((y,j)=>`<div><dt>${2026-j}年</dt><dd>${y>0?fmt(y):'―'}</dd></div>`).join('')}</dl>

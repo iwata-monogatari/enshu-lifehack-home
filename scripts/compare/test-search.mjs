@@ -14,10 +14,20 @@ for(const [id,tag,title,unit,v] of rows){
 }
 for(const [city,month,addr,station,distance,area,width,desc,history] of land){
  assert.ok(city>=0&&city<8&&[1,7].includes(month)&&addr&&station&&area>0&&distance>0);
- assert.ok(history.length===6&&history[0]>0&&history.every(Number.isFinite));
+ assert.ok(history.length===11&&history[0]>0&&history.every(Number.isFinite));
 }
 for(let i=0;i<8;i++)for(const m of [1,7])assert.ok(land.some(p=>p[0]===i&&p[1]===m));
 assert.deepEqual(rows.find(r=>r[0]==="32222185-22211")[4],[19702,45978,3067,7940,220,145,462,1197]);
 assert.ok(read("index.html").includes('action="/search/"'));
 assert.ok(read("sitemap.xml").includes("enshu-lifehack.com/search/"));
 console.log({basic:main.length,added:rows.length,total:main.length+rows.length,land:land.length});
+const {coords,schools}=JSON.parse(read("search/places.json"));
+assert.equal(coords.length,land.length);
+for (const [y,x] of [...coords,...schools]){
+ assert.ok(y>34&&y<36&&x>137&&x<139);
+}
+assert.ok(schools.length>=500);
+const {interpret}=await import("../../public/search/planner.js");
+assert.ok(interpret("子育て 通勤").focus.includes("155"));
+assert.deepEqual(interpret("夫は浜松駅勤務、妻は磐田市勤務").work,[0,1]);
+assert.equal(interpret("津波").wave,true);

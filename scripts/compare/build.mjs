@@ -90,7 +90,7 @@ function page(u, title, body, label = "遠州8市町の住まい比較", desc = 
   fs.mkdirSync(dir, { recursive: true });
   save(
     u + "index.html",
-    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="stylesheet" href="/banners.css">${home || u === eveningPath ? '<link rel="stylesheet" href="/reading.css">' : ""}<link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
+    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="stylesheet" href="/banners.css">${home || u === eveningPath ? '<link rel="stylesheet" href="/reading.css">' : ""}<link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script>${home||u==="/search/"||u.startsWith("/city/")||u.startsWith("/compare/")?'<link rel="stylesheet" href="/choose.css">':""}</head>
 <body><header><div class="wrap">${brand}<nav>${nav}${home?link("/#weekend-events","週末イベント"):""}</nav>${link("/shindan/", "相性診断 →", "pill")}<details class="menu"><summary aria-label="メニュー">☰</summary>${nav}${home?link("/#weekend-events","週末イベント"):""}</details></div></header>
 ${home ? "" : `<div class="band"><div class="wrap">${link("/", "トップ")}　/　${label}<h1>${title}</h1></div></div>`}
 <main class="${home ? "home" : "wrap sub"}">${body}</main>
@@ -157,6 +157,34 @@ const themes = [
 const themesGrid = grid(
   join(themes, ([slug, t]) => link("/theme/" + slug + "/", t)),
 );
+const notes = [
+ ["浜松駅への近さ", "中央区・浜名区・天竜区で価格も交通手段も違います。市平均と購入候補の町名を分けて見てください。","904419","私が勧める比較方法は、気になる性能の「項目名・等級等の記載・書類名」を一組で転記することです。","建売の性能評価書"],
+ ["浜松方面への通勤", "橋の手前の混雑や、自宅から幹線道路までの道幅を、朝の通勤時間に確かめましょう。","910396","私は、地図を広く表示して交差点の形を見たあと、車庫の前まで拡大する順を勧めます。","道路幅と車庫"],
+ ["駅周辺の交通", "掛川駅の南北や海側の地区まで範囲が広い市です。駅への送迎と高低差を現地で確認しましょう。","899569","私は、公的な点検資料があることは、買主が質問を作る助けになると考えます。","中古住宅の擁壁"],
+ ["磐田方面との行き来", "袋井駅・愛野駅までの道と、雨の日に水のたまりやすい低い道を別々に確かめましょう。","908658","私なら「浸水なし」とだけ書いた家と、「玄関の土間までは確認、床下は未確認」と書いた家を、丸とバツで順位づけしません。","中古住宅の浸水歴"],
+ ["浜松・豊橋方面の通勤", "通勤先の方向と最寄り駅を確認。住み替えでは旧居の売却時期と引渡しも照らし合わせます。","896457","私は、家の売り出し価格とローン残高の差だけで、住み替え予算を決めない方がよいと考えます。","住み替えの資金"],
+ ["土地代と避難経路", "坪単価に加えて、高台まで歩く経路と、普段の買い物・送迎に使う車の台数も確認しましょう。","908658","私なら、売主さんに当時の様子を聞く前に、間取り図の余白に前の道と駐車場を描き足します。","浸水歴の聞き方"],
+ ["駅と生活圏", "駅周辺と南部では移動経路が変わります。中古なら修繕費も含めて比較してください。","898763","私は、見た目を整える良さは認めつつ、不具合を見えなくする手直しには慎重でありたいと考えます。","住宅の手直し"],
+ ["敷地と家の状態", "町内の住宅地調査は延べ4件。町平均だけで判断せず、道路幅や水道引き込みの有無を確認しましょう。","902314","私は、部屋の広さや窓の位置を写真で伝えられる良さを活かしたいと思います。","居住中の内覧"]
+];
+function localView(i){
+ const [topic,note,id,quote,article]=notes[i];
+ const url="https://www.fujigaoka-service.co.jp/"+(["910396","908658"].includes(id)?id+"blog":"blog/entry-"+id+"/");
+ const cost=n=>Math.round(A[1].raw[n]*50/3025);
+ const diff=cost(i)-cost(1);
+ const good=[1,44,89,90,155,126,550,551,552].map(n=>A[n]).map(m=>{
+  const dir=[155,126].includes(m.i)?-1:1;
+  return {m,rank:m.v.filter(v=>dir*v<dir*m.v[i]).length}
+ }).sort((a,b)=>a.rank-b.rank);
+ const describe=({m})=>link(path(m),m.t)+"　"+val(m,i)+"（8市町の単純平均 "+(m.v.reduce((a,b)=>a+b,0)/8).toFixed(1)+m.u+"）";
+ return `<section class="decision-note"><h2>${T[i]}で考えたい、${topic}</h2>
+ <p>50坪の土地代は約${cost(i).toLocaleString("ja-JP")}万円。${diff?"磐田市の目安より約"+Math.abs(diff)+"万円"+(diff>0?"高く":"安く")+"なります。":"袋井市の目安より約"+(cost(1)-cost(3))+"万円高くなります。"}</p>
+ <h3>比較での強み</h3><p>${describe(good[0])}</p>
+ <h3>気をつけたい点</h3><p>${describe(good.at(-1))}</p><p>${note}</p>
+ <small>地価・料金・災害・医療・通勤の9項目から、8市町内で相対的に上位と下位の例を表示。医療と地元就業率は大きい順、ほかは小さい順です。</small>
+ <blockquote>${quote}<cite>大石浩之　${link(url,article+"の記事から")}</cite></blockquote>
+ <div class="paths">${link("/search/?cities="+I[i]+"&view=land&tool=geo","町名別の地図") + link("/search/?cities="+I[i]+"&tool=cost","資金計画") + link("/search/?cities="+I[i]+"&tool=sale","物件と相談")}</div></section>`;
+}
 const tips = [
   "中央区の駅周辺と天竜区の山間部では通勤条件が変わります。候補地の住所から経路を調べましょう。",
   "天竜川を渡る通勤なら、朝の橋の混み具合を確かめましょう。",
@@ -221,12 +249,13 @@ page(
  </div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
 </div>
+<div class="tools">${findBox("",true)}
+${pick.replace('VS','と').replace('比較する　→','比べる')}
+
+</div>
+<div class="paths"><a href="/search/?view=land&tool=geo">住宅地と防災の地図</a><a href="/search/?tool=cost">総予算と月々の返済</a><a href="/search/?tool=sale">市町別の販売物件</a></div>
 <div class="quick-index" aria-label="ページ内の目次">
  <a href="#towns">8市町</a><a href="#land-cost">土地代</a><a href="#browse-homes" data-homes-update>建売住宅を探す</a><a href="#weekend-events" data-events-update>週末イベント</a><a href="#local-column">大石のひとこと</a>
-</div>
-<div class="tools">
-${pick.replace('VS','と').replace('比較する　→','比べる')}
-${findBox("",true)}
 </div>
 <a class="reading-entry" href="${eveningPath}">
 <svg aria-hidden="true" viewBox="0 0 88 88" width="82" height="82"><circle cx="44" cy="44" r="43" fill="#ffda83"/><g stroke="#673f27" stroke-width="2" stroke-linecap="round" fill="none"><path d="M42 71C16 70 12 44 32 34Q44 28 41 14L47 22L53 17Q46 29 58 36C78 52 66 72 42 71Z" fill="#efa340"/><path d="M40 33C29 45 24 58 39 68M47 35Q60 53 49 68M42 72L39 76M46 72L47 76"/><path stroke="#fff4ce" stroke-width="4" d="M31 41Q25 47 26 53"/></g></svg>
@@ -241,6 +270,7 @@ ${landBox(E,true)}
 <div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section></details>
 <details class="fold"><summary>12分野の比較と住まい選びの手引き</summary><section class="directory"><h2>分野別の比較</h2>${groups.replaceAll("観点","項目")}</section>
 <section class="directory guides"><h2>住まい選びの手引き</h2>${themesGrid}${link(contact,"土地・家の購入を相談する","inquiry")}</section></details>
+<div class="local-head"><h2>遠州で過ごす週末</h2><a href="/weekend-events/">市町別の催し</a><a href="#albums">写真館と季節の特集</a></div>
 <section id="weekend-events" data-weekend-events="enshu" data-planner>
 <h2>遠州の週末イベント</h2><p class="scene-note">写真は過去の催しや会場の様子です。開催内容はイベント名から主催者の案内をご確認ください。</p><div data-weekend-list></div>
 <p data-weekend-status></p>${link("/weekend-events/", "市町別の週末イベント一覧")}</section>
@@ -444,7 +474,7 @@ for (const i of E) {
   page(
     city(i),
     T[i] + "の市町カルテ",
-    findBox(I[i])+panel(
+    localView(i)+findBox(I[i])+panel(
       '<div class="profile"><img src="/images/cities/' +
         I[i] +
         '.webp" alt="' +
@@ -502,7 +532,7 @@ for (const i of E) {
     page(
       pair(i, j),
       title,
-      findBox(I[i]+","+I[j])+panel(
+      `<div class="paths">${link("/search/?cities="+I[i]+","+I[j]+"&view=land&tool=geo","2市町の地図") + link("/search/?cities="+I[i]+","+I[j]+"&tool=cost","総額を比較") + link("/search/?cities="+I[i]+","+I[j]+"&tool=sale","物件と相談")}</div>` +findBox(I[i]+","+I[j])+panel(
         '<div class="duo">' +
           link(city(i), T[i]) +
           tag("分野別スコア") +
@@ -649,7 +679,7 @@ page("/search/","条件で探す・市町を比べる",
  `<link rel="stylesheet" href="/search/search.css">
  <div id="finder"><p>比較${total}項目と住宅地の地価${details.land.length}件を読み込んでいます。</p></div>
  <noscript>この検索にはJavaScriptが必要です。${link("/ranking/","分野別の一覧を見る")}</noscript>
- <script type="module" src="/search/search.js"></script>`,
+ <link rel="stylesheet" href="/search/leaflet.css"><script defer src="/search/leaflet.js"></script><script type="module" src="/search/search.js?v=3"></script>`,
  "遠州8市町","市町・予算・敷地面積・駅名で住宅地を検索。"+total+"項目を横断し、通勤・子育て・住宅事情を表で比べられます。");
 page(eveningPath, "磐田市と袋井市、夕方5時半に仕事を終えて、子どものお迎えと買い物を済ませたら、何時に家に帰れるだろう？",
   `<article class="evening-story">${read("iwata-fukuroi-evening.html")}</article>`,
