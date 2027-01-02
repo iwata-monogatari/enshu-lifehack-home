@@ -33,15 +33,20 @@ export async function homesResponse(request) {
   if(request.method!=='GET') return new Response(null,{status:405,headers});
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8500);
+  let stage='fetch';
   try {
     const res=await fetch('https://tateuri.atawi.link/api/properties',{
-      redirect:'error',signal:controller.signal,cache:'no-store'});
+      headers:{Accept:'application/json','User-Agent':'Enshu-Lifehack-Homes/1.0'},signal:controller.signal});
+    stage='upstream-'+res.status;
     if (!res.ok) throw Error('catalogue unavailable');
+    stage='json';
     const {properties}=await res.json();
     if (!Array.isArray(properties)) throw Error('invalid catalogue');
+    stage='select';
     const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
     return Response.json({today,areas:selectHomes(properties,today)},{headers});
-  } catch {
+  } catch (error) {
+    headers['X-Homes-Status']=stage+'-'+(controller.signal.aborted?'timeout':error instanceof TypeError?'type':'failed');
     return Response.json({areas:{}},{status:503,headers});
   } finally { clearTimeout(timeout); }
 }
