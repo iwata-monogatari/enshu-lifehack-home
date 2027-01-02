@@ -76,6 +76,7 @@ const brand = link(
 );
 const tracker =
   '<script defer src="https://fujigaoka-analytics-worker.hiroyukio0122.workers.dev/tracker.js" data-site="enshu-lifehack" data-fujigaoka-analytics="true"></script>';
+const eveningPath = "/blog/iwata-fukuroi-evening/";
 function page(u, title, body, label = "遠州8市町の住まい比較", desc = "") {
   const home = u === "/",
     quiz = u === "/shindan/";
@@ -89,7 +90,7 @@ function page(u, title, body, label = "遠州8市町の住まい比較", desc = 
   fs.mkdirSync(dir, { recursive: true });
   save(
     u + "index.html",
-    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="stylesheet" href="/banners.css"><link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
+    `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${summary}"><link rel="canonical" href="${site + u}"><meta property="og:title" content="${name}"><meta property="og:image" content="${site}/images/tea.webp"><meta property="og:url" content="${site + u}"><meta property="og:description" content="${summary}"><meta name="referrer" content="origin"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/enshu.css"><link rel="stylesheet" href="/banners.css">${home || u === eveningPath ? '<link rel="stylesheet" href="/reading.css">' : ""}<link rel="alternate" type="application/rss+xml" href="/feed.xml"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": home ? "WebSite" : "WebPage", name, url: site + u, description: summary, inLanguage: "ja", publisher: { "@type": "Organization", name: "富士ヶ丘サービス株式会社" } })}</script></head>
 <body><header><div class="wrap">${brand}<nav>${nav}${home?link("/#weekend-events","週末イベント"):""}</nav>${link("/shindan/", "相性診断 →", "pill")}<details class="menu"><summary aria-label="メニュー">☰</summary>${nav}${home?link("/#weekend-events","週末イベント"):""}</details></div></header>
 ${home ? "" : `<div class="band"><div class="wrap">${link("/", "トップ")}　/　${label}<h1>${title}</h1></div></div>`}
 <main class="${home ? "home" : "wrap sub"}">${body}</main>
@@ -227,6 +228,10 @@ page(
 ${pick.replace('VS','と').replace('比較する　→','比べる')}
 ${findBox("",true)}
 </div>
+<a class="reading-entry" href="${eveningPath}">
+<svg aria-hidden="true" viewBox="0 0 88 88" width="82" height="82"><circle cx="44" cy="44" r="43" fill="#ffda83"/><g stroke="#673f27" stroke-width="2" stroke-linecap="round" fill="none"><path d="M42 71C16 70 12 44 32 34Q44 28 41 14L47 22L53 17Q46 29 58 36C78 52 66 72 42 71Z" fill="#efa340"/><path d="M40 33C29 45 24 58 39 68M47 35Q60 53 49 68M42 72L39 76M46 72L47 76"/><path stroke="#fff4ce" stroke-width="4" d="M31 41Q25 47 26 53"/></g></svg>
+<span><small>比較ブログ　第1回　｜　磐田市と袋井市</small><strong>夕方5時半、子どものお迎えと買い物。何時に家に帰れるだろう？</strong></span>
+<b>記事を読む →</b></a>
 <section class="town-index" id="towns">
  <h2>市町カルテ</h2>
  <div class="town-photos">${join(E,i=>link(city(i),`<img src="/images/cities/${I[i]}.webp" alt="" width="720" height="480"><span>${T[i]}</span>`))}</div>
@@ -646,6 +651,9 @@ page("/search/","条件で探す・市町を比べる",
  <noscript>この検索にはJavaScriptが必要です。${link("/ranking/","分野別の一覧を見る")}</noscript>
  <script type="module" src="/search/search.js"></script>`,
  "遠州8市町","市町・予算・敷地面積・駅名で住宅地を検索。"+total+"項目を横断し、通勤・子育て・住宅事情を表で比べられます。");
+page(eveningPath, "磐田市と袋井市、夕方5時半に仕事を終えて、子どものお迎えと買い物を済ませたら、何時に家に帰れるだろう？",
+  `<article class="evening-story">${read("iwata-fukuroi-evening.html")}</article>`,
+  "比較ブログ　第1回", "夕飯はカレーにしよう。磐田市と袋井市の放課後児童クラブを手がかりに、火曜日の帰り道を考えます。");
 let xml = read(pub + "/sitemap.xml")
   .split("<!-- comparison -->")[0]
   .split("</urlset>")[0]
