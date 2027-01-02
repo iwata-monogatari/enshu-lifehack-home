@@ -1,8 +1,12 @@
 # 遠州ライフハック
 
-> 遠州ライフハックは、遠州エリア（静岡県西部）の暮らし・手続き・防災・子育て・介護・住まいに関する公式情報を、暮らしの場面ごとに整理し、各市町の公式ページへ案内する生活ナビです。
+> 遠州8市町で土地や家の購入を考える方向けに、価格・通勤・災害などを比較する民間サイトです。
 
-遠州地域（磐田・袋井・森町・掛川・菊川・御前崎・湖西・浜松）の市町ごとの暮らしと手続きの案内サイト「ライフハック」を束ねる入口です。各市町の公式サイトではありません。
+- [相性診断](https://enshu-lifehack.com/shindan/)
+- [分野一覧](https://enshu-lifehack.com/ranking/)
+- [2市町比較](https://enshu-lifehack.com/compare/)
+- [出典と計算方法](https://enshu-lifehack.com/data/)
+
 市町ごとのサイト: 磐田 https://iwata.enshu-lifehack.com/ ／ 袋井 https://fukuroi.enshu-lifehack.com/ ／ 森町 https://morimachi.enshu-lifehack.com/ ／ 掛川 https://kakegawa.enshu-lifehack.com/ ／ 菊川 https://kikugawa.enshu-lifehack.com/ ／ 御前崎 https://omaezaki.enshu-lifehack.com/ ／ 湖西 https://kosai.enshu-lifehack.com/ ／ 浜松 https://hamamatsu.enshu-lifehack.com/
 
 運営: 富士ヶ丘サービス株式会社

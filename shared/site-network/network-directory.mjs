@@ -154,6 +154,8 @@ export async function withNetwork(context, next) {
   if (path!==CSS_PATH && /\.(?:js|mjs|css|json|xml|txt|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|mp[34]|pdf|zip)$/i.test(path)) return next();
   if (path === CSS_PATH) return directoryResponse(request);
   if (path === PATH || path === PATH.slice(0,-1)) return directoryResponse(request, await currentDirectory(context));
+  // Comparison home links to the complete, live directory in a single line.
+  if (path === '/' || path === '/index.html') return next();
   const refresh = currentDirectory(context);
   const directory = cached;
   const response = await next();
