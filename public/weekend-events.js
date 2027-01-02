@@ -43,6 +43,24 @@ function weekendAvailability(x, from, to) {
   }
   return {days, excluded};
 }
+  const scenes=new Map([
+    ['磐田',['iwata','旧見付学校']],['浜松',['hamamatsu','浜松城']],
+    ['掛川',['kakegawa','掛川城']],['袋井',['fukuroi','法多山']],
+    ['湖西',['kosai','新居関所']],['森町',['morimachi','小國神社']],
+    ['菊川',['kikugawa','茶畑']],['御前崎',['omaezaki','御前埼灯台']]
+  ]);
+  for(const group of groups){
+    const scene=[...scenes.values()].find(([id])=>id===group.dataset.weekendEvents);
+    if(!scene || group.dataset.weekendLayout!=='all')continue;
+    const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+    fig.className='region-scene';
+    img.alt='';img.loading='lazy';img.src='/images/cities/'+scene[0]+'.webp';
+    const source=document.createElement('a');
+    source.href='/#photo-credits';source.textContent='写真の出典';
+    caption.append('地域の風景　'+scene[1]+' ｜ ',source);
+    fig.append(img,caption);
+    group.querySelector('h2')?.after(fig);
+  }
   function planner(list,status,region,ranges,now) {
     const element=(tag,text,cls)=>{
       const node=document.createElement(tag);
@@ -56,7 +74,7 @@ function weekendAvailability(x, from, to) {
       ["scheduled","weather"].includes(x.status) && url(x.url) && (!x.endsAt||Date.parse(x.endsAt)>now) &&
       weekendAvailability(x,from,to).days.length)
       .sort((a,b)=>a.end.localeCompare(b.end)||Number(a.start>from)-Number(b.start>from)||b.start.localeCompare(a.start)||a.title.localeCompare(b.title,"ja")));
-    const tools=element('div','','weektools'), rows=element('div'), filter=element('select');
+    const tools=element('div','','weektools'), rows=element('div','','outing-grid'), filter=element('select');
     filter.setAttribute('aria-label','市町で絞り込む');
     filter.add(new Option('全市町',''));
     for(const city of new Set(region.events.map(x=>x.area))) filter.add(new Option(city==='森町'?city:city+'市',city));
@@ -80,12 +98,28 @@ function weekendAvailability(x, from, to) {
       rows.replaceChildren();
       if(!results.length) rows.append(element('p','この週末に掲載できる催しはありません。'));
       const more=element('button','','more');
+      const byArea=new Map();
       let n=0;
       function next(){
         more.remove();
         for(const x of results.slice(n,n+6)){
           const days=weekendAvailability(x,from,to).days;
           const row=element('div','','outing');
+          const scene=scenes.get(x.area);
+          if(!byArea.has(x.area)){
+            const group=element('div','','area-outings');
+            byArea.set(x.area,group);
+            rows.append(group);
+          }
+          const group=byArea.get(x.area);
+          if(scene && !group.children.length){
+            const photo=element('figure');
+            const img=element('img');
+            img.src='/images/cities/'+scene[0]+'.webp';
+            img.alt='';img.loading='lazy';
+            photo.append(img,element('figcaption',scene[1]+'の風景'));
+            group.append(photo);
+          }
           const title=element('a',x.title);
           title.href=url(x.url);
           const details=element('details');
@@ -94,7 +128,7 @@ function weekendAvailability(x, from, to) {
           const info=element('div');
           info.append(title,element('span',x.venue));
           row.append(element('b',date),element('span',x.area),info,element('div',x.hours,'hours'),details);
-          rows.append(row);
+          group.append(row);
           n++;
         }
         if(n<results.length){

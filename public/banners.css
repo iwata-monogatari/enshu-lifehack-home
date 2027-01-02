@@ -1,5 +1,5 @@
 /* Illustrated masthead shared by guides, tools and the directory. */
-body{--navy:#123448;--sun:#ffbf3c;--ivory:#fff5df;--print:url(/images/enshu-print.webp)}
+body{--navy:#123448;--sun:#ffbf3c;--ivory:#fff5df;--print:url(/images/enshu-river.webp)}
 body>header:first-of-type{
   margin:0;max-width:none;width:100%;box-sizing:border-box;
   padding:0;color:var(--navy);background:#ffebc6;position:relative;isolation:isolate;
@@ -143,3 +143,109 @@ main.home .guides .grid a{justify-content:flex-start}
   main.home .guides .grid a{font-size:13px;text-wrap:balance}
 }
 @media(max-width:380px){main.home .guides .grid{grid-template-columns:1fr}}
+
+/* Places, houses and local stories */
+.home .town-index{padding-block:28px 38px}
+.home .town-index h2,.home .editor h2{background:none;padding:0;border:0}
+.town-photos,.house-grid,.outing-grid{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.town-photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.town-photos a{position:relative;overflow:hidden;background:var(--navy);aspect-ratio:1.88;isolation:isolate}
+.town-photos img,.house-grid img,.home .area-outings figure img{width:100%;height:100%;object-fit:cover}
+.town-photos img{position:absolute;inset:0;z-index:-2}
+.town-photos a:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#061f30dc,transparent 75%)}
+.town-photos span{position:absolute;bottom:8%;left:7%;right:7%;color:white;letter-spacing:.07em;font-weight:900;font-size:clamp(18px,1.65vw,26px);text-shadow:0 1px 3px #123}
+.town-photos span:after{content:"→";float:right;color:#ffce61}
+.town-photos a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
+.plot [data-listings]{grid-column:1/-1;min-width:0;border-top:1px dashed #9caaac;margin-top:25px;padding-top:23px}
+.plot [data-listings] h3{margin:0 0 6px;font-size:clamp(20px,2vw,26px);line-height:1.5}
+.plot [data-listings] p,.home .scene-note{font-size:13px;line-height:1.8;color:#475a60}
+.house-grid{margin:20px 0 12px;gap:18px}
+.house-grid a{min-width:0;color:var(--navy);line-height:1.55;padding-bottom:8px;border-bottom:2px solid var(--sun)}
+.house-grid img{height:auto;aspect-ratio:1.55;margin-bottom:10px}
+.house-grid strong,.house-grid small,.house-grid em{display:block}
+.house-grid b{font-size:clamp(21px,2vw,26px);color:#943d24;font-variant-numeric:tabular-nums}
+.house-grid span{margin-left:9px}
+.house-grid small{font-size:12px;font-weight:400;color:#435563}
+.house-grid em{margin:10px 0 0;font-size:14px;color:#145275}
+.home .scene-note{margin-bottom:14px}
+.outing-grid{margin-top:25px;align-items:start}
+.area-outings>.outing{display:block;padding:0 0 15px}
+.home .area-outings figure{position:relative;aspect-ratio:2.05;margin-bottom:12px}
+.home .area-outings figure img{position:absolute;inset:0}
+.home .outing figcaption{position:absolute;bottom:0;right:0;background:#082437dc;color:white;font-size:11px;padding:2px 6px}
+.outing-grid .outing>b{margin-right:12px}
+.outing-grid .outing>div{padding:0;margin-top:5px}
+.outing-grid .outing .hours{color:#45535e}
+.outing-grid .outing details{margin-top:7px}
+.outing-grid .more{grid-column:1/-1;justify-self:center}
+.home .editor{display:flex;gap:5%;align-items:center;padding-inline:6%;background:#f5efdc;margin-bottom:34px}
+.editor img{width:min(24%,200px);height:auto;border-radius:50%}
+.editor strong{font-size:21px}
+.editor blockquote{line-height:2;margin:12px 0;font-weight:500}
+.editor a{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+main.home .guides .grid,main.sub .grid:has(a[href="/theme/land/"]){gap:12px}
+main.home .guides .grid a,main.sub .grid:has(a[href="/theme/land/"]) a{
+  padding:15px 12px;background:#f1ead6;color:var(--navy);
+  border:0;border-bottom:3px solid #d9b058;gap:6px;justify-content:flex-start
+}
+main.home .guides .grid a:nth-child(4n+2),main.home .guides .grid a:nth-child(4n+3),
+main.sub .grid:has(a[href="/theme/land/"]) a:nth-child(4n+2),main.sub .grid:has(a[href="/theme/land/"]) a:nth-child(4n+3){background:#e1eee8;border-color:#609886}
+main .grid:has(a[href="/theme/land/"]) a:before{width:43px;height:43px}
+.feature [data-weekend-layout] .region-scene{position:relative;margin:0 0 12px}
+.feature .region-scene img{height:clamp(125px,16vw,210px);width:100%;object-fit:cover}
+.feature .region-scene figcaption{position:absolute;bottom:0;right:0;background:#082437e6;color:white;padding:3px 10px;font-size:12px}
+.feature .region-scene a{color:inherit}
+@media(max-width:980px){
+  .town-photos{gap:10px}
+  .house-grid,.outing-grid{gap:14px}
+  .house-grid span{font-size:14px}
+  .outing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .town-photos{grid-template-columns:1fr 1fr}
+  .town-photos a{aspect-ratio:1.5}
+  .home .town-index{padding-block:25px}
+  .house-grid{grid-template-columns:1fr;gap:18px}
+  .house-grid a{display:grid;grid-template-columns:40% 1fr;gap:4px 12px}
+  .house-grid img{grid-row:1/4;margin:0;height:100%;aspect-ratio:auto;min-height:108px;max-height:154px}
+  .house-grid strong{font-size:15px}
+  .house-grid b{font-size:19px}
+  .house-grid span{margin:0}
+  .house-grid small,.house-grid em{grid-column:1/-1}
+  .house-grid em{margin:0}
+  .home .editor{display:block;padding:22px 5%;font-size:14px}
+  .editor img{width:92px;float:right;margin-left:12px}
+  .editor strong{display:block}
+  .editor blockquote{clear:both}
+  main.home .guides .grid,main.sub .grid:has(a[href="/theme/land/"]){gap:8px}
+  main.home .guides .grid a{flex-direction:column;align-items:start;padding:10px;font-size:14px;gap:5px}
+  main.home .guides .grid a:before{width:33px;height:33px}
+}
+@media(max-width:560px){
+  .outing-grid{grid-template-columns:1fr}
+  .home .area-outings figure{aspect-ratio:2.5}
+}
+
+.area-outings .outing+.outing{padding-top:16px}
+.area-outings:only-of-type{grid-column:1/-1}
+.home .area-outings:only-of-type figure{aspect-ratio:auto;height:clamp(120px,18vw,220px)}
+@media(min-width:1101px){body>header:first-of-type:before{background-position:center,right 29%}}
+@media(min-width:2100px){body>header:first-of-type:before{background-position:center,calc(50% + 480px) 29%}}
+@media(max-width:760px){.home .editor h2{font-size:17px;text-wrap:balance}.editor strong{font-size:19px}}
+
+/* Section signs keep the count and the full link text available. */
+main .grid:has(>a[href="/ranking/housing/"]){gap:12px}
+main .grid:has(>a[href="/ranking/housing/"])>a{
+  padding:14px 12px;gap:9px;color:var(--navy);background:#f1ead6;
+  border:0;border-left:4px solid #c88820;justify-content:flex-start
+}
+main .grid:has(>a[href="/ranking/housing/"])>a:nth-child(3n+2){background:#e0efea;border-color:#448171}
+main .grid:has(>a[href="/ranking/housing/"])>a:nth-child(3n){background:#f6e6da;border-color:#af5f3a}
+main .grid:has(>a[href="/ranking/housing/"])>a:after{display:none}
+main .grid:has(>a[href="/ranking/housing/"])>a:before{width:39px;height:39px}
+@media(max-width:760px){
+  main.home .directory:not(.guides) .grid:has(>a[href="/ranking/housing/"]),main.sub .grid:has(>a[href="/ranking/housing/"]){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  main .grid:has(>a[href="/ranking/housing/"])>a{position:relative;display:block;font-size:14px;padding:9px 7px;line-height:1.5}
+  main .grid:has(>a[href="/ranking/housing/"])>a:before{display:block;width:32px;height:32px;margin-bottom:5px}
+  main .grid:has(>a[href="/ranking/housing/"]) small{position:absolute;top:14px;right:9px;font-size:12px}
+}

@@ -1,0 +1,47 @@
+// Read only the public catalogue. Never keep expired or unconfirmed ads as fallback.
+const areas = {hamamatsu:'浜松市',iwata:'磐田市',fukuroi:'袋井市',kakegawa:'掛川市',kosai:'湖西市',omaezaki:'御前崎市',kikugawa:'菊川市',morimachi:'森町'};
+const iso = d => typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+  Number.isFinite(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+const text = s => typeof s==='string' && s.trim().length && s.length<=60;
+export function selectHomes(rows, today) {
+  const grouped = Object.fromEntries(Object.keys(areas).map(k=>[k,[]]));
+  for(const p of rows) {
+    if (!p || p.saleStatus!=='selling' || p.propertyType!=='new_house' || p.bookable!==true ||
+        !/^u-[a-f0-9]{24}$/.test(p.id) || !iso(p.saleConfirmedAt) || p.saleConfirmedAt>today ||
+        !iso(p.validUntil) || p.validUntil<today || !iso(p.checkedAt) || p.checkedAt>today ||
+        !Number.isSafeInteger(p.priceYen) || p.priceYen<=0 || !text(p.plan) ||
+        !text(p.town) || !text(p.unit) || !Array.isArray(p.images)) continue;
+    const city = Object.keys(areas).find(k=>areas[k]===p.city ||
+      (k==='hamamatsu' && /^浜松市(中央|浜名|天竜)区$/.test(p.city)));
+    if (!city || grouped[city].some(x=>x.id===p.id)) continue;
+    const image=p.images.find(i=>i && ['外観写真','外観'].includes(i.kind) &&
+      i.url?.startsWith('/api/media/'+p.id+'/') && /^[a-zA-Z0-9_-]+$/.test(i.url.split('/').at(-1)) &&
+      i.url.split('/').length===5);
+    if (!image) continue;
+    grouped[city].push({id:p.id,address:p.city+' '+p.town,unit:p.unit,plan:p.plan,
+      price:p.priceYen,photo:image.url,confirmed:p.saleConfirmedAt,until:p.validUntil});
+  }
+  for(const k of Object.keys(grouped)){
+    const seen=new Set();
+    grouped[k]=grouped[k].sort((a,b)=>b.confirmed.localeCompare(a.confirmed)||a.price-b.price)
+      .filter(p=>!seen.has(p.address)&&seen.add(p.address)).slice(0,6);
+  }
+  return grouped;
+}
+export async function homesResponse(request) {
+  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  if(request.method!=='GET') return new Response(null,{status:405,headers});
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8500);
+  try {
+    const res=await fetch('https://tateuri.atawi.link/api/properties',{
+      redirect:'error',signal:controller.signal,cache:'no-store'});
+    if (!res.ok) throw Error('catalogue unavailable');
+    const {properties}=await res.json();
+    if (!Array.isArray(properties)) throw Error('invalid catalogue');
+    const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    return Response.json({today,areas:selectHomes(properties,today)},{headers});
+  } catch {
+    return Response.json({areas:{}},{status:503,headers});
+  } finally { clearTimeout(timeout); }
+}
