@@ -4,10 +4,17 @@
 <main class="home"><div class="wrap">
 <div class="cover">
  <div><h1>遠州の土地と<br>暮らしを比べる</h1>
- <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、191項目を見比べられます。</p>
+ <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、2,677項目を見比べられます。</p>
  <form class="pick" action="/compare/"><strong><span aria-hidden="true">⇄</span> 2市町を比べる</strong><select aria-label="比較する市町1"><option value="0" >浜松市</option><option value="1" selected>磐田市</option><option value="2" >掛川市</option><option value="3" >袋井市</option><option value="4" >湖西市</option><option value="5" >御前崎市</option><option value="6" >菊川市</option><option value="7" >森町</option></select><b>と</b><select aria-label="比較する市町2"><option value="0" >浜松市</option><option value="1" >磐田市</option><option value="2" >掛川市</option><option value="3" selected>袋井市</option><option value="4" >湖西市</option><option value="5" >御前崎市</option><option value="6" >菊川市</option><option value="7" >森町</option></select><button>比べる</button></form><script type="module">import {pair} from '/score.js';let f=document.querySelector('.pick'),[a,b]=f.querySelectorAll('select');f.onchange=()=>b.setCustomValidity(a.value===b.value?'異なる市町を選んでください':'');f.onsubmit=e=>{e.preventDefault();location.href=pair(+a.value,+b.value)}</script></div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
 </div>
+<form class="findbox" action="/search/" role="search">
+
+ <label for="query">どんな条件で探しますか？</label>
+ <div><input type="search" id="query" name="q" placeholder="例　磐田駅 50坪 900万円以内"><button>検索</button></div>
+ <a class="" href="/search/">市町・予算から絞り込む</a>
+ <div class="shortcuts"><a class="" href="/search/?view=land">町名・駅別の坪単価</a><a class="" href="/search/?view=keep&keep=155,136,139,145,170,149">小児科と保育料</a><a class="" href="/search/?view=keep&keep=550,127,32222185-22130,128">浜松への通勤</a><a class="" href="/search/?view=keep&keep=88,89,90,386,387">地震・液状化</a></div>
+ </form>
 <section class="plot" id="towns">
  <div><h2>住宅地の坪単価と土地代</h2>
  <div class="meter"><label for="space">土地の広さ</label>

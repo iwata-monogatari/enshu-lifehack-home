@@ -46,6 +46,20 @@ const join = (a, f) => a.map(f).join(""),
   btn = (u, s) => link(u, s + "　→", "btn"),
   consult = btn(contact, "土地・家の購入を相談する"),
   cta = btn("/shindan/", "10問で相性を診断する");
+
+const details = load("details");
+const total = (details.rows.length + M.length).toLocaleString("ja-JP");
+fs.mkdirSync(pub+"/search",{recursive:true});
+save("/search/data.json", JSON.stringify({...details, main:M}));
+function findBox(towns="", home=false){
+ return `<form class="findbox" action="/search/" role="search">
+${towns?'<input type="hidden" name="cities" value="'+towns+'">':''}
+ <label for="query">${home?'どんな条件で探しますか？':total+'項目と住宅地を検索'}</label>
+ <div><input type="search" id="query" name="q" placeholder="例　磐田駅 50坪 900万円以内"><button>検索</button></div>
+ ${link("/search/"+(towns?'?cities='+towns:''),"市町・予算から絞り込む")}
+ <div class="shortcuts">${link("/search/?view=land"+(towns?"&cities="+towns:""),"町名・駅別の坪単価")}${link("/search/?view=keep&keep=155,136,139,145,170,149"+(towns?"&cities="+towns:""),"小児科と保育料")}${link("/search/?view=keep&keep=550,127,32222185-22130,128"+(towns?"&cities="+towns:""),"浜松への通勤")}${link("/search/?view=keep&keep=88,89,90,386,387"+(towns?"&cities="+towns:""),"地震・液状化")}</div>
+ </form>`
+}
 const nav =
   link("/#towns", "市町カルテ") +
   link("/ranking/", "ランキング") +
@@ -194,10 +208,11 @@ page(
   `<div class="wrap">
 <div class="cover">
  <div><h1>遠州の土地と<br>暮らしを比べる</h1>
- <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、${M.length}項目を見比べられます。</p>
+ <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、${total}項目を見比べられます。</p>
  ${pick.replace('VS','と').replace('比較する　→','比べる')}</div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
 </div>
+${findBox("",true)}
 ${landBox(E,true)}
 <section class="stories"><figure><img src="/images/cities/omaezaki.webp" alt="御前崎市の風景"><figcaption>御前崎市</figcaption></figure>
 <div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section>
@@ -259,7 +274,7 @@ const hazard =
   link("https://disaportal.gsi.go.jp/", "国のハザードマップで住所を確認 →") +
   "</p>";
 const back = panel(cta + "　" + link("/compare/", "2市町を比べる →"));
-page("/ranking/", "12分野のランキング", groups + back);
+page("/ranking/", "12分野のランキング", findBox()+groups + back);
 for (const k of cats) {
   let a = M.filter((m) => m.k === k),
     v = scores[k - 1],
@@ -267,7 +282,7 @@ for (const k of cats) {
   page(
     field(k),
     F[k] + "の比較",
-    panel(
+    findBox()+panel(
       tag("分野別スコア・100点満点") + chart(v, (i) => round(v[i]) + "点"),
     ) +
       "<p>順位のある" +
@@ -400,7 +415,7 @@ for (const i of E) {
   page(
     city(i),
     T[i] + "の市町カルテ",
-    panel(
+    findBox(I[i])+panel(
       '<div class="profile"><img src="/images/cities/' +
         I[i] +
         '.webp" alt="' +
@@ -458,7 +473,7 @@ for (const i of E) {
     page(
       pair(i, j),
       title,
-      panel(
+      findBox(I[i]+","+I[j])+panel(
         '<div class="duo">' +
           link(city(i), T[i]) +
           tag("分野別スコア") +
@@ -520,7 +535,7 @@ function excel(n) {
     "&fileKind=0"
   );
 }
-page("/compare/", "2市町を比較", pick + grid(allPairs.join("")));
+page("/compare/", "2市町を比較", findBox()+pick + grid(allPairs.join("")));
 page(
   "/shindan/",
   "遠州8市町の相性診断",
@@ -551,11 +566,14 @@ const rules = [
 page(
   "/data/",
   "出典と計算方法",
+  findBox()+h("比較検索の追加資料")+`<p>基本${M.length}項目に、統計表の年齢・家族構成・業種・通勤先などの内訳${details.rows.length}項目を加え、計${total}項目。内訳には総数とその一部が含まれます。足し合わせることはできません。追加分は診断と順位の計算には含めません。</p>
+  <p>国勢調査（2020年）と経済センサス（2021年）の8市町分を抽出。人数・世帯数・事業所数の「−」は該当なしとして0件に換算。秘匿値を含む行、値の並びが同じ行、正の数が5市町未満の行は追加していません。地価は国土交通省の国土数値情報を加工し、調査ごとに掲載しています。</p>
+  <ul>${join(Object.values(details.sources),([title,url])=>'<li>'+link(url,title+'（Excel）')+'</li>')}</ul>` +
   panel(
     h("2027年1月2日　比較データ更新") +
       "<p>8市町 × " +
       M.length +
-      "観点。順位を付けるのは" +
+      "基本項目。順位を付けるのは" +
       ranked.length +
       "観点です。公的統計の原表と、遠州ライフハックの調査集計を使用。「集計」は2027年1月2日版の調査資料からの転記値で、原表の再確認が済んでいないものを含みます。料金・補助は契約前に自治体の最新条件をご確認ください。</p><p>" +
       price +
@@ -597,6 +615,13 @@ page(
     pending.map((m) => m.t).join("、") +
     "</details>" : ""),
 );
+
+page("/search/","条件で探す・市町を比べる",
+ `<link rel="stylesheet" href="/search/search.css">
+ <div id="finder"><p>比較${total}項目と住宅地の地価${details.land.length}件を読み込んでいます。</p></div>
+ <noscript>この検索にはJavaScriptが必要です。${link("/ranking/","分野別の一覧を見る")}</noscript>
+ <script type="module" src="/search/search.js"></script>`,
+ "遠州8市町","市町・予算・敷地面積・駅名で住宅地を検索。"+total+"項目を横断し、通勤・子育て・住宅事情を表で比べられます。");
 let xml = read(pub + "/sitemap.xml")
   .split("<!-- comparison -->")[0]
   .split("</urlset>")[0]

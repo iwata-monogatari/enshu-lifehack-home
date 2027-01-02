@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=f=>readFileSync(new URL("../../public/"+f,import.meta.url),"utf8");
+const {main,rows,sources,land}=JSON.parse(read("search/data.json"));
+assert.equal(main.length,191);
+assert.ok(rows.length+main.length>=1910);
+const ids=new Set(), vectors=new Set(main.map(m=>JSON.stringify(m.v)));
+for(const [id,tag,title,unit,v] of rows){
+ assert.ok(!ids.has(id)&&tag&&title&&unit,id);
+ assert.ok(sources[id.split("-")[0]][1].startsWith("https://www.e-stat.go.jp/"));
+ assert.ok(v.length===8&&v.every(x=>Number.isInteger(x)&&x>=0),id);
+ assert.ok(!vectors.has(JSON.stringify(v)),title);
+ ids.add(id);vectors.add(JSON.stringify(v));
+}
+for(const [city,month,addr,station,distance,area,width,desc,history] of land){
+ assert.ok(city>=0&&city<8&&[1,7].includes(month)&&addr&&station&&area>0&&distance>0);
+ assert.ok(history.length===6&&history[0]>0&&history.every(Number.isFinite));
+}
+for(let i=0;i<8;i++)for(const m of [1,7])assert.ok(land.some(p=>p[0]===i&&p[1]===m));
+assert.deepEqual(rows.find(r=>r[0]==="32222185-22211")[4],[19702,45978,3067,7940,220,145,462,1197]);
+assert.ok(read("index.html").includes('action="/search/"'));
+assert.ok(read("sitemap.xml").includes("enshu-lifehack.com/search/"));
+console.log({basic:main.length,added:rows.length,total:main.length+rows.length,land:land.length});
