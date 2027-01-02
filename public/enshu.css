@@ -792,3 +792,9 @@ main details .list a {
     font-size: 24px;
   }
 }
+
+.parcel{margin:16px 0 32px}.parcel h2{font-size:21px}.area{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 18px;background:#e4f2ec;border-radius:12px;margin-bottom:16px;font-weight:bold}.area select{background:white;color:var(--ink);border:1px solid #a0bfb3;padding:9px 12px}
+.estimate{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px}.estimate a{padding:16px;background:white;border-radius:12px;border:1px solid var(--line)}.estimate a div{display:flex;justify-content:space-between;font-size:17px}
+.parcel .rate,.parcel .total{margin:0;padding:0 16px 4px;font-size:14px;color:#435b61;font-weight:500}.parcel .rate strong,.parcel .total strong{display:inline-block;color:var(--ink);font-size:17px;font-weight:800}.parcel .total{padding-bottom:14px}.parcel i{font-style:normal}.parcel .total strong{color:var(--green)}.estimate a p.rate,.estimate a p.total{padding:0}.estimate a p.rate{margin-top:8px}
+@media(max-width:720px){.parcel .rate,.parcel .total{padding:0 9px 3px;font-size:12px}.parcel .rate strong,.parcel .total strong{font-size:14px}.parcel .total{padding-bottom:10px}.estimate{grid-template-columns:repeat(2,1fr);gap:9px}.estimate a{padding:10px}.area{padding:12px;font-size:14px}.area select{padding:8px 5px}.parcel h2{font-size:18px}}
+@media(max-width:380px){.parcel .total strong,.parcel .rate strong{display:block;font-size:15px}.area select{font-size:13px}}

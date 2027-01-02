@@ -66,7 +66,7 @@ export function profile(M, a) {
     )
       continue;
     if (
-      [11, 16][buy] === i ||
+      [1, 16][buy] === i ||
       [46, 534, 549].includes(i) ||
       i === dest ||
       [[73], [89, 90, 91, 93], [], [386, 387, 389], []][r].includes(i) ||
@@ -76,7 +76,7 @@ export function profile(M, a) {
     )
       w = 6;
     if (i === 518 && buy === 1) w = 3;
-    if (i === 11 && buy === 2) w = 2;
+    if (i === 1 && buy === 2) w = 2;
     if (i === dest) w = 16;
     if (i === 73 && r === 0) w = 20;
     if (i === 308 && l === 2) w = 4;

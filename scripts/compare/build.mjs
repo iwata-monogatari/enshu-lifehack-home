@@ -91,7 +91,7 @@ const themes = [
     "land",
     "土地代を抑える",
     "希望の面積を決め、給水の引き込みや造成の見積もりも加えて比べましょう。",
-    [11, 46, 44, 534],
+    [1, 46, 44, 534, 2, 3, 11],
   ],
   [
     "house",
@@ -149,16 +149,16 @@ const tips = [
   "菊川駅周辺と南部で、バスの最終便や通学手段を比べましょう。",
   "少数の取引で中央値が変わります。敷地の広さや前面道路をそろえて比べましょう。",
 ];
-const townCards =
-  '<div class="cards">' +
-  join(E, (i) =>
-    link(
-      city(i),
-      `<img src="/images/cities/${I[i]}.webp" alt=""><div><b>${T[i]}</b> <span aria-hidden="true">↗</span></div><p>土地中央値　<strong>${val(A[11], i)}</strong></p>`,
-    ),
-  ) +
-  "</div>";
-const spotlight = [11, 16, 44, 89, 155, 550],
+const money=(i,n=50)=>Math.round(A[1].raw[i]*n/3025).toLocaleString('ja-JP')+'万円'
+function landBox(indices=E,photos=false){
+ const a=A[1]
+ return `<section class="parcel"><h2>住宅地の坪単価と土地代の目安</h2>
+ <div class="area"><label>土地の広さ　<select aria-label="土地の広さ" data-area>${join(Array.from({length:37},(_,i)=>20+i*5),n=>'<option '+(n===50?'selected':'')+' value="'+n+'">'+n+'坪（約'+Math.round(n*400/121)+'㎡）</option>')}</select></label><small>広さを変えると土地代が変わります</small></div>
+ <div class="${photos?'cards':'estimate'}" aria-live="polite">${join(indices,i=>link(city(i),`${photos?'<img src="/images/cities/'+I[i]+'.webp" alt="">':''}<div><b>${T[i]}</b> <span aria-hidden="true">↗</span></div><p class="rate">坪単価 <strong>${a.v[i].toFixed(1)}万円</strong></p><p class="total"><i>50坪</i>で約 <strong data-yen="${a.raw[i]}">${money(i)}</strong></p>`))}</div>
+ <p class="note">静岡県の2026年7月の住宅地平均地価から試算。1坪は約3.31㎡です。土地代は丸める前の単価で計算し、建物・造成・諸費用は含みません。実際の売出価格は地区や接道条件などで変わります。 ${link(path(a),'坪単価の一覧')} ／ ${link(a.url,'県の地価調査')}</p></section>
+ <script src="/area.js" defer></script>`
+}
+const spotlight = [1, 16, 44, 89, 155, 550],
   topper = (id, txt) =>
     '<div class="sectiontitle">' + tag(id) + h(txt) + "</div>";
 const guidance = [
@@ -182,7 +182,7 @@ page(
   "/",
   "遠州8市町、買う前に比べる。",
   `<div class="hero"><div class="wrap"><div class="kicker">静岡県西部　／　住まい選びガイド</div><h1>遠州<span>8</span>市町、<br>買う前に比べる。</h1><p>土地の価格、子育て、通勤、災害。<br>${M.length}の観点から、家族に合うまちを探そう。</p>${cta} <em>約2分・登録不要</em></div><aside>菊川市　茶畑と東海道新幹線</aside></div>
-<div class="wrap">${pick}<section id="towns">${topper("CITY GUIDE", "8市町のカルテ")}${townCards}<p class="note">土地の取引総額の中央値（2025年7月〜2026年6月）。森町・御前崎市は参考値。 ${link(path(A[11]), "取引価格の出典を見る")}</p></section>
+<div class="wrap">${pick}<section id="towns">${topper("CITY GUIDE", "8市町のカルテ")}${landBox(E,true)}</section>
 <section>${topper("RANKING", "注目の比較")}${grid(join(spotlight, metric))}${h("分野から選ぶ")}${groups}</section>
 <section>${topper("GUIDES", "目的から探す")}${themesGrid}</section>
 ${panel(h("候補のまちが見えてきたら") + consult)}
@@ -264,7 +264,7 @@ for (const k of cats) {
     page(
       path(m),
       m.t,
-      board(m) +
+      board(m) + ([1,11].includes(m.i)?landBox():"") +
         panel(
           (m.i === 140
             ? ""
@@ -304,7 +304,7 @@ for (const [slug, t, tip, arr] of themes)
     "/theme/" + slug + "/",
     t,
     h(A[arr[0]].t) +
-      board(A[arr[0]]) +
+      board(A[arr[0]]) + (slug==="land"?landBox():"") +
       "<p>" +
       tip +
       "</p>" +
@@ -403,7 +403,7 @@ for (const i of E) {
             "暮らしの手続きはこちら →",
           ),
       ) +
-      h("スコアが高い10項目") +
+      landBox([i]) + h("スコアが高い10項目") +
       show(a.slice(0, 10)) +
       h("スコアが低い10項目") +
       show(a.slice(-10).reverse()) +
@@ -459,7 +459,7 @@ for (const i of E) {
         "<p>各分野100点満点。点数の背景が薄緑の側が優位です。" +
         link("/data/", "計算方法") +
         "</p>" +
-        h("差が大きい観点") +
+        landBox([i,j]) + h("差が大きい観点") +
         list(
           join(
             ranked
@@ -505,7 +505,7 @@ save(
   }),
 );
 const rules = [
-  "土地・戸建ては該当価格×6。土地のみ加入金と新築補助、戸建てのみ中古補助を各×6。賃貸用は土地価格×2、人口に2加算。",
+  "土地は住宅地の平均坪単価×6、戸建ては建物付き取引総額×6。土地のみ加入金と新築補助、戸建てのみ中古補助を各×6。賃貸用は平均坪単価×2、人口に2加算。",
   "価格の重みは9・3・0。",
   "税・料金・補助は3・1・0。現時点の対象は料金と補助。",
   "津波・揺れ・ライフラインは災害7。津波高×20、揺れは震度7面積・液状化×12と全壊・死者×6、ライフラインは断水・停電・避難×6。がけと指定なしは0。区域数に優劣を付けず、がけは参考情報を表示。",
@@ -520,7 +520,7 @@ page(
   "/data/",
   "出典と計算方法",
   panel(
-    h("2027年1月2日　比較データ初版") +
+    h("2027年1月2日　比較データ更新") +
       "<p>8市町 × " +
       M.length +
       "観点。順位を付けるのは" +
@@ -529,7 +529,7 @@ page(
       price +
       "</p><p>高いほどよい場合は（値−最小）÷（最大−最小）×100。低いほどよい場合は100から引きます。全て同値なら50点。同値は同順位、差が最大絶対値の5%以内なら「ほぼ横並び」。負数を含む棒は最小を起点に表示。分野別は各観点の単純平均。カードの上位・下位と対決の差は0〜100点に換算した後で判定します。参考値は対象外です。</p><p>診断は下表の倍率で分野内の加重平均を取り、さらに分野ごとの重みで加重平均します。倍率の指定がない項目は1倍。使用項目が3未満の分野の重みは上限5。通勤の選択先だけは参考値を短い順に得点化します。全体の固定順位は設けません。</p>",
   ) +
-    h("診断の重み") +
+    h("更新記録")+panel("2027年1月2日　100観点で公開後、住宅地の平均坪単価と広さ別の試算を追加。土地の取引総額は参考表示に変更。")+h("診断の重み") +
     panel(
       join(
         Q,
