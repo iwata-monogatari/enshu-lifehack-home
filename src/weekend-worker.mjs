@@ -89,9 +89,15 @@ export default {
       source="repository";
     } catch(e) { failure=[...(e.errors||[])].map(a=>/upstream-\d+/.exec(a.message)?.[0]||a.name).join(",").slice(0,80)||"unavailable"; }
     finally{ clearTimeout(timer); }
-    if(body===null){
-      try{body=await load(await env.ASSETS.fetch(new Request(new URL(DATA,request.url),{method:"GET"})));source="backup";} catch {}
-    }
+    // A cached upstream response may predate the data shipped in this deployment.
+    try {
+      const bundled=await load(await env.ASSETS.fetch(new Request(new URL(DATA,request.url),{method:"GET"})));
+      if(!body || Date.parse(bundled.regions.enshu.checkedAt)>Date.parse(body.regions.enshu.checkedAt)){
+        if(body) failure="older-repository";
+        body=bundled;
+        source="backup";
+      }
+    } catch {}
     if(body!==null) return new Response(request.method==="HEAD"?null:(data?JSON.stringify(body):hub(body)),{headers:{...headers,"X-Weekend-Source":source,...(source==="backup"?{"X-Weekend-Upstream":failure}:{})}});
     if(!data) return new Response(request.method==="HEAD"?null:hub({regions:{}}),{headers:{...headers,"Cache-Control":"no-store","X-Weekend-Source":"browser"}});
     const message='{"error":"temporarily_unavailable"}';

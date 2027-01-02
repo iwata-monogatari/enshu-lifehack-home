@@ -162,9 +162,9 @@ function weekendAvailability(x, from, to) {
     }
   }
   async function refresh(){
-    const hour=new Date().toISOString().slice(0,13);
+    const interval=Math.floor(Date.now()/300000);
     const read=async base=>{
-      const r=await fetch(base+"?v="+encodeURIComponent(hour),{cache:"no-store",credentials:"omit"});
+      const r=await fetch(base+"?v="+interval,{cache:"no-store",credentials:"omit"});
       if(!r.ok) throw new Error("unavailable");
       const next=await r.json();
       if(next.schema!==1||!next.regions||!valid(next.regions.enshu?.checkedAt,Date.now())) throw new Error("invalid");

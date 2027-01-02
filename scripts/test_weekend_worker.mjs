@@ -31,6 +31,12 @@ assert.match(body,/安全 &lt;script&gt;/);assert.doesNotMatch(body,/CANCELLED-I
 result=await worker.fetch(req("/weekend-events-data.json"),env);assert.equal(result.headers.get("Access-Control-Allow-Origin"),"*");
 assert.equal((await worker.fetch(req("/weekend-events/","HEAD"),env)).body,null);
 assert.equal(await (await worker.fetch(req("/existing"),env)).text(),"unrelated");
+const earlier=structuredClone(p);
+earlier.regions.enshu.checkedAt=new Date(Date.parse(p.regions.enshu.checkedAt)-60000).toISOString();
+globalThis.fetch=async()=>Response.json(earlier);
+const refreshed=await worker.fetch(req("/weekend-events-data.json"),env);
+assert.equal((await refreshed.json()).regions.enshu.checkedAt,p.regions.enshu.checkedAt);
+assert.equal(refreshed.headers.get("X-Weekend-Upstream"),"older-repository");
 globalThis.fetch=async()=>new Response("bad",{status:500});
 result=await worker.fetch(req("/weekend-events/"),env);assert.equal(result.headers.get("X-Weekend-Source"),"backup");{const output=await result.text();checkTracker(output);checkMetadata(output);}
 p.regions.enshu.checkedAt="2000-01-01T00:00:00Z";
