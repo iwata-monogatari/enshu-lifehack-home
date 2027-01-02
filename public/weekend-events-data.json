@@ -293,7 +293,7 @@
     },
     "fukuroi": {
       "name": "袋井",
-      "checkedAt": "2027-01-01T23:11:07.000Z",
+      "checkedAt": "2027-01-02T03:12:18.106Z",
       "events": [
         {
           "area": "袋井",
@@ -304,7 +304,7 @@
           "hours": "開館時間内",
           "note": "家庭科の授業で作った絵本を順次展示。12/28〜1/4・1/27・月曜は休館。",
           "url": "https://lib.city.fukuroi.shizuoka.jp/blogs/blog_entries/view/1168/c62e7e5475fdbb831129e9f8f30f79a0?frame_id=776",
-          "checkedAt": "2026-12-30T23:22:41.000Z",
+          "checkedAt": "2027-01-02T03:12:18.106Z",
           "status": "scheduled"
         },
         {
@@ -387,7 +387,7 @@
     },
     "kakegawa": {
       "name": "掛川",
-      "checkedAt": "2027-01-01T23:10:27.000Z",
+      "checkedAt": "2027-01-02T03:25:30.341Z",
       "events": [
         {
           "area": "掛川",
@@ -509,8 +509,8 @@
           "venue": "掛川市立大東図書館（掛川市大坂7152）",
           "hours": "土・日9:00〜17:00（開館時間内）",
           "note": "市広報12月号21頁の展示予定。直接会場へ。月曜・祝日等は休館。展示料金の記載なし。",
-          "url": "https://www.city.kakegawa.shizuoka.jp/fs/6/4/5/5/3/8/_/kk_2026_12_P21.pdf",
-          "checkedAt": "2026-12-31T23:15:19.000Z",
+          "url": "https://www.city.kakegawa.shizuoka.jp/fs/6/4/7/3/0/9/_/kk_202612__________.pdf#page=21",
+          "checkedAt": "2027-01-02T03:25:30.341Z",
           "status": "scheduled"
         },
         {
@@ -565,7 +565,7 @@
           "hours": "通常17:00頃〜20:00、12/24〜1/3は21:00まで",
           "note": "1/11以降は土日祝のみ開催。17時以降のセット券は一般1,800円・小学生1,200円・3歳〜未就学児500円・2歳以下無料。",
           "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/253",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:16.490Z",
           "status": "scheduled"
         },
         {
@@ -577,7 +577,7 @@
           "hours": "17:00点灯。12月の土日は20:30まで、1/1〜3は20:00まで",
           "note": "12/29〜31休園。最終入園は閉園30分前。大人500円（買い物券200円分付き）、中学生以下無料。大温室のサンタ展示は12/25終了。雨天決行。",
           "url": "https://e-flowerpark.com/news/event/45375/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:16.477Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T20:00:00+09:00"
         },
@@ -602,7 +602,7 @@
           "hours": "10:00〜（なくなり次第終了）",
           "note": "各日先着200名。レジャーシートか豚汁引換券のいずれか。豚汁引換11:00〜13:00。入園料別途。",
           "url": "https://e-flowerpark.com/news/event/46340/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:17.937Z",
           "status": "scheduled"
         },
         {
@@ -614,7 +614,7 @@
           "hours": "冬季10:00〜16:00（開園時間の最新案内を確認）",
           "note": "各日先着100名に記念品。1/2はリカオン11時、バイソン餌やり13:15（先着20組）。1/3はクマ11:30、ヤマアラシ13:30。高校生以上500円、中学生以下・70歳以上無料（条件あり）。利用案内は12/1〜2/28限定入園10〜16時、1/1付トップの開園表示は9〜16:30と異なるため、来園前に確認。",
           "url": "https://hamazoo.net/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:18.420Z",
           "status": "scheduled"
         },
         {
@@ -812,7 +812,7 @@
     },
     "kikugawa": {
       "name": "菊川",
-      "checkedAt": "2027-01-01T23:48:40.134Z",
+      "checkedAt": "2027-01-02T03:12:21.730Z",
       "events": [
         {
           "area": "菊川",
@@ -824,7 +824,7 @@
           "note": "広報菊川12月号13頁に掲載されたおもちゃ図書館の催し。対象・参加料金・申込等は児童館へ確認。",
           "url": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-12all.pdf#page=13",
           "endsAt": "2027-01-09T15:00:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.728Z",
           "status": "scheduled"
         },
         {
@@ -837,7 +837,7 @@
           "note": "小学生・中学生・高校生向け。1/9はスクラッチカードづくり13:30〜15:00（受付14:30まで）。料金等は児童館へ確認。",
           "url": "https://kiku-syakyou.or.jp/board_type/%E5%B0%8F%E4%B8%AD%E9%AB%98%E7%94%9F%E3%81%B2%E3%82%8D%E3%81%B0-1%E6%9C%88/",
           "endsAt": "2027-01-09T16:30:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.390Z",
           "status": "scheduled"
         },
         {
@@ -850,7 +850,7 @@
           "note": "絵本などの読み聞かせ。乳幼児〜小学2年生くらいと家族向け。広報菊川12月号13頁の1/10予定は11時終了、図書館の通常案内は11:10まで。来館前に確認。",
           "url": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-12all.pdf#page=13",
           "endsAt": "2027-01-10T11:00:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.730Z",
           "status": "scheduled"
         }
       ]
@@ -937,7 +937,7 @@
     },
     "kosai": {
       "name": "湖西",
-      "checkedAt": "2027-01-01T23:12:08.000Z",
+      "checkedAt": "2027-01-02T03:12:30.209Z",
       "events": [
         {
           "area": "湖西",
@@ -1099,7 +1099,7 @@
           "hours": "13:30〜16:00",
           "note": "楽器・室内モルックなどの遊び体験。参加無料、時間内入退場自由、上履き持参。",
           "url": "https://www.city.kosai.shizuoka.jp/material/files/group/1/2026kosai1215_lib.pdf#page=12",
-          "checkedAt": "2026-12-30T23:23:19.000Z",
+          "checkedAt": "2027-01-02T03:12:30.209Z",
           "status": "scheduled",
           "endsAt": "2027-01-10T16:00:00+09:00"
         }
@@ -1107,7 +1107,7 @@
     },
     "enshu": {
       "name": "遠州",
-      "checkedAt": "2027-01-02T03:12:44.266Z",
+      "checkedAt": "2027-01-02T03:25:30.341Z",
       "events": [
         {
           "area": "磐田",
@@ -1131,7 +1131,7 @@
           "hours": "通常17:00頃〜20:00、12/24〜1/3は21:00まで",
           "note": "1/11以降は土日祝のみ開催。17時以降のセット券は一般1,800円・小学生1,200円・3歳〜未就学児500円・2歳以下無料。",
           "url": "https://hamamatsu-fp.co.jp/eventinfo/detail/253",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:16.490Z",
           "status": "scheduled"
         },
         {
@@ -1155,7 +1155,7 @@
           "hours": "17:00点灯。12月の土日は20:30まで、1/1〜3は20:00まで",
           "note": "12/29〜31休園。最終入園は閉園30分前。大人500円（買い物券200円分付き）、中学生以下無料。大温室のサンタ展示は12/25終了。雨天決行。",
           "url": "https://e-flowerpark.com/news/event/45375/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:16.477Z",
           "status": "scheduled",
           "endsAt": "2027-01-03T20:00:00+09:00"
         },
@@ -1278,7 +1278,7 @@
           "hours": "開館時間内",
           "note": "家庭科の授業で作った絵本を順次展示。12/28〜1/4・1/27・月曜は休館。",
           "url": "https://lib.city.fukuroi.shizuoka.jp/blogs/blog_entries/view/1168/c62e7e5475fdbb831129e9f8f30f79a0?frame_id=776",
-          "checkedAt": "2026-12-30T23:22:41.000Z",
+          "checkedAt": "2027-01-02T03:12:18.106Z",
           "status": "scheduled"
         },
         {
@@ -1367,7 +1367,7 @@
           "hours": "10:00〜（なくなり次第終了）",
           "note": "各日先着200名。レジャーシートか豚汁引換券のいずれか。豚汁引換11:00〜13:00。入園料別途。",
           "url": "https://e-flowerpark.com/news/event/46340/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:17.937Z",
           "status": "scheduled"
         },
         {
@@ -1379,7 +1379,7 @@
           "hours": "冬季10:00〜16:00（開園時間の最新案内を確認）",
           "note": "各日先着100名に記念品。1/2はリカオン11時、バイソン餌やり13:15（先着20組）。1/3はクマ11:30、ヤマアラシ13:30。高校生以上500円、中学生以下・70歳以上無料（条件あり）。利用案内は12/1〜2/28限定入園10〜16時、1/1付トップの開園表示は9〜16:30と異なるため、来園前に確認。",
           "url": "https://hamazoo.net/",
-          "checkedAt": "2026-12-31T23:16:40.965Z",
+          "checkedAt": "2027-01-02T03:12:18.420Z",
           "status": "scheduled"
         },
         {
@@ -1629,8 +1629,8 @@
           "venue": "掛川市立大東図書館（掛川市大坂7152）",
           "hours": "土・日9:00〜17:00（開館時間内）",
           "note": "市広報12月号21頁の展示予定。直接会場へ。月曜・祝日等は休館。展示料金の記載なし。",
-          "url": "https://www.city.kakegawa.shizuoka.jp/fs/6/4/5/5/3/8/_/kk_2026_12_P21.pdf",
-          "checkedAt": "2026-12-31T23:15:19.000Z",
+          "url": "https://www.city.kakegawa.shizuoka.jp/fs/6/4/7/3/0/9/_/kk_202612__________.pdf#page=21",
+          "checkedAt": "2027-01-02T03:25:30.341Z",
           "status": "scheduled"
         },
         {
@@ -1732,7 +1732,7 @@
           "note": "広報菊川12月号13頁に掲載されたおもちゃ図書館の催し。対象・参加料金・申込等は児童館へ確認。",
           "url": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-12all.pdf#page=13",
           "endsAt": "2027-01-09T15:00:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.728Z",
           "status": "scheduled"
         },
         {
@@ -1745,7 +1745,7 @@
           "note": "小学生・中学生・高校生向け。1/9はスクラッチカードづくり13:30〜15:00（受付14:30まで）。料金等は児童館へ確認。",
           "url": "https://kiku-syakyou.or.jp/board_type/%E5%B0%8F%E4%B8%AD%E9%AB%98%E7%94%9F%E3%81%B2%E3%82%8D%E3%81%B0-1%E6%9C%88/",
           "endsAt": "2027-01-09T16:30:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.390Z",
           "status": "scheduled"
         },
         {
@@ -2032,7 +2032,7 @@
           "note": "絵本などの読み聞かせ。乳幼児〜小学2年生くらいと家族向け。広報菊川12月号13頁の1/10予定は11時終了、図書館の通常案内は11:10まで。来館前に確認。",
           "url": "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-12all.pdf#page=13",
           "endsAt": "2027-01-10T11:00:00+09:00",
-          "checkedAt": "2027-01-01T23:48:40.134Z",
+          "checkedAt": "2027-01-02T03:12:21.730Z",
           "status": "scheduled"
         },
         {
@@ -2057,7 +2057,7 @@
           "hours": "13:30〜16:00",
           "note": "楽器・室内モルックなどの遊び体験。参加無料、時間内入退場自由、上履き持参。",
           "url": "https://www.city.kosai.shizuoka.jp/material/files/group/1/2026kosai1215_lib.pdf#page=12",
-          "checkedAt": "2026-12-30T23:23:19.000Z",
+          "checkedAt": "2027-01-02T03:12:30.209Z",
           "status": "scheduled",
           "endsAt": "2027-01-10T16:00:00+09:00"
         },
