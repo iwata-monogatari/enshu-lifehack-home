@@ -207,12 +207,15 @@ page(
   "遠州8市町の土地と暮らしを比べる",
   `<div class="wrap">
 <div class="cover">
- <div><h1>遠州の土地と<br>暮らしを比べる</h1>
+ <div class="headline"><h1>遠州の土地と<br>暮らしを比べる</h1>
  <p>静岡県西部の8市町。土地の値段から通勤、子育てまで、${total}項目を見比べられます。</p>
- ${pick.replace('VS','と').replace('比較する　→','比べる')}</div>
+ </div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
 </div>
+<div class="tools">
+${pick.replace('VS','と').replace('比較する　→','比べる')}
 ${findBox("",true)}
+</div>
 ${landBox(E,true)}
 <section class="stories"><figure><img src="/images/cities/omaezaki.webp" alt="御前崎市の風景"><figcaption>御前崎市</figcaption></figure>
 <div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section>
