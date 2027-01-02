@@ -50,6 +50,9 @@
 <url><loc>https://enshu-lifehack.com/data/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/access/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/access/106/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/access/107/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/access/108/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/access/124/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/access/126/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/access/127/</loc></url>
@@ -75,6 +78,7 @@
 <url><loc>https://enshu-lifehack.com/ranking/children/141/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/children/144/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/children/145/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/children/149/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/children/155/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/children/159/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/children/170/</loc></url>
@@ -92,9 +96,12 @@
 <url><loc>https://enshu-lifehack.com/ranking/costs/50/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/costs/534/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/costs/535/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/costs/54/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/costs/549/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/disaster/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/disaster/101/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/disaster/103/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/disaster/378/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/disaster/386/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/disaster/387/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/disaster/389/</loc></url>
@@ -127,6 +134,7 @@
 <url><loc>https://enshu-lifehack.com/ranking/housing/525/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/housing/536/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/housing/538/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/housing/539/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/housing/7/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/housing/9/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/</loc></url>
@@ -134,7 +142,10 @@
 <url><loc>https://enshu-lifehack.com/ranking/life/132/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/201/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/202/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/life/209/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/210/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/life/221/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/life/222/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/224/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/225/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/life/520/</loc></url>
@@ -147,11 +158,14 @@
 <url><loc>https://enshu-lifehack.com/ranking/medical/192/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/medical/193/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/medical/194/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/medical/196/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/medical/477/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/medical/522/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/nature/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/nature/160/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/nature/306/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/nature/308/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/nature/315/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/271/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/272/</loc></url>
@@ -168,6 +182,7 @@
 <url><loc>https://enshu-lifehack.com/ranking/planning/292/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/316/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/319/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/planning/325/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/planning/523/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/population/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/population/246/</loc></url>
@@ -207,6 +222,7 @@
 <url><loc>https://enshu-lifehack.com/ranking/school/177/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/work/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/work/226/</loc></url>
+<url><loc>https://enshu-lifehack.com/ranking/work/227/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/work/228/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/work/229/</loc></url>
 <url><loc>https://enshu-lifehack.com/ranking/work/232/</loc></url>
