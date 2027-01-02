@@ -17,7 +17,7 @@ export const pair = (a, b) =>
     "/compare/" + ids[Math.min(a, b)] + "-vs-" + ids[Math.max(a, b)] + "/",
   path = (m) => "/ranking/" + keys[m.k] + "/" + m.i + "/",
   value = (m, i) =>
-    m.v[i] === null ? (m.status?.[i] || "対象外") : m.i === 517 ? (m.v[i]*0.3025).toFixed(1)+"坪（"+m.v[i]+"㎡）" : [140,274,276,325,363,378].includes(m.i)
+    m.v[i] === null ? (m.status?.[i] || "対象外") : m.i === 65 ? "太陽光 " + m.v[i] + "万円・蓄電池 " + m.battery[i] + "万円" : m.i === 517 ? (m.v[i]*0.3025).toFixed(1)+"坪（"+m.v[i]+"㎡）" : [140,274,276,325,363,378].includes(m.i)
       ? m.v[i]
         ? "あり"
         : "なし"

@@ -4993,6 +4993,145 @@
   ]
  },
  {
+  "i": 51,
+  "k": 2,
+  "t": "合併処理浄化槽への付け替え補助（5人槽）",
+  "u": "万円",
+  "d": "並",
+  "tip": "下水のない土地の費用",
+  "v": [
+   33.2,
+   33.2,
+   49.2,
+   33.2,
+   36,
+   70,
+   73.5,
+   41.4
+  ],
+  "year": "2026年度",
+  "src": "静岡県 令和8年度 住まいの支援制度（西部）",
+  "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf",
+  "note": "既存住宅で単独処理浄化槽から付け替える場合の設置費上限。撤去費や配管費の別枠は含めません。区域によって金額が異なる場合は高い方を表示しています。 年度内でも予算到達で受付が終わる場合があります。契約・着工前に市町へ確認してください。",
+  "raw": null,
+  "details": [
+   "対象区域で省エネ基準を満たす高度処理型に転換。",
+   "設置費のみ。宅内配管や撤去は別枠です。",
+   "環境配慮型への転換。新築・増改築は33.2万円。",
+   "本体設置費。撤去と配管も含めると最大81.2万円。",
+   "本体工事費。撤去と配管も含めると最大84万円。",
+   "浄化槽整備区域内の住宅が対象です。",
+   "用途区域内の対象地は73.5万円、用途区域外の付け替えは53.1万円。",
+   "単独処理からの付け替え。新築・増改築は33.2万円。"
+  ],
+  "refs": [
+   "https://www.city.hamamatsu.shizuoka.jp/documents/13411/r8plan.pdf",
+   "https://www.city.iwata.shizuoka.jp/_res/projects/default_project/_page_/001/001/574/tebikiR8.pdf",
+   "https://www.city.kakegawa.shizuoka.jp/fs/6/1/5/6/3/8/_/______70___________________________.doc.pdf#page=2",
+   "https://www.city.fukuroi.shizuoka.jp/soshiki/21/2/jokaso/13811.html",
+   "https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00000475.html?id=y6",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=20",
+   "https://www.city.kikugawa.shizuoka.jp/shisei/kouhou/kouhoukikugawa/backnumber/2015/documents/2026-4all_1.pdf",
+   "https://www.town.morimachi.shizuoka.jp/gyosei/kurashi_tetsuzuki/gomi_risaikuru/kankyo/3698.html"
+  ]
+ },
+ {
+  "i": 65,
+  "k": 2,
+  "t": "太陽光と蓄電池の補助上限",
+  "u": "万円",
+  "d": "並",
+  "tip": "新築の設備費",
+  "v": [
+   2,
+   2,
+   null,
+   10,
+   6,
+   8,
+   2,
+   5
+  ],
+  "year": "2026年度",
+  "src": "静岡県 令和8年度 住まいの支援制度（西部）",
+  "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf",
+  "note": "既存の自宅に新品の太陽光と蓄電池を同時導入する想定。県の西部版に掲載の市町制度を設備別に表示。合計受給額ではありません。国・県の上乗せや別事業は含めません。 年度内でも予算到達で受付が終わる場合があります。契約・着工前に市町へ確認してください。",
+  "raw": null,
+  "details": [
+   "創エネ・省エネ・蓄エネ型住宅推進事業。太陽光は蓄電池などとの同時設置。",
+   "両設備ともJ-クレジット制度への参加が条件。",
+   "市が2026年度の補助なしと明記。",
+   "既存住宅のみ。太陽光は余剰買取で1kWあたり2.5万円。蓄電池は購入額の半額以内。",
+   "同時申請時の太陽光は1kWあたり1.5万円。単独なら上限4万円。",
+   "太陽光は1kWあたり2万円、蓄電池は1kWhあたり2万円。",
+   "太陽光は1kWあたり4,000円、蓄電池は1kWhあたり1.2万円。",
+   "太陽光は10kW未満で1kWあたり1万円、蓄電池は2kWh以上。"
+  ],
+  "refs": [
+   "https://www.city.hamamatsu.shizuoka.jp/documents/139169/r8smarttabiki_26943_marked.pdf#page=4",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=4",
+   "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/607459.html",
+   "https://www.city.fukuroi.shizuoka.jp/material/files/group/51/R8zerocarbonchirashi.pdf",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=17",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=20",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=22",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=26"
+  ],
+  "battery": [
+   8,
+   2,
+   null,
+   10,
+   4,
+   8,
+   6,
+   5
+  ]
+ },
+ {
+  "i": 67,
+  "k": 2,
+  "t": "空き家の解体補助の上限",
+  "u": "万円",
+  "d": "並",
+  "tip": "古家つき土地を買う費用",
+  "v": [
+   50,
+   50,
+   30,
+   60,
+   null,
+   60,
+   30,
+   50
+  ],
+  "year": "2026年度",
+  "src": "静岡県 令和8年度 住まいの支援制度（西部）",
+  "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf",
+  "note": "空き家の除却を支援する各制度の上限です。危険度、築年、所有者、跡地の使い方など要件が異なります。居住中の家からの住み替えを条件にする制度は比較対象外です。 年度内でも予算到達で受付が終わる場合があります。契約・着工前に市町へ確認してください。",
+  "raw": null,
+  "details": [
+   "相続・遺贈で取得した旧耐震の空き家など。対象経費の3分の1。",
+   "市が判定する特定空家や旧耐震の危険空き家など。対象工事費の半額以内。",
+   "旧耐震の木造住宅で倒壊の危険性がある場合など。対象経費の半額以内。",
+   "跡地を地域のために10年以上活用するなどの条件あり。除却費の5分の4以内。一般的な建て替えには使えません。",
+   "確認した市の木造住宅除却・移転事業は居住者の住み替えが条件のため対象外。市の全制度の有無を示すものではありません。",
+   "市の判定を受けた危険空家。対象経費と国の基準額の低い方の5分の4。",
+   "旧耐震の木造住宅など。本体解体費の23％以内。",
+   "町の基準に該当する旧耐震の危険空き家。敷地を更地にする解体・撤去費の半額以内。"
+  ],
+  "refs": [
+   "https://www.city.hamamatsu.shizuoka.jp/documents/88466/r8sinseitebiki.pdf",
+   "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/juutaku_pet_seikatsu/1010112/1001515.html",
+   "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/600548.html",
+   "https://www.city.fukuroi.shizuoka.jp/soshiki/53/sumainosoudann/324/1587967767606.html",
+   "https://www.city.kosai.shizuoka.jp/kurashi_tetsuzuki/sumai_kotsu/jutaku/kentiku_saigai/12457.html",
+   "https://www.city.omaezaki.shizuoka.jp/soshiki/toshiseisaku/sumaitochi/sumai/akiya/kikennakiyatoujokyakujigyouhihojokinn.html",
+   "https://www.city.kikugawa.shizuoka.jp/toshikeikaku/jokyakuhojo.html",
+   "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/015/930/r8seibu.pdf#page=26"
+  ]
+ },
+ {
   "i": 74,
   "k": 3,
   "t": "海岸で津波が50cm上昇するまでの最短時間",
@@ -5014,6 +5153,52 @@
   "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/029/868/honnpendai2henn.pdf#page=120",
   "note": "南海トラフ巨大地震のケース①・⑥・⑧で、海岸の水位が計算上の基準面から50cm上がるまでの最短時間（分単位に四捨五入）。浜松市は当時の沿岸区で最短の値。海岸のない菊川市と森町は対象外です。自宅への到達時間や避難の猶予を示す値ではありません。",
   "raw": null
+ },
+ {
+  "i": 197,
+  "k": 7,
+  "t": "介護老人保健施設の入所定員（65歳以上1,000人あたり）",
+  "u": "人",
+  "d": "並",
+  "tip": "親を呼び寄せるときの受け皿",
+  "v": [
+   13.53,
+   12.4,
+   15.6,
+   9.39,
+   6.22,
+   5.24,
+   7.77,
+   13.33
+  ],
+  "year": "2027年1月2日集計",
+  "src": "静岡県老人保健施設協会 施設一覧",
+  "url": "https://www.rouken-shizuoka.jp/introduction/",
+  "note": "入所定員を2020年国勢調査の65歳以上人口で割り、1,000人あたりに換算。浜松市は市の施設マップ（2026年3月、45・47・49頁）の25施設、他7市町は県協会の17施設を集計。施設ごとに資料の更新時期が異なります。通所定員は含みません。空き状況は各施設に確認してください。",
+  "raw": [
+   2989,
+   590,
+   500,
+   200,
+   100,
+   50,
+   100,
+   80
+  ],
+  "links": [
+   [
+    "浜松市 介護保険施設マップ",
+    "https://www.city.hamamatsu.shizuoka.jp/documents/151091/hamamatsukaigo2.pdf#page=5"
+   ],
+   [
+    "厚労省 事業所一覧",
+    "https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html"
+   ],
+   [
+    "65歳以上人口の資料",
+    "https://www.nstac.go.jp/files/SSDSE-A-2026.csv"
+   ]
+  ]
  },
  {
   "i": 286,
