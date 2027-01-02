@@ -249,3 +249,57 @@ main .grid:has(>a[href="/ranking/housing/"])>a:before{width:39px;height:39px}
   main .grid:has(>a[href="/ranking/housing/"])>a:before{display:block;width:32px;height:32px;margin-bottom:5px}
   main .grid:has(>a[href="/ranking/housing/"]) small{position:absolute;top:14px;right:9px;font-size:12px}
 }
+
+.home .quick-index{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #c7cec9}
+.quick-index a{font-size:14px;color:var(--navy);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#bc8025}
+.home .fold{background:transparent;margin:0;border:0;border-top:1px solid #bcbeb6;padding:0;border-radius:0}
+.home .fold>summary{padding:21px 0;font-size:clamp(16px,1.5vw,21px)}
+.home .fold section{padding-block:20px 36px;border:0}
+.home .tools{padding-block:22px}
+.home .editor{padding-block:30px}
+.home .editor blockquote p{margin-bottom:9px}
+.home .editor .column-byline{color:#79501c;font-size:15px;font-weight:bold;margin:0 0 8px}
+.home .editor h2{margin-bottom:12px}
+.area-switch{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.area-switch button,.more-houses{background:transparent;border:1px solid #879b9a;padding:7px 13px;font-size:14px;color:var(--navy);border-radius:4px}
+.area-switch button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.area-switch:empty,.house-grid[hidden],.more-houses[hidden]{display:none}
+.plot .house-grid{margin-top:10px}
+.plot .house-grid a{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.plot .house-grid .property-photos{position:relative;display:flex;aspect-ratio:1.55;margin-bottom:6px;gap:3px;background:#eee8db}
+.plot .house-grid .property-photos img{width:100%;min-width:0;height:100%;max-height:none;object-fit:cover;margin:0;aspect-ratio:auto}
+.plot .house-grid .property-photos img:nth-child(2){position:absolute;right:7px;bottom:7px;width:39%;height:43%;border:3px solid white;box-shadow:0 1px 5px #172c3d44}
+.property-photos mark{position:absolute;left:0;top:0;padding:4px 10px;background:#963e22;color:white;font-size:13px}
+.house-grid .repayment{font-size:14px;color:#904125}
+.plot .house-grid small{font-size:13px;line-height:1.5}
+.house-grid .repayment b{font-size:clamp(20px,1.7vw,26px)}
+.more-houses{margin:5px auto 15px;display:block}
+.plot [data-listings] p+p{margin-top:6px}
+.home .outing-grid .outing{display:block;padding:0 0 10px}
+.home .outing-grid .outing>div{margin:6px 0}
+.home .outing-grid .outing details{margin-top:6px}
+.home .outing-grid .outing>b{margin-right:10px}
+.home .outing-grid .venue-photo{position:relative;margin-bottom:12px}
+.home .venue-photo img{aspect-ratio:1.86;object-fit:cover}
+.home .venue-photo figcaption{font-size:11px;line-height:1.55}
+.home .venue-photo figcaption a{font-size:inherit;text-decoration:underline}
+@media(max-width:760px){
+ .home .quick-index{gap:10px 15px;padding:9px 0 14px}
+ .quick-index a{font-size:13px}
+ .area-switch button{padding:7px 10px;font-size:13px}
+ .plot .house-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;gap:14px}
+ .plot .house-grid[hidden]{display:none}
+ .plot .house-grid a{flex:0 0 86%;scroll-snap-align:start}
+ .plot .house-grid a:only-child{flex-basis:100%}
+ .plot .house-grid .property-photos{aspect-ratio:1.7}
+ .plot .house-grid small{font-size:12px}
+ .home .editor blockquote{line-height:1.85}
+}
+
+.swipe-note{display:none}
+@media(max-width:760px){
+ .swipe-note:has(+.house-grid a:nth-child(2)){display:block;color:#135675}
+ .home .editor .column-byline{font-size:13px;line-height:1.6}
+}
+.plot .area-switch button:last-child{border-color:#aa542e;color:#913804}
+.plot .area-switch button:last-child[aria-pressed=true]{background:#913804;color:white}

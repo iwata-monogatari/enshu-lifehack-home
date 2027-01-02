@@ -1,4 +1,4 @@
-import {selectHomes, homesResponse} from '../src/homes.mjs';
+import {selectHomes, homesResponse, monthlyPayment} from '../src/homes.mjs';
 import assert from 'node:assert/strict';
 const now='2027-01-02';
 const id='u-'+'a'.repeat(24);
@@ -9,6 +9,19 @@ for(const patch of [{bookable:false},{saleStatus:"sold"},{propertyType:"unused_h
  assert.equal(selectHomes([{...p,...patch}],now).iwata.length,0);
 }
 assert.equal(selectHomes([p,p],now).iwata.length,1);
+assert.equal(monthlyPayment(25500000),78077);
+assert.equal(monthlyPayment(20500000),62768);
+assert.equal(monthlyPayment(24990000),76515);
+const [full]=selectHomes([{...p,parking:2,companyListingDate:now,nearbyPrimary:{name:'テスト小学校',distance:'771ｍ（10分）'},rooms:[{kind:'室内',label:'居間',url:'/api/media/'+id+'/gallery-123'}]}],now).iwata;
+assert.equal(full.parking,2);
+assert.equal(full.school,'テスト小学校 771m');
+assert.equal(full.room.label,'居間');
+assert.equal(full.listed,now);
+const [bare]=selectHomes([{...p,companyListingDate:'2099-01-01',rooms:[{kind:'室内',url:'https://example.org/'}]}],now).iwata;
+assert.equal(bare.listed,null);
+assert.equal(bare.room,null);
+assert.equal(bare.parking,null);
+assert.equal(bare.school,null);
 const request=new Request('https://enshu-lifehack.com/api/enshu-homes');
 globalThis.fetch=async()=>Response.json({properties:[]});
 const result=await homesResponse(request);

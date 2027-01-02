@@ -61,6 +61,15 @@ function weekendAvailability(x, from, to) {
     fig.append(img,caption);
     group.querySelector('h2')?.after(fig);
   }
+  // Match the actual venue, never just the municipality.
+  const venuePhotos=[
+    [/つま恋リゾート/,'light','つま恋のイルミネーション（2017年10月）',/イルミネーション/],
+    [/つま恋リゾート/,'tsumagoi','会場・つま恋（2018年3月）'],
+    [/はままつフラワーパーク/,'flower','会場・フラワーパーク（2013年4月）'],
+    [/天竜二俣駅/,'rail','転車台（2010年5月）',/転車台/],
+    [/ボートレース浜名湖/,'boat','会場・浜名湖競艇場（2008年8月）'],
+    [/はままつフルーツパーク/,'fruit','園内の温室（2007年9月）']
+  ];
   function planner(list,status,region,ranges,now) {
     const element=(tag,text,cls)=>{
       const node=document.createElement(tag);
@@ -94,31 +103,42 @@ function weekendAvailability(x, from, to) {
       const index=Number(list.dataset.week||0);
       const [from,to]=ranges[index];
       tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
-      const results=weeks[index].filter(x=>!filter.value||x.area===filter.value);
+      const available=weeks[index].filter(x=>!filter.value||x.area===filter.value);
+      const matchPhoto=x=>venuePhotos.find(([venue,,,event])=>venue.test(x.venue)&&(!event||event.test(x.title)));
+      const featured=[];
+      const photos=new Set();
+      const matches=available.filter(matchPhoto).sort((a,b)=>Number(!!matchPhoto(b)[3])-Number(!!matchPhoto(a)[3]));
+      for(const item of matches){
+        const key=matchPhoto(item)[1];
+        if(photos.has(key))continue;
+        photos.add(key);featured.push(item);
+        if(featured.length===3)break;
+      }
+      const results=[...featured,...available.filter(x=>!featured.includes(x))];
       rows.replaceChildren();
       if(!results.length) rows.append(element('p','この週末に掲載できる催しはありません。'));
       const more=element('button','','more');
-      const byArea=new Map();
+      const seenPhotos=new Set();
       let n=0;
       function next(){
         more.remove();
-        for(const x of results.slice(n,n+6)){
+        for(const x of results.slice(n,n+(n?6:3))){
           const days=weekendAvailability(x,from,to).days;
           const row=element('div','','outing');
-          const scene=scenes.get(x.area);
-          if(!byArea.has(x.area)){
-            const group=element('div','','area-outings');
-            byArea.set(x.area,group);
-            rows.append(group);
-          }
-          const group=byArea.get(x.area);
-          if(scene && !group.children.length){
-            const photo=element('figure');
+          const match=matchPhoto(x);
+          if(match && !seenPhotos.has(match[1])){
+            seenPhotos.add(match[1]);
+            const photo=element('figure','','venue-photo');
             const img=element('img');
-            img.src='/images/cities/'+scene[0]+'.webp';
-            img.alt='';img.loading='lazy';
-            photo.append(img,element('figcaption',scene[1]+'の風景'));
-            group.append(photo);
+            img.src='/images/venues/'+match[1]+'.webp';
+            img.alt=match[2];img.loading='lazy';
+            const source=element('a','出典');
+            source.href='/#photo-credits';
+            source.onclick=()=>{const d=document.getElementById('photo-credits');if(d)d.open=true};
+            const caption=element('figcaption',match[2]+'　');
+            caption.append(source);
+            photo.append(img,caption);
+            row.append(photo);
           }
           const title=element('a',x.title);
           title.href=url(x.url);
@@ -128,7 +148,7 @@ function weekendAvailability(x, from, to) {
           const info=element('div');
           info.append(title,element('span',x.venue));
           row.append(element('b',date),element('span',x.area),info,element('div',x.hours,'hours'),details);
-          group.append(row);
+          rows.append(row);
           n++;
         }
         if(n<results.length){
@@ -138,6 +158,8 @@ function weekendAvailability(x, from, to) {
       }
       more.onclick=next;
       next();
+      const update=document.querySelector('[data-events-update]');
+      if(update)update.textContent='週末イベント　'+stamp(region.checkedAt).split(' ')[0]+' 確認';
       set(status,'最終更新 '+stamp(region.checkedAt)+'　変更・中止は各イベント名から主催者の案内をご確認ください。');
     }
     draw();
@@ -160,6 +182,8 @@ function weekendAvailability(x, from, to) {
       list.dataset.version=version;
       list.replaceChildren();
       if(!region||!valid(region.checkedAt,now)){
+        const update=document.querySelector('[data-events-update]');
+        if(update)update.textContent='週末イベント';
         set(status,"最新の情報を確認できていません。お出かけ前に主催者の公式情報をご確認ください。");
         continue;
       }

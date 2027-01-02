@@ -94,7 +94,7 @@ function page(u, title, body, label = "遠州8市町の住まい比較", desc = 
 ${home ? "" : `<div class="band"><div class="wrap">${link("/", "トップ")}　/　${label}<h1>${title}</h1></div></div>`}
 <main class="${home ? "home" : "wrap sub"}">${body}</main>
 <footer><div class="wrap">${brand}<p>運営　富士ヶ丘サービス株式会社　静岡県知事 (2) 第14083号<br>当サイトは民間の地域情報サイトです。制度や申請条件は各市町にご確認ください。</p><div class="foot">${link("/data/", "出典と計算方法")}${link("/#albums", "懐かし写真館")}${link("/#support-title", "実家・介護の相談")}${link("/feed.xml", "RSS")}${link("/network-sites/", "運営サイト・ツール一覧")}</div>${home ? read("credits.html") : ""}</div></footer>
-${quiz ? '<script type="module" src="/quiz.js"></script>' : tracker}${home ? '<script defer src="/weekend-events.js?v=3"></script>' : ""}</body></html>`,
+${quiz ? '<script type="module" src="/quiz.js"></script>' : tracker}${home ? '<script defer src="/weekend-events.js?v=4"></script>' : ""}</body></html>`,
   );
 }
 const pick = `<form class="pick" action="/compare/"><strong><span aria-hidden="true">⇄</span> 2市町を比べる</strong>${join([1, 3], (v, j) => `${j ? "<b>VS</b>" : ""}<select aria-label="比較する市町${j + 1}">${join(T, (t, i) => `<option value="${i}" ${i === v ? "selected" : ""}>${t}</option>`)}</select>`)}<button>比較する　→</button></form><script type="module">import {pair} from '/score.js';let f=document.querySelector('.pick'),[a,b]=f.querySelectorAll('select');f.onchange=()=>b.setCustomValidity(a.value===b.value?'異なる市町を選んでください':'');f.onsubmit=e=>{e.preventDefault();location.href=pair(+a.value,+b.value)}</script>`;
@@ -183,12 +183,12 @@ function landBox(indices=E,photos=false){
  ${join(indices,i=>link(city(i),`<span>${photos?'<img src="/images/cities/'+I[i]+'.webp" alt="">':''}${T[i]}</span><span>${a.v[i].toFixed(1)}万円</span><strong data-yen="${a.raw[i]}" style="--fraction:${a.raw[i]/Math.max(...a.raw)}">${money(i)}</strong>`))}
  </div>
  <div class="basis">静岡県の2026年7月の住宅地平均地価をもとに、丸める前の単価で試算。建物・造成費・諸費用は含みません。実際の価格は地区や接道条件によって変わります。<br>${link(path(a),'坪単価の一覧')}　${link(a.url,'県の地価調査')}</div>
- <div data-listings="${indices.map(i=>I[i]).join(',')}" hidden></div>
- <a class="homes-link" href="${tateuriUrl(photos ? "home_plot" : "land_plot")}">
+ <div id="featured-homes" data-listings="${indices.map(i=>I[i]).join(',')}" hidden></div>
+ <a id="browse-homes" class="homes-link" href="${tateuriUrl(photos ? "home_plot" : "land_plot")}">
   <span><strong>静岡県西部の新築建売住宅</strong>今の家賃と月々の返済額を比べながら、物件の写真や間取りを見られます。</span>
   <b>TATEURIで物件を見る <span aria-hidden="true">↗</span></b>
  </a>
- </section><script src="/area.js?v=2" defer></script><script src="/listings.js" defer></script>`
+ </section><script src="/area.js?v=2" defer></script><script src="/listings.js?v=2" defer></script>`
 }
 const spotlight = [1, 16, 44, 89, 155, 550];
 const topics = ['住宅地の坪単価は？','土地と建物を合わせた取引額は？','水道を月20㎥使うといくら？','震度7の想定地域はどのくらい？','15歳未満1万人あたりの小児科の数は？','役所から浜松駅まで車で何キロ？'];
@@ -220,6 +220,9 @@ page(
  </div>
  <figure><img src="/images/tea.webp" alt="茶畑の向こうを走る東海道新幹線" fetchpriority="high"><figcaption>菊川市　茶畑と東海道新幹線</figcaption></figure>
 </div>
+<div class="quick-index" aria-label="ページ内の目次">
+ <a href="#towns">8市町</a><a href="#land-cost">土地代</a><a href="#browse-homes" data-homes-update>建売住宅を探す</a><a href="#weekend-events" data-events-update>週末イベント</a><a href="#local-column">大石のひとこと</a>
+</div>
 <div class="tools">
 ${pick.replace('VS','と').replace('比較する　→','比べる')}
 ${findBox("",true)}
@@ -229,23 +232,23 @@ ${findBox("",true)}
  <div class="town-photos">${join(E,i=>link(city(i),`<img src="/images/cities/${I[i]}.webp" alt="" width="720" height="480"><span>${T[i]}</span>`))}</div>
 </section>
 ${landBox(E,true)}
-<section class="stories"><figure><img src="/images/cities/omaezaki.webp" alt="御前崎市の風景"><figcaption>御前崎市</figcaption></figure>
-<div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section>
-<section class="directory"><h2>分野別の比較</h2>${groups.replaceAll("観点","項目")}</section>
-<section class="directory guides"><h2>住まい選びの手引き</h2>${themesGrid}${link(contact,"土地・家の購入を相談する","inquiry")}</section>
+<details class="fold"><summary>家を買う前の6つの疑問</summary><section class="stories"><figure><img src="/images/cities/omaezaki.webp" alt="御前崎市の風景"><figcaption>御前崎市</figcaption></figure>
+<div><h2>家を買う前に知りたいこと</h2>${join(spotlight,(id,i)=>link(path(A[id]),topics[i]))}</div></section></details>
+<details class="fold"><summary>12分野の比較と住まい選びの手引き</summary><section class="directory"><h2>分野別の比較</h2>${groups.replaceAll("観点","項目")}</section>
+<section class="directory guides"><h2>住まい選びの手引き</h2>${themesGrid}${link(contact,"土地・家の購入を相談する","inquiry")}</section></details>
 <section id="weekend-events" data-weekend-events="enshu" data-planner>
-<h2>遠州の週末イベント</h2><p class="scene-note">写真は開催市町の風景です。会場や催しの様子は、イベント名から主催者の案内をご覧ください。</p><div data-weekend-list></div>
+<h2>遠州の週末イベント</h2><p class="scene-note">写真は過去の催しや会場の様子です。開催内容はイベント名から主催者の案内をご確認ください。</p><div data-weekend-list></div>
 <p data-weekend-status></p>${link("/weekend-events/", "市町別の週末イベント一覧")}</section>
+<section class="editor" id="local-column">
+ <img src="/images/oishi-portrait.jpg" width="444" height="444" loading="lazy" alt="大石浩之">
+ <div><p class="column-byline">地元の不動産屋・大石のひとこと</p><h2>書類には載らない「土地の記憶」</h2>
+ 編集・運営　<strong>大石浩之</strong>　磐田市の宅地建物取引士
+ <blockquote cite="https://oishi-hiroyuki.org/profile"><p>不動産や介護の仕事では、家の来歴、地名の由来、地域の祭りや寺社とのつながりなど、書類には載らない「土地の記憶」に何度も出会います。入居者の方から昔の磐田の話を聞くこともあります。</p><p>そうした情報は、誰かが書き留めなければ消えていきます。調べられる公開資料と、現地で確かめたことを合わせて、後から誰でも読める形で残しておきたい。それが地域を記録している理由です。</p></blockquote>
+ <a href="https://oishi-hiroyuki.org/profile">大石浩之の公式プロフィール「なぜ地域を記録しているのか」より ↗</a></div></section>
 <section id="albums" class="stories"><figure><img src="/images/cities/morimachi.webp" alt="森町の風景"><figcaption>森町</figcaption></figure>
 <div><h2>冬の遠州</h2>${link("/seasonal/2026-winter/hatsumode-hatsuuri-2027/", "初詣・初売り 2027") + link("/seasonal/2026-winter/waste-calendar/", "年末年始のごみ収集") + link("/seasonal/2026-winter/", "冬のお出かけ特集") + link("/photos/enshu-stations/", "遠州8市町の鉄道アルバム")}
 <h3>懐かし写真館</h3><div class="places">${join(E, i=>link("https://" + I[i] + "alb.atawi.link/" + (i ? "" : "features/"), T[i]))}</div></div></section>
 <section id="support-title" class="directory">${h("実家・空き家・介護の相談")}${grid(link("https://fudosan.atawi.link/?utm_source=enshu_lifehack&utm_medium=referral&utm_campaign=support_section#apply", "実家カルテを申し込む") + link("https://kaigo.atawi.link/visit/", "介護・住まいの見学相談") + link("https://shinchikubukken.atawi.link/", "新築分譲住宅を探す"))}</section>
-<section class="editor">
- <img src="/images/oishi-portrait.jpg" width="444" height="444" loading="lazy" alt="大石浩之">
- <div><h2>遠州ライフハックの編集・運営</h2>
- <strong>大石浩之</strong>　磐田市の宅地建物取引士
- <blockquote cite="https://oishi-hiroyuki.org/profile">「調べられる公開資料と、現地で確かめたことを合わせて、後から誰でも読める形で残しておきたい。それが地域を記録している理由です。」</blockquote>
- <a href="https://oishi-hiroyuki.org/profile">大石浩之の公式プロフィールより ↗</a></div></section>
 <h3>市町別の暮らしナビ</h3><div class="places towns">${join(E, (i) => link("https://" + I[i] + ".enshu-lifehack.com/", '<span aria-hidden="true">' + emoji[i] + "</span>" + T[i]))}</div></div>`,
 );
 const scores = cats.map((k) => {
